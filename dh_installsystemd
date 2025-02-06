@@ -442,8 +442,7 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 			unless ($dh{R_FLAG} || $dh{RESTART_AFTER_UPGRADE});
 
 		# stop service only on remove
-		autoscript($package, 'prerm', 'prerm-systemd-restart', $replace, \%options)
-			unless ($dh{NO_START});
+		autoscript($package, 'prerm', 'prerm-systemd-restart', $replace, \%options);
 
 		# Run this with "default" order so it is always after other
 		# service related autosnippets.
