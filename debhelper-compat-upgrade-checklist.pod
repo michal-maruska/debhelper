@@ -77,11 +77,13 @@ Changes from v13 are:
 
 =item -
 
-The B<dh_installpam> tool will now install PAM configuration files under
-F<< /usr/lib/pam.d/I<package> >> instead of F<< /etc/pam.d/I<package> >>.
+The B<dh_installmodules> and B<dh_installpam> tools will now install their
+configuration files under F<< /usr/lib/modprobe.d/I<package> >> and
+F<< /usr/lib/pam.d/I<package> >> instead of their respective directory under
+F<< /etc >>.
 
-Please consider using the "rm_conffile" feature from
-L<dh_installdeb(1)> to ensure the proper removal of previous PAM files.
+Please consider using the "rm_conffile" feature from L<dh_installdeb(1)> to
+ensure the proper removal of previous modprobe and PAM files.
 
 =item -
 
