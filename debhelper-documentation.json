@@ -564,7 +564,7 @@
         "dh-file-list"
       ],
       "debhelper-commands": [
-        "dh_installmodules"
+        "dh_ucf"
       ]
     },
 
