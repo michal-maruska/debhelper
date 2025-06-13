@@ -60,7 +60,7 @@ B<declared-compat-level>) or one of:
 
 =item debian/compat
 
-The compatibility level was declared in the first line F<debian/compat> file.
+The compatibility level was declared in the single line F<debian/compat> file.
 
 =item X-DH-Compat: <C>
 
