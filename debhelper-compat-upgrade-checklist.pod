@@ -139,6 +139,17 @@ B<dh_installinitramfs> in the default B<dh> sequence.
 
 =item -
 
+A new tool called B<dh_computeautosubstvars> has been added and is now run immediately
+before B<dh_gencontrol>. If you inject commands before B<dh_gencontrol>
+(either via hook targets or third-party sequence add-on), consider moving them
+to after B<dh_installdeb> instead as the new tool generally assumes no more changes
+will occur between it is called and B<dh_gencontrol> is called.
+
+Notable exception to this assumption if you have to tweak substvars per
+L<https://lists.debian.org/debian-devel/2024/03/msg00030.html>.
+
+=item -
+
 I<< This item only applies to source packages that have exactly one B<Package> stanza in F<debian/control>. >>
 
 The B<dh_auto_install> command now unconditionally uses B<--destdir=debian/tmp> by default. The special-case
@@ -243,6 +254,20 @@ the B<-d> option from B<dpkg-shlibdeps> possibly via B<dh_shlibdeps>.
 Note: This change will cause false-positives from an unfixed
 L<lintian(1)>. Please check L<https://bugs.debian.org/1067653> for
 L<lintian(1)> support for this change.
+
+Finally, B<debhelper> also applies this feature the substvars for the
+following fields due to implementation details:
+
+=over 4
+
+=item -
+
+Commands
+
+See L<#638517|https://bugs.debian.org/638517> for what the field is used for.
+
+=back
+
 
 =item -
 

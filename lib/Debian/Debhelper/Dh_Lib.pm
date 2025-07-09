@@ -161,6 +161,8 @@ qw(
 	glob_expand_error_handler_warn_and_discard
 	glob_expand_error_handler_silently_ignore
 	glob_expand_error_handler_reject_nomagic_warn_discard
+
+	%SYSTEM_DEFAULT_PATH_DIRS
 ),
 	# Generate triggers, substvars, maintscripts, build-time temporary files
 qw(
@@ -250,6 +252,15 @@ our $DEB822_FIELD_REGEX = qr/
 our $PARSE_DH_SEQUENCE_INFO = 0;
 # Safety valve for `dh_assistant`. Not intended for anyone else.
 our $ALLOW_UNSAFE_EXECUTION = 1;
+
+our %SYSTEM_DEFAULT_PATH_DIRS = map { $_ => 1 } qw(
+	/usr/bin
+	/bin
+	/usr/sbin
+	/sbin
+	/usr/games
+);
+
 
 # We need logging in compat 9 or in override/hook targets (for --remaining-packages to work)
 # - This option is a global toggle to disable logs for special commands (e.g. dh or dh_clean)
@@ -3254,6 +3265,9 @@ sub assert_opt_is_known_package {
 	return 1;
 }
 
+my %_UNSUPPORTED_DPKG_FIELDS = (
+	'commands' => 'Commands',
+);
 
 sub dh_gencontrol_automatic_substvars {
 	my ($package, $substvars_file, $has_dbgsym) = @_;
@@ -3263,6 +3277,7 @@ sub dh_gencontrol_automatic_substvars {
 	require Dpkg::Control::Fields;
 	open(my $sfd, '+<', $substvars_file) or error("open $substvars_file: $!");
 	my @dep_fields = Dpkg::Control::Fields::field_list_pkg_dep();
+	push(@dep_fields, values(%_UNSUPPORTED_DPKG_FIELDS));
 	my %known_dep_fields = map { lc($_) => 1 } @dep_fields;
 	my (%field_vars, $needs_dbgsym);
 	while (my $line = <$sfd>) {
@@ -3313,7 +3328,11 @@ sub dh_gencontrol_automatic_substvars {
 		} else {
 			$field_value = $merge_value;
 		}
-		$pkg_stanza->{$field_name} = $field_value;
+		my $output_field_name = $field_name;
+		if (exists($_UNSUPPORTED_DPKG_FIELDS{$field_name_lc})) {
+			$output_field_name = "XB-${output_field_name}";
+		}
+		$pkg_stanza->{$output_field_name} = $field_value;
 	}
 	open(my $wfd, '>', $rewritten_dctrl) or error("open ${rewritten_dctrl}: $!");
 	$src_stanza->output($wfd);
