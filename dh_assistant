@@ -1325,7 +1325,7 @@ sub list_guessed_dh_config_files {
             my $is_active = not exists($disabled_cmds->{$command});
             my $command_data = {
                 'command'   => $command,
-                'is-active' => $is_active,
+                'is-active' => $is_active ? JSON::PP::true : JSON::PP::false,
             };
             if (not $is_active) {
                 my $removed_by = $disabled_cmds->{$command};
