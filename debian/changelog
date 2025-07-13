@@ -1,7 +1,36 @@
+debhelper (13.25~1.gbp3d6378) UNRELEASED; urgency=medium
+
+  ** SNAPSHOT build @3d63788c01804f8d003b99f2ad5ae7256ddd1e9c **
+
+  [ Niels Thykier ]
+  * debhelper-documentation.json: Correct command for `.ucf` files
+  * dh: Support `DH_OVERRIDDEN_COMMAND` variable for `override` targets
+    for cases where the original command is useful as a base.
+  * debhelper.pod: Update description on automated dependencies
+  * dh_gencontrol: Fix off-by-one compat guard affecting compat 14.
+  * In compat 14: Add `Commands` field to binaries to aid `command-not-found`
+    (Closes: #638517)
+  * dh_assistant: Explicitly use `JSON::PP::{true,false}`
+  * dh_assistant: Provide a compat upgrade checklist when upgrading from
+    compat 7 and on. This can be done via the command
+    `dh_assistant compat-upgrade-checklist`.
+
+  [ Andrea Pappacoda ]
+  * dh_installmodules: install .modprobe files in /usr/lib with compat 14+
+    (Closes: #1107373)
+
+  [ Alexandre Detiste ]
+  * dh_assistant: Improve wording
+
+  [ Noah Meyerhans ]
+  * dh_installsystemd: Always stop the service on remove (Closes: #1079181)
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 13 Jul 2025 17:24:02 +0000
+
 debhelper (13.24.2) unstable; urgency=medium
 
   [ Christoph Brinkhaus ]
-  * Update German translation of manpages (Closes: #1094029)
+  * Update German translation of man pages (Closes: #1094029)
 
   [ Américo Monteiro ]
   * Update on Portuguese translation of man pages (Closes: #1100357)
