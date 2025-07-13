@@ -119,7 +119,7 @@ sub _parse_alternative_and_generate_maintscript {
 
 	my $link_dir = dirname($link_path);
 
-	if (exists($SYSTEM_DEFAULT_PATH_DIRS{$link_dir})) {
+	if (exists($SYSTEM_DEFAULT_PATH_DIRS{$link_dir}) and not compat(13)) {
 		addsubstvar($package, "misc:Commands", basename($link_path));
 	}
 	$maintscript_options{'RM_OPTIONS'} = "--remove ${link_name} ${impl_path}";
