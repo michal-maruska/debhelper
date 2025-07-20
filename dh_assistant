@@ -6,7 +6,7 @@ dh_assistant - tool for supporting debhelper tools and provide introspection
 
 =cut
 
-use strict;
+use v5.28;
 use warnings;
 use constant EXIT_CODE_LINT_ISSUES_FOUND => 2;
 use Debian::Debhelper::Dh_Lib;
@@ -1395,7 +1395,7 @@ sub list_guessed_dh_config_files {
 }
 
 sub _is_single_binary_addon_candidate_pending_opt_in {
-	return getpackages() == 1 && !_has_addon('single-binary')
+	return _uses_dh() && getpackages() == 1 && !_has_addon('single-binary')
 }
 
 sub _is_single_binary_package {
@@ -1408,16 +1408,18 @@ sub _first_package {
 }
 
 sub _uses_name {
-	my $uses_name = 0;
+	state $uses_name;
+	return $uses_name if defined($uses_name);
 	return if not -f 'debian/rules';
 	open(my $fd, '<', 'debian/rules') or error("Cannot read debian/rules: $!");
 	while (my $line = <$fd>) {
 		next if $line =~ m/^\s*#/;
-		if ($line =~ m/^\t.*dh_.*--name/){
+		if ($line =~ m/^\t(?:.*[\s;&])?dh_.*--name/){
 			$uses_name = 1;
 			last;
 		}
 	}
+	$uses_name //= 0;
 	close($fd);
 	return $uses_name;
 }
@@ -1429,12 +1431,14 @@ sub _uses_build_system {
 	return 1;
 }
 
+# Does not explicitly check for _uses_dh, but is generally stronger than _uses_dh anyway.
 sub _has_hook_target {
 	my ($hook_target) = @_;
 	my $explicit_targets = _load_hook_targets();
 	return exists($explicit_targets->{$hook_target}) ? 1 : 0;
 }
 
+# Does not explicitly check for _uses_dh, but is generally stronger than _uses_dh anyway.
 sub _has_hook_target_for_cmd {
 	my ($command) = @_;
 	for my $variant (_hook_target_variants($command)) {
@@ -1461,6 +1465,23 @@ sub _has_addon {
 sub _has_file {
 	my ($filename) = @_;
 	return -f $filename;
+}
+
+sub _uses_dh {
+	state $uses_dh;
+	return $uses_dh if defined($uses_dh);
+	return if not -f 'debian/rules';
+	open(my $fd, '<', 'debian/rules') or error("Cannot read debian/rules: $!");
+	while (my $line = <$fd>) {
+		next if $line =~ m/^\s*#/;
+		if ($line =~ m/^\t(?:.*[\s;&])?dh\s/){
+			$uses_dh = 1;
+			last;
+		}
+	}
+	$uses_dh //= 0;
+	close($fd);
+	return $uses_dh;
 }
 
 # Programmatic upgrade checklist.
@@ -1490,6 +1511,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 		},
 		{
 			"title"    => 'The `dh` command requires the sequence name to be the first parameter',
+			"is_relevant" => sub { return _uses_dh()},
 			"howtofix" => 'Check `debian/rules` and see if the `dh` command line might need to be reordered.',
 		},
 		{
@@ -1504,6 +1526,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 		},
 		{
 			"title"    => 'The `dh` command will now properly recurse into `debian/rules` if it defines a target',
+			"is_relevant" => sub { return _uses_dh()},
 			"howtofix" => 'Can cause build failures, if a stray `build` (or similar target) remains in `debian/rules`. Test the package correctly builds after this check and ensure content is not missing.',
 		},
 		{
@@ -1517,6 +1540,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 		},
 		{
 			"title"    => '[NOT RELEVANT] The `python-support` sequence is not enabled by default any more',
+			"is_relevant" => sub {return 0;},
 			"howtofix" => "This entry is here only here for the sake of being 1:1 with the docs. The item became obsolete when the `python-support` sequence was removed in `debhelper/10.3`, so it is no longer possible to use it at all in any compat level.",
 		},
 		{
@@ -1714,6 +1738,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 		},
 		{
 			"title"    => 'The default `dh` sequence now includes `dh_dwz`, `dh_installinitramfs`, `dh_installsystemduser`',
+			"is_relevant" => \&_uses_dh,
 			"howtofix" => 'Remove the explicit `dh` add-ons for them where used. Also check for hook targets used to manually invoke the commands',
 		},
 		{
@@ -1731,7 +1756,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix"    => 'Check if `dh_installsystemd` might need to be passed some different options (as an example `--no-start` might also need to be passed to `dh_installsystemd` if it was previously used with `dh_installinit`).',
 		},
 		{
-			"title"    => 'The third-party `dh_golang` now defaults to honring `DH_GOLANG_EXCLUDES` also when installing',
+			"title"    => 'The third-party `dh_golang` now defaults to honoring `DH_GOLANG_EXCLUDES` also when installing',
 			"howtofix" => 'If the package uses `dh_golang` and `DH_GOLANG_EXCLUDES`, check if the resulting `.deb` is as expected. Set `DH_GOLANG_EXCLUDES_ALL` to `false` to revert to the previous behavior.',
 			'docs'     => [
 				"man:Debian::Debhelper::Buildsystem::golang(3)",
@@ -1825,17 +1850,20 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 		},
 		{
 			"title"            => "The order of `dh_strip_nondeterminism`, `dh_compress`, and `dh_fixperm` has changed.",
+			"is_relevant"      => \&_uses_dh,
 			"howtofix"         => "Do a rebuild and validate everything behaves as expected - including checking the generated `.deb` files. Be extra careful of unexpected permissions changes or third-party add-ons no longer working as expected.",
 			"careful"          => "Silent misbuilds (invalid permissions)",
 		},
 		{
-			"title"    => "The `dh_installsysusers` tool is now included in the default sequence.",
-			"howtofix" => "Remove any manual activation of the `installsysusers` sequence. If you have hook targets that call the helper, they may no longer be necessary.",
+			"title"       => "The `dh_installsysusers` tool is now included in the default sequence.",
+			"is_relevant" => \&_uses_dh,
+			"howtofix"    => "Remove any manual activation of the `installsysusers` sequence. If you have hook targets that call the helper, they may no longer be necessary.",
 		},
+
 		{
 			"title"            => "The `dh_installalternatives` tool is now run after `dh_link`",
 			"howtofix"         => "Do a rebuild plus install test to validate everything behaves as expected.",
-			"is_relevant"       => sub {return _has_pkgfile('alternatives')},
+			"is_relevant"       => sub {return _uses_dh() && _has_pkgfile('alternatives')},
 		},
 		{
 			"title"       => "Hook targets for `dh_gconf` will now cause an error",
@@ -1880,7 +1908,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 				}
 				return 0;
 			},
-			"howtofix"    => 'Instances of `Pre-Depends: ${shlibs:Depends}` can now be removed since relationship variables are applied autoomatically, and `Essential: yes` makes `dh_shlibdeps` use `${shlibs:Pre-Depends}` by default.',
+			"howtofix"    => 'Instances of `Pre-Depends: ${shlibs:Depends}` can now be removed since relationship variables are applied automatically, and `Essential: yes` makes `dh_shlibdeps` use `${shlibs:Pre-Depends}` by default.',
 			"docs"     => [
 				"<https://lists.debian.org/debian-devel/2024/02/msg00230.html>",
 				"<https://lists.debian.org/debian-devel/2024/03/msg00030.html>",
@@ -1970,6 +1998,18 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 	]
 );
 
+sub _linkify {
+	my ($arg) = @_;
+	if ($arg =~ m/^man:(\S+)[(]([^)]+)[)]$/) {
+		my ($name, $section) = ($1, $2);
+		return "[${arg}](https://manpages.debian.org/${name}.${section})";
+	}
+	if ($arg =~ m/^#(\d+)$/) {
+		return "[${arg}](https://bugs.debian.org/$1)";
+	}
+	return $arg;
+}
+
 sub _process_upgrade_items {
 	my ($upgrade_items) = @_;
 	my (@relevant, @irrelevant);
@@ -1977,7 +2017,8 @@ sub _process_upgrade_items {
 		my @template = (
 			"#### $item->{title}",
 			'',
-			'Todo:',
+			'Checklist:',
+			'',
 			' * [ ] Reviewed if this item is relevant.',
 			' * [ ] Performed the relevant migration (if this item is relevant and anything was needed).',
 			'',
@@ -1992,11 +2033,12 @@ sub _process_upgrade_items {
 			push(@template, "How to validate if this item is relevant: ${validate}", '');
 		}
 		if (defined(my $lintian = $item->{'lintian'})) {
-			push(@template, "Lintian: ${lintian}", '');
+			my $link = _linkify($lintian);
+			push(@template, "Lintian: ${link}", '');
 		}
 		if (defined(my $docs = $item->{'docs'})) {
-			push(@template, "Related docs:");
-			for my $doc (@{$docs}) {
+			push(@template, "Related docs:", '');
+			for my $doc (map { _linkify($_) } @{$docs}) {
 				push(@template, " * ${doc}");
 			}
 			push(@template, '');

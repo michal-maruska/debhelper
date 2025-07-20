@@ -10,9 +10,9 @@ This document is an upgrade checklist of all the supported debhelper compat leve
 lists all the supported debhelper compat levels.
 
 The B<dh_assistant compat-upgrade-checklist> command can provide a package specific upgrade
-checklist (requires B<debhelper/13.25> or later). Its main limitation is accuracy of its
-heuristics and coverage of older compat levels. Please review the documentation of
-L<dh_assistant(1)> for details.
+checklist from compat 7 and up (requires B<debhelper/13.25> or later). Its main limitation
+is accuracy of its heuristics. Please review the documentation of L<dh_assistant(1)> for
+details.
 
 Information about how to declare the compat level is in L<debhelper(7)/COMPATIBILITY LEVELS>.
 
