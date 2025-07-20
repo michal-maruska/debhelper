@@ -822,7 +822,7 @@ be applying a sledgehammer where you needed a different tool.
 
 =head2 compat-upgrade-checklist (EXEC)
 
-B<Synopsis>: B<dh_assistant> B<compat-upgrade-checklist>
+B<Synopsis>: B<dh_assistant> B<compat-upgrade-checklist> [B<--target-compat> I<N>]
 
 This command generates a compat upgrade checklist for the current package.
 
@@ -841,12 +841,29 @@ as they process to a file a la:
 	# Finally, remove the checklist.
 	rm -f debian/compat-upgrade-checklist.md  # when the migration is complete
 
-The command will provide a checklist up to latest stable compat level.
+The command will provide a checklist up to latest stable compat level or the compat level provided
+via the B<--target-compat> option.
 
+This command accepts the following options:
+
+=over 4
+
+=item B<--target-compat> I<N>
+
+Request the upgrade checklist to stop at the provided compat level rather than the highest stable compat
+level. This option can be used to limit the checklist to a given compat level or request checklists
+for experimental compat levels.
+
+The option I<cannot> be used to generate a checklist for downgrading to a previous compat level. Trying
+to do so will result in an error message.
+
+=back
 
 Note: If you run this command from a git checkout of B<debhelper>, the behavior is slight different, since
 it will not correctly track which compat levels are stable (it is a build-time inserted property). As such,
-you will see experimental compat levels in the checklists in this case.
+you will see experimental compat levels in the checklists by default, and they will B<not> be marked as such.
+If you use the git checkout, it falls on you to be extra careful with these limitations of the generated
+checklist.
 
 =head2 supports (CFFA)
 
@@ -2069,7 +2086,12 @@ sub compat_upgrade_checklist {
     _allow_unsafe_execution();
     require Getopt::Long;
     Getopt::Long::config('no_ignore_case');
-	my %options;
+	my $highest_stable = Debian::Debhelper::Dh_Lib::HIGHEST_STABLE_COMPAT_LEVEL;
+	$highest_stable //= Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL;
+	my $target_compat = $highest_stable;
+	my %options = (
+		"target-compat=i" => \$target_compat,
+	);
 	my (undef, $declared_compat, undef) = Debian::Debhelper::Dh_Lib::get_compat_info();
     Getopt::Long::GetOptionsFromArray(\@ARGV, %options)
         or error("Could not parse the arguments");
@@ -2077,10 +2099,20 @@ sub compat_upgrade_checklist {
         my $value = $ARGV[0];
         error("$COMMAND: No non-options supported - please remove ${value}");
     }
-	my $highest_stable = Debian::Debhelper::Dh_Lib::HIGHEST_STABLE_COMPAT_LEVEL;
-	$highest_stable //= Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL;
 	if ($declared_compat >= $highest_stable) {
-		print STDERR "The package is already using the highest stable compat level supported (or is using an experimental compat level)\n";
+		warning("The package is already using the highest stable compat level supported (or is using an experimental compat level)");
+		exit(0);
+	}
+	if ($target_compat > Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL) {
+		my $max_level = Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL;
+		warning("The compat level ${target_compat} is higher than the max level (${max_level}) supported by this version of debhelper. ");
+		exit(0);
+	}
+	if ($target_compat <= $declared_compat) {
+		if ($target_compat != $declared_compat) {
+			error("Going from compat ${declared_compat} to ${target_compat} would be a downgrade, which is not supported");
+		}
+		warning("The package is already at ${target_compat}.");
 		exit(0);
 	}
 	if ($declared_compat < Debian::Debhelper::Dh_Lib::MIN_COMPAT_LEVEL and not exists($UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM{$declared_compat})) {
@@ -2102,16 +2134,20 @@ sub compat_upgrade_checklist {
 		"The upgrade checklist will attempt to filter out irrelevant items. However, the",
 		"detection code is not 100% reliable. Be careful with trusting it blindly.",
 		'',
-		'This checklist is based on the full checklist in [man:debhelper-compat-upgrade-checklist(7)].',
+		'This checklist is based on the full checklist in ' . _linkify('man:debhelper-compat-upgrade-checklist(7)') . '.',
+		'',
+		"Target compat was: ${target_compat}",
 		'',
 		'[man:debhelper-compat-upgrade-checklist(7)]: https://manpages.debian.org/unstable/debhelper/debhelper-compat-upgrade-checklist.7.en.html',
 		'',
 	);
-	for my $compat (($declared_compat+1..$highest_stable)) {
+	for my $compat (($declared_compat+1..$target_compat)) {
 		my $prev_compat = $compat - 1;
 		my $items = $UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM{$prev_compat};
+		my $compat_warning = "";
+		$compat_warning = " [EXPERIMENTAL]" if $compat > $highest_stable;
 		push(@checklist,
-			"## Upgrading from ${prev_compat} to ${compat}",
+			"## Upgrading from ${prev_compat} to ${compat}${compat_warning}",
 			'',
 		);
 		if (not defined($items)) {
