@@ -132,6 +132,18 @@ B<dh_installinitramfs> in the default B<dh> sequence.
 
 =item -
 
+The B<dh_dwz> command has been removed from the default sequence. If it is still desired,
+add B<dh-sequence-dwz> to B<Build-Depends-Arch> or run it in
+B<execute_before_dh_strip-arch> with B<-a> to get the closest emulation of the previous
+behavior.
+
+Note: The B<dh_dwz> command will cause a lot of differences in the generated debug symbols.
+If you use B<diffoscope> as part of your compat upgrade checks, you may want to temporarily
+use B<dh_dwz> to keep the delta reviewable while upgrading and then remove B<dh_dwz>
+afterwards.
+
+=item -
+
 Use of the B<dh_gconf> command in override and hook targets now causes
 an error.  The B<dh_gconf> command has been a no-op for years and was
 removed in debhelper 13.4.

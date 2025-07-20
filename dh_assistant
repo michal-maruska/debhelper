@@ -1883,6 +1883,17 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"is_relevant"       => sub {return _uses_dh() && _has_pkgfile('alternatives')},
 		},
 		{
+			"title"            => "The `dh_dwz` is no longer included in the default sequence",
+			"howtofix"         => "If still needed, add `dh-sequence-dwz` to `Build-Depends-Arch`. Otherwise, remove any hook targets for the command. Note, this change will cause a lot of noise in the diffoscope output if it used when validating the upgrade.",
+			"is_relevant"       => sub {
+				return 1 if _has_hook_target_for_cmd('dh_dwz');
+				for my $p (getpackages()) {
+					return _uses_dh() if not package_is_arch_all($p);
+				}
+				return 0;
+			},
+		},
+		{
 			"title"       => "Hook targets for `dh_gconf` will now cause an error",
 			"howtofix"    => "Remove any lingering hook targets. A re-build will catch the issues.",
 			"is_relevant" => sub {return _has_hook_target_for_cmd('dh_gconf')},
