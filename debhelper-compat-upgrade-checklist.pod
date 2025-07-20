@@ -127,20 +127,14 @@ helper tool will process systemd sysusers files.
 
 =item -
 
-The B<dh_installsystemduser> tool will default to enabling systemd user units,
-start them on installation, restart them on upgrades and stop them on uninstalling
-the package.
+The B<dh_installalternatives> tool will now be run after B<dh_link> rather than after
+B<dh_installinitramfs> in the default B<dh> sequence.
 
 =item -
 
 Use of the B<dh_gconf> command in override and hook targets now causes
 an error.  The B<dh_gconf> command has been a no-op for years and was
 removed in debhelper 13.4.
-
-=item -
-
-The B<dh_installalternatives> tool will now be run after B<dh_link> rather than after
-B<dh_installinitramfs> in the default B<dh> sequence.
 
 =item -
 
@@ -182,6 +176,12 @@ the B<single-binary> addon will detect the mismatch and warn the maintainer of w
 about to happen.
 
 =back
+
+=item -
+
+The B<dh_installsystemduser> tool will default to enabling systemd user units,
+start them on installation, restart them on upgrades and stop them on uninstalling
+the package.
 
 =item -
 

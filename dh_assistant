@@ -1833,9 +1833,9 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix" => "Remove any manual activation of the `installsysusers` sequence. If you have hook targets that call the helper, they may no longer be necessary.",
 		},
 		{
-			"title"    => "The `dh_installsystemduser` tool now enables and starts/stops user level services by default.",
-			"howtofix" => "If the package has user level `systemd` services, validate that the new default works for the services in question.",
-			"careful"  => "Silent misbuilds (user services behaving differently that desired)",
+			"title"            => "The `dh_installalternatives` tool is now run after `dh_link`",
+			"howtofix"         => "Do a rebuild plus install test to validate everything behaves as expected.",
+			"is_relevant"       => sub {return _has_pkgfile('alternatives')},
 		},
 		{
 			"title"       => "Hook targets for `dh_gconf` will now cause an error",
@@ -1857,6 +1857,11 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"title"       => "The `dh` sequencer will (with a warning) default to activating the `single-binary` sequence for single binary source packages.",
 			"is_relevant" => sub {return _is_single_binary_addon_candidate_pending_opt_in()},
 			"howtofix"    => "Add `dh-sequence-single-binary` to `Build-Depends` (keep previous behavior and no overrides of `dh_auto_install`) or pass `--without single-binary` to `dh` (accept new behavior or overriding of `dh_auto_install`).",
+		},
+		{
+			"title"    => "The `dh_installsystemduser` tool now enables and starts/stops user level services by default.",
+			"howtofix" => "If the package has user level `systemd` services, validate that the new default works for the services in question.",
+			"careful"  => "Silent misbuilds (user services behaving differently that desired)",
 		},
 		{
 			"title"    => "The `dh_gencontrol` will now apply relationship variables automatically.",
