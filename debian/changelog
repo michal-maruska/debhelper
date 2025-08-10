@@ -1,6 +1,4 @@
-debhelper (13.25~1.gbp3d6378) UNRELEASED; urgency=medium
-
-  ** SNAPSHOT build @3d63788c01804f8d003b99f2ad5ae7256ddd1e9c **
+debhelper (13.25) unstable; urgency=medium
 
   [ Niels Thykier ]
   * debhelper-documentation.json: Correct command for `.ucf` files
@@ -14,6 +12,7 @@ debhelper (13.25~1.gbp3d6378) UNRELEASED; urgency=medium
   * dh_assistant: Provide a compat upgrade checklist when upgrading from
     compat 7 and on. This can be done via the command
     `dh_assistant compat-upgrade-checklist`.
+  * No longer run `dh_dwz` by default in compat 14+ (Closes: 1016563)
 
   [ Andrea Pappacoda ]
   * dh_installmodules: install .modprobe files in /usr/lib with compat 14+
@@ -25,7 +24,7 @@ debhelper (13.25~1.gbp3d6378) UNRELEASED; urgency=medium
   [ Noah Meyerhans ]
   * dh_installsystemd: Always stop the service on remove (Closes: #1079181)
 
- -- Niels Thykier <niels@thykier.net>  Sun, 13 Jul 2025 17:24:02 +0000
+ -- Niels Thykier <niels@thykier.net>  Sun, 10 Aug 2025 06:51:00 +0000
 
 debhelper (13.24.2) unstable; urgency=medium
 
