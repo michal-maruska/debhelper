@@ -78,6 +78,8 @@ slash.  Any content in these directories will be removed as well.
 
 =cut
 
+# INTROSPECTABLE: CONFIG-FILES path(debian/clean)
+
 init(options => {
 		'dirs-only' => \$dh{D_FLAG},
 		'keep|k' => \$dh{K_FLAG},

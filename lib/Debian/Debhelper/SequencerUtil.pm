@@ -878,6 +878,9 @@ sub _stamp_target {
 				for my $opt (@behavior_options) {
 					return 0 if exists($Debian::Debhelper::DH::SequenceState::seen_options{$opt});
 				}
+			} elsif ($type eq 'path') {
+				next if $need =~ m{(?:\A|.*/)[.][.]?(?:/.*|\Z)};
+				return 0 if -e $need;
 			} elsif ($type eq 'buildsystem') {
 				require Debian::Debhelper::Dh_Buildsystems;
 				my $system = Debian::Debhelper::Dh_Buildsystems::load_buildsystem(undef, $need);

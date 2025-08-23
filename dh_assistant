@@ -626,11 +626,12 @@ can have the following keys:
 
 =item file-type
 
-The type of config file detected. At the time of writing, this will always be B<pkgfile>. However,
+The type of config file detected. At the time of writing, this will either be B<pkgfile> or B<path>. However,
 other values may appear in the future.
 
-The B<pkgfile> key means that the config file is a B<debhelper pkgfile> (named after the B<pkgfile> sub
-in L<Debian::Debhelper::Dh_Lib> that locates the file).
+When it is B<pkgfile>, then the config file is a B<debhelper pkgfile> (named after the B<pkgfile> sub
+in L<Debian::Debhelper::Dh_Lib> that locates the file). The value denoted by the B<pkgfile> key will
+be the I<stem> of the B<pkgfile> (the I<install> in B<< debian/package. I<install> >>).
 
 =item pkgfile
 
@@ -645,6 +646,14 @@ Typically names for these files are:
      debian/PACKAGE.PKGFILE
 
 However, there are more variants caused by B<--name> plus architecture specific suffixes.
+
+=item path
+
+When B<file-type> is B<path>, this key defines the static path of the configuration. An example,
+this will be B<debian/clean> for L<dh_clean(1)>'s config file and B<debian/not-installed> for
+L<dh_missing(1)>.
+
+When B<file-type> is B<not> B<path>, then this key will be absent.
 
 =item internal
 
@@ -683,7 +692,7 @@ hook targets for the command.
 If present, this denotes the B<dh> add-on that removed the command from the sequence (thereby disabling
 this command for that package).
 
-Note this field is not present in all cases even when B<is-active> is true. As an example, as obsolete
+Note this field is not present in all cases regardless of the value of B<is-active>. As an example, as obsolete
 commands (such as B<dh_gconf>) are not part of any sequence by the time they are marked as obsolete.
 
 If you (as a consumer) need to know whether a command is obsolete or the particular reason why a command
@@ -836,10 +845,10 @@ is not a goal). Typically, the user will want to direct standard output and then
 as they process to a file a la:
 
     dh_assistant compat-upgrade-checklist > debian/compat-upgrade-checklist.md
-	editor debian/compat-upgrade-checklist.md
-	# Iterate through the checklist, tweak the packaging, cross off items from the checklist (rinse and repeat)
-	# Finally, remove the checklist.
-	rm -f debian/compat-upgrade-checklist.md  # when the migration is complete
+    editor debian/compat-upgrade-checklist.md
+    # Iterate through the checklist, tweak the packaging, cross off items from the checklist (rinse and repeat)
+    # Finally, remove the checklist.
+    rm -f debian/compat-upgrade-checklist.md  # when the migration is complete
 
 The command will provide a checklist up to latest stable compat level or the compat level provided
 via the B<--target-compat> option.
@@ -1303,27 +1312,33 @@ sub list_commands {
 
 sub _extract_annotations {
     my ($command) = @_;
+    my $has_explicit_no_config = 0;
     my @annotations;
 
-	foreach my $dir (split(':', $ENV{PATH})) {
-		if (open (my $h, "<", "$dir/$command")) {
-			while (<$h>) {
-				if (m/PROMISE: DH NOOP( WITHOUT\s+(.*))?\s*$/) {
-					if (defined($2)) {
+    foreach my $dir (split(':', $ENV{PATH})) {
+        if (open (my $h, "<", "$dir/$command")) {
+            while (<$h>) {
+                if (m/PROMISE: DH NOOP( WITHOUT\s+(.*))?\s*$/) {
+                    if (defined($2)) {
                         push(@annotations, split(' ', $2));
                     } else {
                         push(@annotations, 'always-skip');
                     }
-				}
-                if (m/INTROSPECTABLE: CONFIG-FILES\s+(.*)\s*$/) {
-                    push(@annotations, split(' ', $1));
                 }
-			}
-			close $h;
-			return @annotations;
-		}
-	}
-	return;
+                if (m/INTROSPECTABLE: CONFIG-FILES\s+(.*)\s*$/) {
+                    my $anno = $1 // '';
+                    if ($anno eq 'NONE') {
+                        $has_explicit_no_config = 1;
+                    } else {
+                        push(@annotations, split(' ', $anno));
+                    }
+                }
+            }
+            close $h;
+            return $has_explicit_no_config, @annotations;
+        }
+    }
+    return;
 }
 
 sub list_guessed_dh_config_files {
@@ -1352,23 +1367,25 @@ sub list_guessed_dh_config_files {
 
     my ($active_commands, $disabled_cmds, $unloadables) = _all_sequence_commands(1, @addon_requests);
     my $pkg_files = {};
+    my $path_files = {};
     my @all_commands = (@{$active_commands}, keys(%{$disabled_cmds}));
+    my (%known_no_config_files, %has_config_files);
     for my $command (@all_commands) {
-        my @annotations = _extract_annotations($command);
+        my ($has_explicit_no_config, @annotations) = _extract_annotations($command);
+        $known_no_config_files{$command} = 1 if $has_explicit_no_config;
         next if not @annotations or $annotations[0] eq 'always-skip';
         my $bug_950723;
         for my $annotation (@annotations) {
             my $type = 'pkgfile';
-			my $need = $annotation;
-			if ($annotation =~ m/^([a-zA-Z0-9-_]+)\((.*)\)$/) {
-				($type, $need) = ($1, $2);
-			}
-			if ($type eq 'internal') {
-				$bug_950723 = 1 if $need eq 'bug#950723';
-			}
-            next if $type ne 'pkgfile' and $type ne 'pkgfile-logged';
+            my $need = $annotation;
+            if ($annotation =~ m/^([a-zA-Z0-9-_]+)\((.*)\)$/) {
+                ($type, $need) = ($1, $2);
+            }
+            if ($type eq 'internal') {
+                $bug_950723 = 1 if $need eq 'bug#950723';
+            }
+            next if $type ne 'pkgfile' and $type ne 'pkgfile-logged' and $type ne 'path';
             my $key = "pkgfile/${need}";
-            my $existing = $pkg_files->{$key};
             my $is_active = not exists($disabled_cmds->{$command});
             my $command_data = {
                 'command'   => $command,
@@ -1378,26 +1395,52 @@ sub list_guessed_dh_config_files {
                 my $removed_by = $disabled_cmds->{$command};
                 $command_data->{'removed-by'} = $removed_by if $removed_by;
             }
-            if (defined($existing)) {
-                push(@{$existing->{'commands'}}, $command_data);
+            if ($type eq 'path') {
+                next if $need =~ m{(?:\A|.*/)[.][.]?(?:/.*|\Z)};
+                my $existing = $path_files->{$key};
+                if (defined($existing)) {
+                    push(@{$existing->{'commands'}}, $command_data);
+                } elsif ($type eq 'path') {
+                    $existing = {
+                        'file-type' => 'path',
+                        'path'      => $need,
+                        'commands'  => [$command_data],
+                    };
+                    $path_files->{$key} = $existing;
+                }
             } else {
-                $existing = {
-                    'file-type' => 'pkgfile',
-                    'pkgfile'   => $need,
-                    'commands'  => [$command_data],
-                };
-                $pkg_files->{$key} = $existing;
+                my $existing = $pkg_files->{$key};
+                if (defined($existing)) {
+                    push(@{$existing->{'commands'}}, $command_data);
+                } else {
+                    $existing = {
+                        'file-type' => 'pkgfile',
+                        'pkgfile'   => $need,
+                        'commands'  => [$command_data],
+                    };
+                    $pkg_files->{$key} = $existing;
+                }
+                if ($bug_950723) {
+                    $existing->{"internal"}{"bug#950723"} = JSON::PP::true;
+                }
             }
-            if ($bug_950723) {
-                $existing->{"internal"}{"bug#950723"} = JSON::PP::true;
-            }
+            $has_config_files{$command} = 1;
         }
     }
 
     my @config_files = values(%{$pkg_files});
+    push(@config_files, values(%{$path_files}));
     my %result = (
         "config-files" => \@config_files,
     );
+    my @commands_unknown_state = grep {
+        not exists($known_no_config_files{$_})
+        and not exists($has_config_files{$_})
+        and not exists($disabled_cmds->{$_})
+    } @all_commands;
+    if (@commands_unknown_state) {
+        $result{'commands-not-introspectable'} = \@commands_unknown_state;
+    }
     if (@{$unloadables}) {
         my @issues;
         for my $addon (@{$unloadables}) {

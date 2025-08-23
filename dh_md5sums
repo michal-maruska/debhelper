@@ -46,6 +46,8 @@ being listed in the md5sums file.
 
 =cut
 
+# INTROSPECTABLE: CONFIG-FILES NONE
+
 init(options => {
 	"x" => \$dh{INCLUDE_CONFFILES}, # is -x for some unknown historical reason..
 	"include-conffiles" => \$dh{INCLUDE_CONFFILES},

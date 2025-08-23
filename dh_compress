@@ -77,6 +77,8 @@ Debian policy, version 3.0
 
 =cut
 
+# INTROSPECTABLE: CONFIG-FILES pkgfile(compress)
+
 init();
 
 on_pkgs_in_parallel {

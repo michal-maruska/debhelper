@@ -35,6 +35,8 @@ L<debhelper(7)> for these.
 
 =cut
 
+# INTROSPECTABLE: CONFIG-FILES NONE
+
 init();
 
 on_pkgs_in_parallel {
