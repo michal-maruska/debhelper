@@ -1,3 +1,15 @@
+debhelper (13.26) unstable; urgency=medium
+
+  [ Niels Thykier ]
+  * dh_assistant: List files with unclear config file state
+  * dh_assistant: Provide tool-assistance migration hints for compat upgrades
+  * Regenerate POT and PO files
+
+  [ Américo Monteiro ]
+  * Updated Portuguese translation for debhelper's man page (Closes: #1111112)
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 24 Aug 2025 07:45:40 +0000
+
 debhelper (13.25) unstable; urgency=medium
 
   [ Niels Thykier ]
