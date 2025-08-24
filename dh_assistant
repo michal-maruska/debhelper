@@ -1459,7 +1459,7 @@ sub _is_single_binary_addon_candidate_pending_opt_in {
 }
 
 sub _is_single_binary_package {
-	return getpackages();
+	return scalar(getpackages()) < 2;
 }
 
 sub _first_package {
@@ -1991,9 +1991,11 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix" => 'Third-party build systems will need a code change to support this. For `debhelper` provided build systems that **supports** `install` (such as `autoconf`, `meson`, `cmake`), this is done by default and any `execute_after_dh_auto_install` to run `chmod -R u+rwX` can be removed.',
 		},
 		{
-			"title"       => 'The `debhelper` configuration files without a package prefix (`debian/install`) will now cause a warning for source packages that build 2+ binary packages. Will become an error in compat 15.',
-			"is_relevant" => sub {return not _is_single_binary_package();},
-			"howtofix"    => "Rename files like `debian/install` to `debian/<PACKAGE>.install` (etc.). Notable exceptions are `debian/changelog`, `debian/NEWS` and `debian/copyright`.",
+			"title"               => 'The `debhelper` configuration files without a package prefix (`debian/install`) will now cause a warning for source packages that build 2+ binary packages. Will become an error in compat 15.',
+			"is_relevant"         => sub {return not _is_single_binary_package();},
+			"auto_migration"      => "debputy migrate-from-dh --migration-target=dh-package-prefixed-config-files",
+			"auto_migration_deps" => ['debputy (>= 0.1.73~)', 'debhelper (>= 13.26~)'],
+			"howtofix"            => "Rename files like `debian/install` to `debian/<PACKAGE>.install` (etc.). Notable exceptions are `debian/changelog`, `debian/NEWS` and `debian/copyright`.",
 		},
 		{
 			"title"       => 'The `debhelper` configuration files using "name"-segment and without a package prefix (`debian/install`) will now cause a warning. Will become an error in compat 15.',
@@ -2022,7 +2024,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix"    => 'Check the override target for `dh_auto_install` for parameters passed to `make install` and replace them with `cmake --install` compatible options',
 		},
 		{
-			"title"       => 'The `meson` build system now passes`--auto-features=enabled`',
+			"title"       => 'The `meson` build system now passes `--auto-features=enabled`',
 			"is_relevant" => sub {return _uses_build_system('meson')},
 			"howtofix"    => 'Check if any `meson` features need to be explicitly disabled.',
 		},
@@ -2094,8 +2096,24 @@ sub _process_upgrade_items {
 			' * [ ] Performed the relevant migration (if this item is relevant and anything was needed).',
 			'',
 		);
+		if (defined(my $auto_migration = $item->{'auto_migration'})) {
+			my $auto_migration_deps = $item->{'auto_migration_deps'};
+			my @commands;
+			if (defined($auto_migration_deps)) {
+				my $deps = escape_shell(join(", ", @{$auto_migration_deps}));
+				push(@commands, "apt satisfy ${deps}");
+			}
+			push(@commands, $auto_migration);
+			push(@template,
+				'Tool-assisted migration:',
+				'```shell',
+				(map { "    $_" } @commands),
+				'```',
+				'',
+			);
+		}
 		if (defined(my $howtofix = $item->{'howtofix'})) {
-			push(@template, $howtofix, '');
+			push(@template, "Manual migration: $howtofix", '');
 		}
 		if (defined(my $careful = $item->{'careful'})) {
 			push(@template, "**Risk** if not processed correctly: ${careful}", '');
@@ -2115,7 +2133,8 @@ sub _process_upgrade_items {
 			push(@template, '');
 		}
 		my $has_heuristic = exists($item->{"is_relevant"}) ? 1 : 0;
-		my $is_relevant = not $has_heuristic or $item->{"is_relevant"}();
+		my $is_relevant_heuristic = $item->{"is_relevant"} // sub { return 1; };
+		my $is_relevant = $is_relevant_heuristic->();
 		if ($has_heuristic) {
 			my $result = $is_relevant ? "Manual review needed" : "Probably irrelevant to this package";
 			push(@template, "Heuristic-Result: ${result}");
@@ -2125,7 +2144,7 @@ sub _process_upgrade_items {
 		push(@template, '');
 
 		my $processed_item = join("\n", @template);
-		if (not $has_heuristic or $item->{"is_relevant"}()) {
+		if (not $has_heuristic or $is_relevant) {
 			push(@relevant, $processed_item);
 		} else {
 			push(@irrelevant, $processed_item);
