@@ -42,6 +42,7 @@ our @THIRD_PARTY_BUILDSYSTEMS = (
 	'mkcmake',
 	'bmake',
 	'golang',
+	'fortran',
 );
 
 # Visible for dh_assistant's sake; not API for external tools!
