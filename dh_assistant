@@ -127,14 +127,15 @@ debhelper's auto-detection logic.
 
 The value is valid as a parameter for the B<--buildsystem> option.
 
-The special value B<none> is used to denote that no build system would be used.  This value
-is not present in B<--list> parameter for the B<dh_auto_*> commands, but since debhelper/12.9
-the value is accepted for the B<--buildsystem> option.
+The special value B<"none"> is used to denote that no build system would be used (that is,
+a JSON I<string>).  This value is not present in B<--list> parameter for the B<dh_auto_*>
+commands, but since debhelper/12.9 the value is accepted for the B<--buildsystem> option.
+
 
 Note that auto-detection is subject to limitations in regards to third-party build systems.
 While debhelper I<does> support auto-detecting some third-party build systems, they must be
 installed for the detection to work.  If they are not installed, the detection logic silently
-skips that build system (often resulting in B<build-system> being B<none> in the output).
+skips that build system (often resulting in B<build-system> being B<"none"> in the output).
 
 =item *
 
