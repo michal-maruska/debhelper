@@ -343,6 +343,14 @@ using the files will trigger warnings on usage.
 
 In compat 15 (or later), this is changed to an error.
 
+For most packages, this item can be fixed by running:
+
+     apt-get satisfy 'debputy (>= 0.1.73~), debhelper (>= 13.26~)'
+     debputy migrate-from-dh --migration-target=dh-package-prefixed-config-files
+
+The only known caveat are architecture specific configuration files (such as
+F<debian/symbols.amd64> or F<debian/install.amd64>).
+
 =item -
 
 It now triggers a warning to use a packaging file without the package prefix for
@@ -355,6 +363,15 @@ if you had a F<debian/bar.service> with the following snippet in F<debian/rules>
 Then you need to rename F<debian/bar.service> to F<debian/foo.bar.service>.
 
 In compat 15 (or later), this is changed to an error.
+
+For most packages, this item can be fixed by running:
+
+     apt-get satisfy 'debputy (>= 0.1.73~), debhelper (>= 13.26~)'
+     debputy migrate-from-dh --migration-target=dh-package-prefixed-config-files
+
+The only known caveat are architecture specific configuration files. The B<debhelper>
+stack does not accept any config files that have architecture restrictions B<and>
+B<--name>. However, third-party add-ons might.
 
 =item -
 
