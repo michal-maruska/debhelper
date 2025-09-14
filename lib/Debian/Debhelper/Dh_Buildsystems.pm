@@ -30,7 +30,6 @@ our @BUILDSYSTEMS = (
 	"cmake+ninja",
 	"ant",
 	"qmake",
-	"qmake_qt4",
 	"qmake6",
 	"meson+ninja",
 	"ninja",
