@@ -466,8 +466,20 @@ sub escape_shell {
 			# This does make -V"foo bar" turn into "-Vfoo bar",
 			# but that will be parsed identically by the shell
 			# anyway..
-			$word=~s/([\n`\$"\\])/\\$1/g;
-			push @ret, "\"$word\"";
+			#
+			# One special-case is `WORD=foo bar` (or `--opt=foo bar`),
+			# which we will prettify a it.
+
+			if ($word =~ m{^(-*[\w_\-]+)=(.+)$}) {
+				my ($opt, $value) = ($1, $2);
+				$value =~ s/([\n`\$"\\])/\\$1/g;
+				# Prefer `--opt="foo bar"` over `"--opt=foo bar"`
+				push(@ret, "${opt}=\"${value}\"");
+			} else {
+				$word =~ s/([\n`\$"\\])/\\$1/g;
+				push(@ret, "\"$word\"");
+			}
+
 		}
 		else {
 			# This list is from _Unix in a Nutshell_. (except '#')
