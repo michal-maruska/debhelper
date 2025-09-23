@@ -226,9 +226,13 @@ variable I<FOO> is set (it can be set to the empty string).
 =head3 Substitution limits
 
 To avoid infinite loops and resource exhaustion, debhelper will stop
-with an error if the text contains many substitution variables (50) or
-they expand beyond a certain size (4096 characters or 3x length of
-the original input - whichever is bigger).
+with an error if the token contains many substitution variables (50) or
+the total size of the expanded value exceed a certain size (4096
+characters or 3x length of the original input - whichever is bigger).
+
+Note the limit is per token. Every helper decides its own definition
+of a token. The common case of files like F<< debian/I<package>.install >>,
+each token is a file/path name.
 
 =head3 Substitution limitations: filtering
 
