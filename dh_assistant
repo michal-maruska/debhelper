@@ -2173,10 +2173,6 @@ sub compat_upgrade_checklist {
         my $value = $ARGV[0];
         error("$COMMAND: No non-options supported - please remove ${value}");
     }
-	if ($declared_compat >= $highest_stable) {
-		warning("The package is already using the highest stable compat level supported (or is using an experimental compat level)");
-		exit(0);
-	}
 	if ($target_compat > Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL) {
 		my $max_level = Debian::Debhelper::Dh_Lib::MAX_COMPAT_LEVEL;
 		warning("The compat level ${target_compat} is higher than the max level (${max_level}) supported by this version of debhelper. ");
