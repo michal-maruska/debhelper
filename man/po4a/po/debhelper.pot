@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2025-09-21 10:37+0200\n"
+"POT-Creation-Date: 2025-09-23 19:52+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -733,7 +733,7 @@ msgstr ""
 
 #. type: =item
 #: debhelper.pod:372 dh_compress:56 dh_dwz:56 dh_installchangelogs:89
-#: dh_installdocs:109 dh_installexamples:84 dh_link:78 dh_makeshlibs:154
+#: dh_installdocs:109 dh_installexamples:88 dh_link:78 dh_makeshlibs:154
 #: dh_md5sums:35 dh_shlibdeps:34 dh_strip:42
 msgid "B<-X>I<item>, B<--exclude=>I<item>"
 msgstr ""
@@ -1102,7 +1102,7 @@ msgstr ""
 
 #. type: =head1
 #: debhelper.pod:559 dh_auto_test:48 dh_dwz:69 dh_installcatalogs:67
-#: dh_installdocs:202 dh_installemacsen:75 dh_installexamples:96
+#: dh_installdocs:207 dh_installemacsen:75 dh_installexamples:100
 #: dh_installinit:204 dh_installinitramfs:60 dh_installman:131
 #: dh_installmodules:58 dh_installudev:50 dh_installwm:66 dh_installxfonts:40
 #: dh_movefiles:67 dh_strip:119 dh_usrlocal:60 dh_systemd_enable:103
@@ -1847,14 +1847,14 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: debhelper.pod:941 debhelper-compat-upgrade-checklist.pod:1100
+#: debhelper.pod:941 debhelper-compat-upgrade-checklist.pod:1101
 #: debhelper-obsolete-compat.pod:178 dh:899 dh_auto_build:54 dh_auto_clean:56
 #: dh_auto_configure:59 dh_auto_install:104 dh_auto_test:65 dh_bugfiles:140
 #: dh_builddeb:178 dh_clean:191 dh_compress:252 dh_dwz:177 dh_fixperms:167
 #: dh_gencontrol:232 dh_icons:77 dh_install:392 dh_installcatalogs:135
 #: dh_installchangelogs:417 dh_installcron:87 dh_installdeb:447
-#: dh_installdebconf:247 dh_installdirs:138 dh_installdocs:477
-#: dh_installemacsen:166 dh_installexamples:189 dh_installifupdown:79
+#: dh_installdebconf:247 dh_installdirs:138 dh_installdocs:482
+#: dh_installemacsen:166 dh_installexamples:193 dh_installifupdown:79
 #: dh_installinfo:130 dh_installinit:413 dh_installinitramfs:98
 #: dh_installlogcheck:88 dh_installlogrotate:60 dh_installman:427
 #: dh_installmanpages:200 dh_installmenu:102 dh_installmime:78
@@ -1902,8 +1902,8 @@ msgstr ""
 #: dh_builddeb:184 dh_clean:197 dh_compress:258 dh_dwz:183 dh_fixperms:173
 #: dh_gencontrol:238 dh_icons:83 dh_install:398 dh_installcatalogs:141
 #: dh_installchangelogs:423 dh_installcron:93 dh_installdeb:453
-#: dh_installdebconf:253 dh_installdirs:144 dh_installdocs:483
-#: dh_installemacsen:173 dh_installexamples:195 dh_installifupdown:85
+#: dh_installdebconf:253 dh_installdirs:144 dh_installdocs:488
+#: dh_installemacsen:173 dh_installexamples:199 dh_installifupdown:85
 #: dh_installinfo:136 dh_installinitramfs:106 dh_installlogcheck:94
 #: dh_installlogrotate:66 dh_installman:433 dh_installmanpages:206
 #: dh_installmenu:110 dh_installmime:84 dh_installmodules:125 dh_installpam:77
@@ -1919,8 +1919,8 @@ msgstr ""
 #: dh_auto_configure:67 dh_auto_install:112 dh_auto_test:73 dh_builddeb:186
 #: dh_clean:199 dh_compress:260 dh_fixperms:175 dh_gencontrol:240
 #: dh_install:400 dh_installchangelogs:425 dh_installcron:95 dh_installdeb:455
-#: dh_installdebconf:255 dh_installdirs:146 dh_installdocs:485
-#: dh_installemacsen:175 dh_installexamples:197 dh_installifupdown:87
+#: dh_installdebconf:255 dh_installdirs:146 dh_installdocs:490
+#: dh_installemacsen:175 dh_installexamples:201 dh_installifupdown:87
 #: dh_installinfo:138 dh_installinit:421 dh_installlogrotate:68
 #: dh_installman:435 dh_installmanpages:208 dh_installmenu:112
 #: dh_installmime:86 dh_installmodules:127 dh_installpam:79 dh_installppp:76
@@ -2081,34 +2081,34 @@ msgstr ""
 #: debhelper-compat-upgrade-checklist.pod:820
 #: debhelper-compat-upgrade-checklist.pod:832
 #: debhelper-compat-upgrade-checklist.pod:837
-#: debhelper-compat-upgrade-checklist.pod:865
-#: debhelper-compat-upgrade-checklist.pod:882
-#: debhelper-compat-upgrade-checklist.pod:887
-#: debhelper-compat-upgrade-checklist.pod:893
-#: debhelper-compat-upgrade-checklist.pod:899
-#: debhelper-compat-upgrade-checklist.pod:904
-#: debhelper-compat-upgrade-checklist.pod:910
-#: debhelper-compat-upgrade-checklist.pod:919
-#: debhelper-compat-upgrade-checklist.pod:929
-#: debhelper-compat-upgrade-checklist.pod:935
-#: debhelper-compat-upgrade-checklist.pod:958
-#: debhelper-compat-upgrade-checklist.pod:965
-#: debhelper-compat-upgrade-checklist.pod:971
-#: debhelper-compat-upgrade-checklist.pod:977
-#: debhelper-compat-upgrade-checklist.pod:983
-#: debhelper-compat-upgrade-checklist.pod:1003
-#: debhelper-compat-upgrade-checklist.pod:1008
-#: debhelper-compat-upgrade-checklist.pod:1015
-#: debhelper-compat-upgrade-checklist.pod:1020
-#: debhelper-compat-upgrade-checklist.pod:1025
-#: debhelper-compat-upgrade-checklist.pod:1033
-#: debhelper-compat-upgrade-checklist.pod:1039
-#: debhelper-compat-upgrade-checklist.pod:1044
-#: debhelper-compat-upgrade-checklist.pod:1049
-#: debhelper-compat-upgrade-checklist.pod:1064
-#: debhelper-compat-upgrade-checklist.pod:1068
-#: debhelper-compat-upgrade-checklist.pod:1076
-#: debhelper-compat-upgrade-checklist.pod:1081 debhelper-obsolete-compat.pod:29
+#: debhelper-compat-upgrade-checklist.pod:866
+#: debhelper-compat-upgrade-checklist.pod:883
+#: debhelper-compat-upgrade-checklist.pod:888
+#: debhelper-compat-upgrade-checklist.pod:894
+#: debhelper-compat-upgrade-checklist.pod:900
+#: debhelper-compat-upgrade-checklist.pod:905
+#: debhelper-compat-upgrade-checklist.pod:911
+#: debhelper-compat-upgrade-checklist.pod:920
+#: debhelper-compat-upgrade-checklist.pod:930
+#: debhelper-compat-upgrade-checklist.pod:936
+#: debhelper-compat-upgrade-checklist.pod:959
+#: debhelper-compat-upgrade-checklist.pod:966
+#: debhelper-compat-upgrade-checklist.pod:972
+#: debhelper-compat-upgrade-checklist.pod:978
+#: debhelper-compat-upgrade-checklist.pod:984
+#: debhelper-compat-upgrade-checklist.pod:1004
+#: debhelper-compat-upgrade-checklist.pod:1009
+#: debhelper-compat-upgrade-checklist.pod:1016
+#: debhelper-compat-upgrade-checklist.pod:1021
+#: debhelper-compat-upgrade-checklist.pod:1026
+#: debhelper-compat-upgrade-checklist.pod:1034
+#: debhelper-compat-upgrade-checklist.pod:1040
+#: debhelper-compat-upgrade-checklist.pod:1045
+#: debhelper-compat-upgrade-checklist.pod:1050
+#: debhelper-compat-upgrade-checklist.pod:1065
+#: debhelper-compat-upgrade-checklist.pod:1069
+#: debhelper-compat-upgrade-checklist.pod:1077
+#: debhelper-compat-upgrade-checklist.pod:1082 debhelper-obsolete-compat.pod:29
 #: debhelper-obsolete-compat.pod:36 debhelper-obsolete-compat.pod:40
 #: debhelper-obsolete-compat.pod:44 debhelper-obsolete-compat.pod:57
 #: debhelper-obsolete-compat.pod:62 debhelper-obsolete-compat.pod:68
@@ -3325,13 +3325,14 @@ msgstr ""
 #. type: textblock
 #: debhelper-compat-upgrade-checklist.pod:856
 msgid ""
-"The B<--doc-main-package> option can be used when the auto-detection is "
+"The B<--doc-main-package> option (or, since debhelper/13.28, the "
+"B<X-Doc-Main-Package> field) can be used when the auto-detection is "
 "insufficient or to reset the path to its previous value if there is a reason "
 "to diverge from Debian policy recommendation."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:860
+#: debhelper-compat-upgrade-checklist.pod:861
 msgid ""
 "Some documentation will not be affected by this change.  These exceptions "
 "include the copyright file, changelog files, README.Debian, etc.  These "
@@ -3339,7 +3340,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:867
+#: debhelper-compat-upgrade-checklist.pod:868
 msgid ""
 "The B<dh_strip> and B<dh_shlibdeps> tools no longer uses filename patterns "
 "to determine which files to process.  Instead, they open the file and look "
@@ -3348,29 +3349,29 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:872
+#: debhelper-compat-upgrade-checklist.pod:873
 msgid "This change may cause the tools to process more files than previously."
 msgstr ""
 
 #. type: =item
-#: debhelper-compat-upgrade-checklist.pod:876
+#: debhelper-compat-upgrade-checklist.pod:877
 msgid "v10"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:878
+#: debhelper-compat-upgrade-checklist.pod:879
 msgid "Changes from v9 are:"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:884
+#: debhelper-compat-upgrade-checklist.pod:885
 msgid ""
 "B<dh_installinit> will no longer installs a file named debian/I<package> as "
 "an init script."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:889
+#: debhelper-compat-upgrade-checklist.pod:890
 msgid ""
 "B<dh_installdocs> will error out if it detects links created with --link-doc "
 "between packages of architecture \"all\" and non-\"all\" as it breaks "
@@ -3378,7 +3379,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:895
+#: debhelper-compat-upgrade-checklist.pod:896
 msgid ""
 "B<dh_installdeb> no longer installs a maintainer-provided "
 "debian/I<package>.shlibs file.  This is now done by B<dh_makeshlibs> "
@@ -3386,14 +3387,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:901
+#: debhelper-compat-upgrade-checklist.pod:902
 msgid ""
 "B<dh_installwm> refuses to create a broken package if no man page can be "
 "found (required to register for the x-window-manager alternative)."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:906
+#: debhelper-compat-upgrade-checklist.pod:907
 msgid ""
 "Debhelper will default to B<--parallel> for all buildsystems that support "
 "parallel building.  This can be disabled by using either B<--no-parallel> or "
@@ -3401,7 +3402,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:912
+#: debhelper-compat-upgrade-checklist.pod:913
 msgid ""
 "The B<dh> command will not accept any of the deprecated \"manual sequence "
 "control\" parameters (B<--before>, B<--after>, etc.).  Please use override "
@@ -3409,14 +3410,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:916
+#: debhelper-compat-upgrade-checklist.pod:917
 msgid ""
 "B<Retroactively applied to earlier compat levels>: B<dh> no longer accepts "
 "any of these since debhelper/12.4."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:921
+#: debhelper-compat-upgrade-checklist.pod:922
 msgid ""
 "The B<dh> command will no longer use log files to track which commands have "
 "been run.  The B<dh> command I<still> keeps track of whether it already ran "
@@ -3424,12 +3425,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:925
+#: debhelper-compat-upgrade-checklist.pod:926
 msgid "The main effects of this are:"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:931
+#: debhelper-compat-upgrade-checklist.pod:932
 msgid ""
 "With this, it is now easier to debug the I<install> or/and I<binary> "
 "sequences because they can now trivially be re-run (without having to do a "
@@ -3437,7 +3438,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:937
+#: debhelper-compat-upgrade-checklist.pod:938
 msgid ""
 "The main caveat is that B<dh_*> now only keeps track of what happened in a "
 "single override target.  When all the calls to a given B<dh_cmd> command "
@@ -3445,12 +3446,12 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:942
+#: debhelper-compat-upgrade-checklist.pod:943
 msgid "Example of where it can go wrong:"
 msgstr ""
 
 #. type: verbatim
-#: debhelper-compat-upgrade-checklist.pod:944
+#: debhelper-compat-upgrade-checklist.pod:945
 #, no-wrap
 msgid ""
 "  override_dh_foo:\n"
@@ -3459,7 +3460,7 @@ msgid ""
 msgstr ""
 
 #. type: verbatim
-#: debhelper-compat-upgrade-checklist.pod:947
+#: debhelper-compat-upgrade-checklist.pod:948
 #, no-wrap
 msgid ""
 "  override_dh_bar:\n"
@@ -3469,7 +3470,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:951
+#: debhelper-compat-upgrade-checklist.pod:952
 msgid ""
 "In this case, the call to B<dh_foo --remaining> will I<also> include "
 "I<my-pkg>, since B<dh_foo -pmy-pkg> was run in a separate override target.  "
@@ -3478,7 +3479,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:960
+#: debhelper-compat-upgrade-checklist.pod:961
 msgid ""
 "The B<dh_installdeb> command now shell-escapes the lines in the "
 "F<maintscript> config file.  This was the original intent but it did not "
@@ -3487,7 +3488,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:967
+#: debhelper-compat-upgrade-checklist.pod:968
 msgid ""
 "The B<dh_installinit> command now defaults to B<--restart-after-upgrade>.  "
 "For packages needing the previous behaviour, please use "
@@ -3495,7 +3496,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:973
+#: debhelper-compat-upgrade-checklist.pod:974
 msgid ""
 "The B<autoreconf> sequence is now enabled by default.  Please pass "
 "B<--without autoreconf> to B<dh> if this is not desirable for a given "
@@ -3503,14 +3504,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:979
+#: debhelper-compat-upgrade-checklist.pod:980
 msgid ""
 "The B<systemd> sequence is now enabled by default.  Please pass B<--without "
 "systemd> to B<dh> if this is not desirable for a given package."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:985
+#: debhelper-compat-upgrade-checklist.pod:986
 msgid ""
 "B<Retroactively removed>: B<dh> no longer creates the package build "
 "directory when skipping running debhelper commands. This will not affect "
@@ -3519,7 +3520,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:990
+#: debhelper-compat-upgrade-checklist.pod:991
 msgid ""
 "This compatibility feature had a bug since its inception in "
 "debhelper/9.20130516 that made it fail to apply in compat 9 and earlier.  As "
@@ -3528,24 +3529,24 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: debhelper-compat-upgrade-checklist.pod:997
+#: debhelper-compat-upgrade-checklist.pod:998
 msgid "v9"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:999
+#: debhelper-compat-upgrade-checklist.pod:1000
 msgid "Changes from v8 are:"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1005
+#: debhelper-compat-upgrade-checklist.pod:1006
 msgid ""
 "Multiarch support. In particular, B<dh_auto_configure> passes multiarch "
 "directories to B<autoconf> in --libdir and --libexecdir."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1010
+#: debhelper-compat-upgrade-checklist.pod:1011
 msgid ""
 "dh is aware of the usual dependencies between targets in debian/rules.  So, "
 "\"dh binary\" will run any build, build-arch, build-indep, install, etc "
@@ -3554,26 +3555,26 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1017
+#: debhelper-compat-upgrade-checklist.pod:1018
 msgid ""
 "B<dh_strip> compresses debugging symbol files to reduce the installed size "
 "of -dbg packages."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1022
+#: debhelper-compat-upgrade-checklist.pod:1023
 msgid ""
 "B<dh_auto_configure> does not include the source package name in "
 "--libexecdir when using B<autoconf>."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1027
+#: debhelper-compat-upgrade-checklist.pod:1028
 msgid "B<dh> does not default to enabling --with=python-support"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1029
+#: debhelper-compat-upgrade-checklist.pod:1030
 msgid ""
 "(Obsolete: As the B<dh_pysupport> tool was removed from Debian stretch.  "
 "Since debhelper/10.3, B<dh> no longer enables this sequence add-on "
@@ -3581,59 +3582,59 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1035
+#: debhelper-compat-upgrade-checklist.pod:1036
 msgid ""
 "All of the B<dh_auto_>I<*> debhelper programs and B<dh> set environment "
 "variables listed by B<dpkg-buildflags>, unless they are already set."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1041
+#: debhelper-compat-upgrade-checklist.pod:1042
 msgid ""
 "B<dh_auto_configure> passes B<dpkg-buildflags> CFLAGS, CPPFLAGS, and LDFLAGS "
 "to perl F<Makefile.PL> and F<Build.PL>"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1046
+#: debhelper-compat-upgrade-checklist.pod:1047
 msgid ""
 "B<dh_strip> puts separated debug symbols in a location based on their "
 "build-id."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1051
+#: debhelper-compat-upgrade-checklist.pod:1052
 msgid ""
 "Executable debhelper config files are run and their output used as the "
 "configuration."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1056
-#: debhelper-compat-upgrade-checklist.pod:1087
-#: debhelper-compat-upgrade-checklist.pod:1091 debhelper-obsolete-compat.pod:81
+#: debhelper-compat-upgrade-checklist.pod:1057
+#: debhelper-compat-upgrade-checklist.pod:1088
+#: debhelper-compat-upgrade-checklist.pod:1092 debhelper-obsolete-compat.pod:81
 #: debhelper-obsolete-compat.pod:135 debhelper-obsolete-compat.pod:158
 #: debhelper-obsolete-compat.pod:165 debhelper-obsolete-compat.pod:174
 msgid "This mode is deprecated."
 msgstr ""
 
 #. type: =item
-#: debhelper-compat-upgrade-checklist.pod:1058
+#: debhelper-compat-upgrade-checklist.pod:1059
 msgid "v8"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1060
+#: debhelper-compat-upgrade-checklist.pod:1061
 msgid "Changes from v7 are:"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1066
+#: debhelper-compat-upgrade-checklist.pod:1067
 msgid "Commands will fail rather than warning when they are passed unknown options."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1070
+#: debhelper-compat-upgrade-checklist.pod:1071
 msgid ""
 "B<dh_makeshlibs> will run B<dpkg-gensymbols> on all shared libraries that it "
 "generates shlibs files for. So B<-X> can be used to exclude libraries.  "
@@ -3643,7 +3644,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1078
+#: debhelper-compat-upgrade-checklist.pod:1079
 msgid ""
 "B<dh> requires the sequence to run be specified as the first parameter, and "
 "any switches come after it. Ie, use \"B<dh $@ --foo>\", not \"B<dh --foo "
@@ -3651,49 +3652,49 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1083
+#: debhelper-compat-upgrade-checklist.pod:1084
 msgid ""
 "B<dh_auto_>I<*> prefer to use Perl's B<Module::Build> in preference to "
 "F<Makefile.PL>."
 msgstr ""
 
 #. type: =item
-#: debhelper-compat-upgrade-checklist.pod:1089 debhelper-obsolete-compat.pod:21
+#: debhelper-compat-upgrade-checklist.pod:1090 debhelper-obsolete-compat.pod:21
 msgid "v7"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1093 debhelper-obsolete-compat.pod:23
+#: debhelper-compat-upgrade-checklist.pod:1094 debhelper-obsolete-compat.pod:23
 msgid "This is the lowest supported compatibility level."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1095
+#: debhelper-compat-upgrade-checklist.pod:1096
 msgid ""
 "If you are upgrading from an earlier compatibility level, please review "
 "L<debhelper-obsolete-compat(7)>."
 msgstr ""
 
 #. type: =item
-#: debhelper-compat-upgrade-checklist.pod:1104
+#: debhelper-compat-upgrade-checklist.pod:1105
 msgid "L<debhelper-obsolete-compat(7)>"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1106
+#: debhelper-compat-upgrade-checklist.pod:1107
 msgid ""
 "Upgrading from a (now) obsolete compatibility level? This document covers "
 "the upgrade checklist up to the earliest supported level."
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1109
+#: debhelper-compat-upgrade-checklist.pod:1110
 #: debhelper-obsolete-compat.pod:180 dh:901 dh_auto_build:56 dh_auto_clean:58
 #: dh_auto_configure:61 dh_auto_install:106 dh_auto_test:67 dh_builddeb:180
 #: dh_clean:193 dh_compress:254 dh_dwz:179 dh_fixperms:169 dh_gencontrol:234
 #: dh_install:394 dh_installcatalogs:137 dh_installchangelogs:419
 #: dh_installcron:89 dh_installdeb:449 dh_installdebconf:249 dh_installdirs:140
-#: dh_installdocs:479 dh_installexamples:191 dh_installifupdown:81
+#: dh_installdocs:484 dh_installexamples:195 dh_installifupdown:81
 #: dh_installinfo:132 dh_installlogcheck:90 dh_installlogrotate:62
 #: dh_installman:429 dh_installmanpages:202 dh_installmime:80
 #: dh_installmodules:121 dh_installpam:73 dh_installppp:70 dh_installudev:104
@@ -3705,27 +3706,27 @@ msgid "L<debhelper(7)>"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1111
+#: debhelper-compat-upgrade-checklist.pod:1112
 msgid ""
 "General information about the debhelper framework. This document also covers "
 "how to declare your chosen debhelper compat level."
 msgstr ""
 
 #. type: =head1
-#: debhelper-compat-upgrade-checklist.pod:1116
+#: debhelper-compat-upgrade-checklist.pod:1117
 #: debhelper-obsolete-compat.pod:182 dh_installinit:419 dh_systemd_enable:288
 #: dh_systemd_start:290
 msgid "AUTHORS"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1118
+#: debhelper-compat-upgrade-checklist.pod:1119
 #: debhelper-obsolete-compat.pod:184 dh_dwz:185 dh_installinitramfs:108
 msgid "Niels Thykier <niels@thykier.net>"
 msgstr ""
 
 #. type: textblock
-#: debhelper-compat-upgrade-checklist.pod:1120
+#: debhelper-compat-upgrade-checklist.pod:1121
 #: debhelper-obsolete-compat.pod:186
 msgid "Joey Hess"
 msgstr ""
@@ -4545,7 +4546,7 @@ msgid ""
 msgstr ""
 
 #. type: =head1
-#: dh:347 dh_install:341 dh_installdocs:191 dh_installman:117 dh_link:91
+#: dh:347 dh_install:341 dh_installdocs:196 dh_installman:117 dh_link:91
 #: dh_makeshlibs:185 dh_shlibdeps:78
 msgid "EXAMPLES"
 msgstr ""
@@ -5069,7 +5070,7 @@ msgstr ""
 #: dh_clean:195 dh_compress:256 dh_dwz:181 dh_fixperms:171 dh_gencontrol:236
 #: dh_icons:81 dh_install:396 dh_installchangelogs:421 dh_installcron:91
 #: dh_installdeb:451 dh_installdebconf:251 dh_installdirs:142
-#: dh_installdocs:481 dh_installemacsen:171 dh_installexamples:193
+#: dh_installdocs:486 dh_installemacsen:171 dh_installexamples:197
 #: dh_installifupdown:83 dh_installinfo:134 dh_installinit:417
 #: dh_installinitramfs:104 dh_installlogrotate:64 dh_installman:431
 #: dh_installmanpages:204 dh_installmenu:108 dh_installmime:82
@@ -5712,7 +5713,7 @@ msgid ""
 msgstr ""
 
 #. type: =item
-#: dh_compress:68 dh_installdocs:184 dh_installexamples:89 dh_installinfo:60
+#: dh_compress:68 dh_installdocs:189 dh_installexamples:93 dh_installinfo:60
 #: dh_installmanpages:47 dh_movefiles:58 dh_testdir:30
 msgid "I<file> ..."
 msgstr ""
@@ -7422,19 +7423,28 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:141
+#: dh_installdocs:141 dh_installexamples:84
+msgid ""
+"The B<X-Doc-Main-Package> field can be used instead since "
+"B<debhelper/13.28>. It has similar semantics but does not require command "
+"line options."
+msgstr ""
+
+#. type: textblock
+#: dh_installdocs:145
 msgid ""
 "Please keep in mind that some documentation (the copyright file, "
-"README.Debian, etc.) will be unaffected by this option."
+"README.Debian, etc.) will be unaffected by this option and the "
+"B<X-Doc-Main-Package> field."
 msgstr ""
 
 #. type: =item
-#: dh_installdocs:144
+#: dh_installdocs:149
 msgid "B<--link-doc=>I<package>"
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:146
+#: dh_installdocs:151
 msgid ""
 "Make the documentation directory of all packages acted on be a symlink to "
 "the documentation directory of I<package>. This has no effect when acting on "
@@ -7444,7 +7454,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:152
+#: dh_installdocs:157
 msgid ""
 "debhelper will try to avoid installing files into linked documentation "
 "directories that would cause conflicts with the linked package. The B<-A> "
@@ -7454,7 +7464,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:158
+#: dh_installdocs:163
 msgid ""
 "(An older method to accomplish the same thing, which is still supported, is "
 "to make the documentation directory of a package be a dangling symlink, "
@@ -7462,7 +7472,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:162
+#: dh_installdocs:167
 msgid ""
 "Please note that this option only applies to the documentation directory for "
 "the package itself.  When the package ships documentation for another "
@@ -7471,7 +7481,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:168
+#: dh_installdocs:173
 msgid ""
 "B<CAVEAT 1>: If a previous version of the package was built without this "
 "option and is now built with it (or vice-versa), it requires a \"dir to "
@@ -7480,7 +7490,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:174
+#: dh_installdocs:179
 msgid ""
 "This can be done by providing a \"debian/I<package>.maintscript\" file and "
 "using L<dh_installdeb(1)> to provide the relevant maintainer script "
@@ -7488,7 +7498,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:178
+#: dh_installdocs:183
 msgid ""
 "B<CAVEAT 2>: The use of B<--link-doc> should only be done when the packages "
 "have same \"architecture\" type.  A link from an architecture independent "
@@ -7497,19 +7507,19 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:186
+#: dh_installdocs:191
 msgid ""
 "Install these files as documentation into the first package acted on. (Or in "
 "all packages if B<-A> is specified)."
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:193
+#: dh_installdocs:198
 msgid "This is an example of a F<debian/package.docs> file:"
 msgstr ""
 
 #. type: verbatim
-#: dh_installdocs:195
+#: dh_installdocs:200
 #, no-wrap
 msgid ""
 "  README\n"
@@ -7522,7 +7532,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:204
+#: dh_installdocs:209
 msgid ""
 "Note that B<dh_installdocs> will happily copy entire directory hierarchies "
 "if you ask it to (similar to B<cp -a>). If it is asked to install a "
@@ -7702,21 +7712,21 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installexamples:86
+#: dh_installexamples:90
 msgid ""
 "Exclude files that contain I<item> anywhere in their filename from being "
 "installed."
 msgstr ""
 
 #. type: textblock
-#: dh_installexamples:91
+#: dh_installexamples:95
 msgid ""
 "Install these files (or directories) as examples into the first package "
 "acted on. (Or into all packages if B<-A> is specified.)"
 msgstr ""
 
 #. type: textblock
-#: dh_installexamples:98
+#: dh_installexamples:102
 msgid ""
 "Note that B<dh_installexamples> will happily copy entire directory "
 "hierarchies if you ask it to (similar to B<cp -a>). If it is asked to "

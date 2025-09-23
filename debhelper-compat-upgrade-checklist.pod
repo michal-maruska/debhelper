@@ -853,7 +853,8 @@ will now install the documentation into the path F<<
 I.e. the path can change but the documentation is still shipped in the
 I<-doc> package.
 
-The B<--doc-main-package> option can be used when the auto-detection
+The B<--doc-main-package> option (or, since debhelper/13.28, the
+B<X-Doc-Main-Package> field) can be used when the auto-detection
 is insufficient or to reset the path to its previous value if there is
 a reason to diverge from Debian policy recommendation.
 

@@ -3226,6 +3226,14 @@ sub compute_doc_main_package {
 	return $dh{DOC_MAIN_PACKAGE} if $dh{DOC_MAIN_PACKAGE};
 	# In compat 10 (and earlier), there is no auto-detection
 	return $doc_package if compat(10);
+	for my $field ('doc-main-package', 'x-doc-main-package') {
+		next if not exists($package_fields{$doc_package}{$field});
+		my $target_package = $package_fields{$doc_package}{$field};
+		if (not exists($package_fields{$target_package})) {
+			error("Invalid (X-)Doc-Main-Package for ${doc_package}: It points to the package ${target_package}, which is not listed in debian/control");
+		}
+		return $target_package;
+	}
 	my $target_package = $doc_package;
 	# If it is not a -doc package, then docs should be installed
 	# under its own package name.
@@ -3238,7 +3246,7 @@ sub compute_doc_main_package {
 		return $lib_dev if exists($package_fields{$lib_dev});
 		# Technically, we could go look for a libFOO<something>-dev,
 		# but atm. it is presumed to be that much of a corner case
-		# that it warrents an override.
+		# that it warrants an override.
 	}
 	# We do not know; make that clear to the caller
 	return;
