@@ -2107,8 +2107,11 @@ sub _process_upgrade_items {
 			push(@commands, $auto_migration);
 			push(@template,
 				'Tool-assisted migration:',
+				'',
 				'```shell',
-				(map { "    $_" } @commands),
+				'',
+				# We need an extra newline for proper formatting with `markdown`
+				(map { "    $_\n" } @commands),
 				'```',
 				'',
 			);
