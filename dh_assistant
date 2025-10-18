@@ -1485,10 +1485,52 @@ sub _uses_name {
 	return $uses_name;
 }
 
+sub _source_has_path_with_basename {
+	my ($requested_basename) = @_;
+	state %checked;
+	if (exists($checked{$requested_basename})) {
+		return $checked{$requested_basename};
+	}
+	require File::Find;
+	my $found = 0;
+	File::Find::find({
+		wanted => sub {
+			no warnings qw(once);
+			my $path = $File::Find::name;
+			my $name = basename($path);
+			if ($found || (-d $path && $name eq '.git')) {
+				$File::Find::prune = 1;
+				return;
+			}
+			if ($requested_basename eq $name) {
+				$found = 1;
+				$File::Find::prune = 1;
+				return;
+			}
+		},
+		no_chdir => 1,
+	}, '.');
+	$checked{$requested_basename} = $found;
+	return $found;
+}
+
 sub _uses_build_system {
 	my ($build_system) = @_;
-	# TODO: Not implemented; assumes true to put it into manual review for now.
 	# Main problem is dealing with `dh ... --sourcedirectory .... -Sautoreconf` + overrides for `dh_auto_configure`.
+	# - For now, we basically re-implement the auto-detection because it is more reliable.
+	if ($build_system eq 'cmake' or $build_system =~ m/^cmake[+]/) {
+		# cmake has a decent indicator in the form of `CMakeLists.txt`
+		return _source_has_path_with_basename('CMakeLists.txt');
+	}
+	if ($build_system eq 'meson' or $build_system =~ m/^meson[+]/) {
+		# meson has a decent indicator in the form of `meson.build`
+		return _source_has_path_with_basename('meson.build');
+	}
+	if ($build_system eq 'gradle') {
+		# gradle has a decent indicator in the form of `build.gradle` or `build.gradle.kts`
+		return _source_has_path_with_basename('build.gradle') || _source_has_path_with_basename('build.gradle.kts');
+	}
+	# TODO: Not implemented; assumes true to put it into manual review for now.
 	return 1;
 }
 
@@ -1696,6 +1738,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 
 		{
 			"title"       => 'The `cmake` build system now passes `-DCMAKE_INSTALL_RUNSTATEDIR=/run` to `cmake`',
+			"is_relevant" => sub { _uses_build_system('cmake'); },
 			"howtofix"    => 'No known issues has been recorded for this change. However, if needed, override `dh_auto_configure` and pass `-DCMAKE_INSTALL_RUNSTATEDIR=...` with the relevant path to temporarily restore the previous behavior.',
 		},
 		{
