@@ -1277,6 +1277,8 @@ sub isnative {
 	}
 
 	my $res = Dpkg::Changelog::Parse::changelog_parse(
+		filename => $isnative_changelog,
+		# XXX: Backwards compatibility, remove after dpkg 1.24.0.
 		file => $isnative_changelog,
 		compression => 0,
 	);
