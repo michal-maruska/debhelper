@@ -138,6 +138,8 @@ on_pkgs_in_parallel {
 			# need a multi-arch value.
 			if ($multiarch ne 'same') {
 				push(@dbgsym_options, '-UMulti-Arch');
+			} else {
+				push(@dbgsym_options, "-DMulti-Arch=$multiarch");
 			}
 			# If the dbgsym package is replacing an existing -dbg package,
 			# then declare the necessary Breaks + Replaces.  Otherwise,
