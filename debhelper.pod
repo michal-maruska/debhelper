@@ -631,6 +631,17 @@ B<dh_installdeb>.
 If a script does not exist at all and debhelper needs to add something to
 it, then debhelper will create the complete script.
 
+When inserting the B<#DEBHELPER#> token into a script, consider whether
+any of the hand written code has a compelling reason to appear I<before>
+the B<#DEBHELPER#> token. The B<#DEBHELPER#> token will generally contain
+the code that start (F<postinst>) or stop (F<prerm>/F<preinst>) any
+services the package is providing. Often (but not always), it is better
+to let the code from B<#DEBHELPER#> run first. Common exceptions include
+things like B<set -e>, initializing B<debconf> (when needed) and
+special-cases like generation or hand-written management of configuration
+files. These things should generally occur before the B<#DEBHELPER#>
+token.
+
 All debhelper commands that automatically generate code in this way let it
 be disabled by the -n parameter (see above).
 
