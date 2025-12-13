@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: debhelper 13.24.1\n"
 "Report-Msgid-Bugs-To: debhelper@packages.debian.org\n"
-"POT-Creation-Date: 2025-09-23 19:52+0200\n"
+"POT-Creation-Date: 2025-12-13 13:20+0100\n"
 "PO-Revision-Date: 2025-23-01 20:45+0100\n"
 "Last-Translator: Christoph Brinkhaus <c.brinkhaus@t-online.de>\n"
 "Language-Team: German <debian-l10n-german@lists.debian.org>\n"
@@ -342,7 +342,7 @@ msgstr ""
 #: debhelper.pod:115 debhelper.pod:119 debhelper.pod:123 debhelper.pod:127
 #: debhelper.pod:131 debhelper.pod:135 debhelper.pod:139 debhelper.pod:143
 #: debhelper.pod:147 debhelper.pod:151 debhelper.pod:155 debhelper.pod:159
-#: debhelper.pod:163 debhelper.pod:262 debhelper.pod:267
+#: debhelper.pod:163 debhelper.pod:266 debhelper.pod:271
 msgid "*"
 msgstr "*"
 
@@ -569,11 +569,17 @@ msgstr "Ersetzungsbeschränkungen"
 
 #. type: textblock
 #: debhelper.pod:228
+#, fuzzy
+#| msgid ""
+#| "To avoid infinite loops and resource exhaustion, debhelper will stop with "
+#| "an error if the text contains many substitution variables (50) or they "
+#| "expand beyond a certain size (4096 characters or 3x length of the "
+#| "original input - whichever is bigger)."
 msgid ""
 "To avoid infinite loops and resource exhaustion, debhelper will stop with an "
-"error if the text contains many substitution variables (50) or they expand "
-"beyond a certain size (4096 characters or 3x length of the original input - "
-"whichever is bigger)."
+"error if the token contains many substitution variables (50) or the total "
+"size of the expanded value exceed a certain size (4096 characters or 3x "
+"length of the original input - whichever is bigger)."
 msgstr ""
 "Um Endlosschleifen und Ressourcenverschwendung zu vermeiden, bricht "
 "Debhelper mit einer Fehlermeldung ab, falls der Text viele "
@@ -581,13 +587,21 @@ msgstr ""
 "expandieren (4096 Zeichen oder die dreifache Länge des Originaleingabe - je "
 "nachdem, was größer ist)."
 
-#. type: =head3
+#. type: textblock
 #: debhelper.pod:233
+msgid ""
+"Note the limit is per token. Every helper decides its own definition of a "
+"token. The common case of files like F<< debian/I<package>.install >>, each "
+"token is a file/path name."
+msgstr ""
+
+#. type: =head3
+#: debhelper.pod:237
 msgid "Substitution limitations: filtering"
 msgstr "Ersetzungsbeschränkungen: Filterung"
 
 #. type: textblock
-#: debhelper.pod:235
+#: debhelper.pod:239
 msgid ""
 "The built-in substitution cannot be used to \"filter\" out content. Attempts "
 "to create \"comments\" or \"empty lines\" via substitution will result in "
@@ -600,7 +614,7 @@ msgstr ""
 "innerhalb des gegebenen Inhalts interpretiert werden."
 
 #. type: textblock
-#: debhelper.pod:239
+#: debhelper.pod:243
 msgid ""
 "If you want filtering, consider using an executable debhelper config file "
 "with B<dh-exec> as interpreter. The B<dh-exec> tool supports several "
@@ -614,12 +628,12 @@ msgstr ""
 "den Funktionalitäten von Debhelper interagieren kann."
 
 #. type: =head2
-#: debhelper.pod:244
+#: debhelper.pod:248
 msgid "Executable debhelper config files"
 msgstr "Ausführbare Debhelper-Konfigurationsdateien"
 
 #. type: textblock
-#: debhelper.pod:246
+#: debhelper.pod:250
 msgid ""
 "If you need additional flexibility, many of the debhelper tools (e.g. "
 "L<dh_install(1)>) support executing a config file as a script."
@@ -629,7 +643,7 @@ msgstr ""
 "als Skript."
 
 #. type: textblock
-#: debhelper.pod:249
+#: debhelper.pod:253
 msgid ""
 "To use this feature, simply mark the config file as executable (e.g. B<< "
 "chmod +x debian/I<package>.install >>) and the tool will attempt to execute "
@@ -646,7 +660,7 @@ msgstr ""
 "erhalten."
 
 #. type: textblock
-#: debhelper.pod:257
+#: debhelper.pod:261
 msgid ""
 "When using executable debhelper config files, please be aware of the "
 "following:"
@@ -655,7 +669,7 @@ msgstr ""
 "Folgendes wissen:"
 
 #. type: textblock
-#: debhelper.pod:264
+#: debhelper.pod:268
 msgid ""
 "The executable config file B<must> exit with success (i.e. its return code "
 "should indicate success)."
@@ -664,7 +678,7 @@ msgstr ""
 "Rückgabewert sollte einen Erfolg anzeigen)."
 
 #. type: textblock
-#: debhelper.pod:269
+#: debhelper.pod:273
 msgid ""
 "In compatibility level 13+, the output will be subject to substitutions (see "
 "L</Substitutions in debhelper config files>) where the tool support these.  "
@@ -680,7 +694,7 @@ msgstr ""
 "Werkzeug B<dh-exec> über eine eigene Unterstützung für Ersetzungen."
 
 #. type: textblock
-#: debhelper.pod:275
+#: debhelper.pod:279
 msgid ""
 "Otherwise, the output will be used exactly as-is.  Notably, debhelper will "
 "I<not> expand wildcards or strip comments or strip whitespace in the output "
@@ -693,7 +707,7 @@ msgstr ""
 "über ein Ausgangsfilter, das diese Dinge standardmäßig entfernt."
 
 #. type: textblock
-#: debhelper.pod:282
+#: debhelper.pod:286
 msgid ""
 "If you need the package to build on a file system where you cannot disable "
 "the executable bit, then you can use L<dh-exec(1)> and its B<strip-output> "
@@ -704,12 +718,12 @@ msgstr ""
 "Skript B<strip-output> verwenden."
 
 #. type: =head1
-#: debhelper.pod:286
+#: debhelper.pod:290
 msgid "SHARED DEBHELPER OPTIONS"
 msgstr "GEMEINSAM BENUTZTE DEBHELPER-OPTIONEN"
 
 #. type: textblock
-#: debhelper.pod:288
+#: debhelper.pod:292
 msgid ""
 "The following command line options are supported by all debhelper programs."
 msgstr ""
@@ -717,18 +731,18 @@ msgstr ""
 "unterstützt."
 
 #. type: =item
-#: debhelper.pod:292
+#: debhelper.pod:296
 msgid "B<-v>, B<--verbose>"
 msgstr "B<-v>, B<--verbose>"
 
 #. type: textblock
-#: debhelper.pod:294
+#: debhelper.pod:298
 msgid "Verbose mode: show commands that modify the package build directory."
 msgstr ""
 "Detailreicher Modus: zeigt Befehle, die das Paketbauverzeichnis ändern."
 
 #. type: textblock
-#: debhelper.pod:296
+#: debhelper.pod:300
 msgid ""
 "Note that verbose mode may also output other \"internal\" commands that do "
 "not directly affect the package build directory."
@@ -737,12 +751,12 @@ msgstr ""
 "Befehle ausgibt, die das Paketbauverzeichnis nicht direkt betreffen."
 
 #. type: =item
-#: debhelper.pod:299 dh:334
+#: debhelper.pod:303 dh:334
 msgid "B<--no-act>"
 msgstr "B<--no-act>"
 
 #. type: textblock
-#: debhelper.pod:301
+#: debhelper.pod:305
 msgid ""
 "Do not really do anything. If used with -v, the result is that the command "
 "will output what it would have done."
@@ -751,12 +765,12 @@ msgstr ""
 "Ergebnis ausgegeben, was der Befehl getan hätte."
 
 #. type: =item
-#: debhelper.pod:304
+#: debhelper.pod:308
 msgid "B<-a>, B<--arch>"
 msgstr "B<-a>, B<--arch>"
 
 #. type: textblock
-#: debhelper.pod:306
+#: debhelper.pod:310
 msgid ""
 "Act on architecture dependent packages that should be built for the "
 "B<DEB_HOST_ARCH> architecture."
@@ -765,22 +779,22 @@ msgstr ""
 "B<DEB_HOST_ARCH> gebaut werden sollen."
 
 #. type: =item
-#: debhelper.pod:309
+#: debhelper.pod:313
 msgid "B<-i>, B<--indep>"
 msgstr "B<-i>, B<--indep>"
 
 #. type: textblock
-#: debhelper.pod:311
+#: debhelper.pod:315
 msgid "Act on all architecture independent packages."
 msgstr "wirkt sich auf alle architektur-unabhängigen Pakete aus."
 
 #. type: =item
-#: debhelper.pod:313
+#: debhelper.pod:317
 msgid "B<-p>I<package>, B<--package=>I<package>"
 msgstr "B<-p>I<Paket>, B<--package=>I<Paket>"
 
 #. type: textblock
-#: debhelper.pod:315
+#: debhelper.pod:319
 msgid ""
 "Act on the package named I<package>. This option may be specified multiple "
 "times to make debhelper operate on a given set of packages."
@@ -790,27 +804,27 @@ msgstr ""
 "arbeitet."
 
 #. type: =item
-#: debhelper.pod:318
+#: debhelper.pod:322
 msgid "B<-s>, B<--same-arch>"
 msgstr "B<-s>, B<--same-arch>"
 
 #. type: textblock
-#: debhelper.pod:320
+#: debhelper.pod:324
 msgid "Deprecated alias of B<-a>."
 msgstr "missbilligter Alias von B<-a>."
 
 #. type: textblock
-#: debhelper.pod:322 dh_install:80 dh_install:89
+#: debhelper.pod:326 dh_install:80 dh_install:89
 msgid "This option is removed in compat 12."
 msgstr "Die Option wurde in Kompatibilitätsstufe 12 entfernt."
 
 #. type: =item
-#: debhelper.pod:324
+#: debhelper.pod:328
 msgid "B<-N>I<package>, B<--no-package=>I<package>"
 msgstr "B<-N>I<Paket>, B<--no-package=>I<Paket>"
 
 #. type: textblock
-#: debhelper.pod:326
+#: debhelper.pod:330
 msgid ""
 "Do not act on the specified package even if an B<-a>, B<-i>, or B<-p> option "
 "lists the package as one that should be acted on."
@@ -819,12 +833,12 @@ msgstr ""
 "a>, B<-i> oder B<-p> das Paket als ein zu verarbeitendes auflisten."
 
 #. type: =item
-#: debhelper.pod:329
+#: debhelper.pod:333
 msgid "B<--remaining-packages>"
 msgstr "B<--remaining-packages>"
 
 #. type: textblock
-#: debhelper.pod:331
+#: debhelper.pod:335
 msgid ""
 "Do not act on the packages which have already been acted on by this "
 "debhelper command earlier (i.e. if the command is present in the package "
@@ -840,12 +854,12 @@ msgstr ""
 "verarbeiten."
 
 #. type: =item
-#: debhelper.pod:337
+#: debhelper.pod:341
 msgid "B<-P>I<tmpdir>, B<--tmpdir=>I<tmpdir>"
 msgstr "B<-P>I<temporäres_Verzeichnis>, B<--tmpdir=>I<temporäres_Verzeichnis>"
 
 #. type: textblock
-#: debhelper.pod:339
+#: debhelper.pod:343
 msgid ""
 "Use I<tmpdir> for package build directory. The default is debian/I<package>"
 msgstr ""
@@ -853,12 +867,12 @@ msgstr ""
 "Voreinstellung ist debian/I<Paket>."
 
 #. type: =item
-#: debhelper.pod:341
+#: debhelper.pod:345
 msgid "B<--mainpackage=>I<package>"
 msgstr "B<--mainpackage=>I<Paket>"
 
 #. type: textblock
-#: debhelper.pod:343
+#: debhelper.pod:347
 msgid ""
 "B<Deprecated>: This option has no practical use in compat 15 or later as the "
 "behaviour it affects is removed in compat 15."
@@ -868,7 +882,7 @@ msgstr ""
 "entfernt worden ist."
 
 #. type: textblock
-#: debhelper.pod:346
+#: debhelper.pod:350
 msgid ""
 "This little-used option changes the package which debhelper considers the "
 "\"main package\", that is, the first one listed in F<debian/control>, and "
@@ -881,12 +895,12 @@ msgstr ""
 "üblichen F<debian/Paket.foo>-Dateien verwandt werden können."
 
 #. type: =item
-#: debhelper.pod:351
+#: debhelper.pod:355
 msgid "B<-O=>I<option>|I<bundle>"
 msgstr "B<-O=>I<Option>|I<Bündel>"
 
 #. type: textblock
-#: debhelper.pod:353
+#: debhelper.pod:357
 msgid ""
 "This is used by L<dh(1)> when passing user-specified options to all the "
 "commands it runs. If the command supports the specified option or option "
@@ -899,12 +913,12 @@ msgstr ""
 "zum Tragen. Falls nicht, wird er ignoriert."
 
 #. type: =head1
-#: debhelper.pod:360
+#: debhelper.pod:364
 msgid "COMMON DEBHELPER OPTIONS"
 msgstr "HÄUFIGE DEBHELPER-OPTIONEN"
 
 #. type: textblock
-#: debhelper.pod:362
+#: debhelper.pod:366
 msgid ""
 "The following command line options are supported by some debhelper "
 "programs.  See the man page of each program for a complete explanation of "
@@ -915,24 +929,24 @@ msgstr ""
 "Handbuchseiten jedes einzelnen Programms."
 
 #. type: =item
-#: debhelper.pod:368
+#: debhelper.pod:372
 msgid "B<-n>"
 msgstr "B<-n>"
 
 #. type: textblock
-#: debhelper.pod:370
+#: debhelper.pod:374
 msgid "Do not modify F<postinst>, F<postrm>, etc. scripts."
 msgstr "verändert keine F<postinst>-, F<postrm>- etc. Skripte."
 
 #. type: =item
-#: debhelper.pod:372 dh_compress:56 dh_dwz:56 dh_installchangelogs:89
+#: debhelper.pod:376 dh_compress:56 dh_dwz:56 dh_installchangelogs:89
 #: dh_installdocs:109 dh_installexamples:88 dh_link:78 dh_makeshlibs:154
 #: dh_md5sums:35 dh_shlibdeps:34 dh_strip:42
 msgid "B<-X>I<item>, B<--exclude=>I<item>"
 msgstr "B<-X>I<Element>, B<--exclude=>I<Element>"
 
 #. type: textblock
-#: debhelper.pod:374
+#: debhelper.pod:378
 msgid ""
 "Exclude an item from processing. This option may be used multiple times, to "
 "exclude more than one thing. The I<item> is typically part of a filename, "
@@ -944,14 +958,14 @@ msgstr ""
 "Text enthält, wird ausgeschlossen."
 
 #. type: =item
-#: debhelper.pod:378 dh_bugfiles:57 dh_compress:63 dh_installdirs:49
+#: debhelper.pod:382 dh_bugfiles:57 dh_compress:63 dh_installdirs:49
 #: dh_installdocs:104 dh_installexamples:52 dh_installinfo:45 dh_installman:90
 #: dh_installwm:55 dh_link:73
 msgid "B<-A>, B<--all>"
 msgstr "B<-A>, B<--all>"
 
 #. type: textblock
-#: debhelper.pod:380
+#: debhelper.pod:384
 msgid ""
 "Makes files or other items that are specified on the command line take "
 "effect in ALL packages acted on, not just the first."
@@ -961,12 +975,12 @@ msgstr ""
 "im ersten."
 
 #. type: =head1
-#: debhelper.pod:385
+#: debhelper.pod:389
 msgid "BUILD SYSTEM OPTIONS"
 msgstr "BAUSYSTEMOPTIONEN"
 
 #. type: textblock
-#: debhelper.pod:387
+#: debhelper.pod:391
 msgid ""
 "The following command line options are supported by all of the "
 "B<dh_auto_>I<*> debhelper programs. These programs support a variety of "
@@ -984,12 +998,12 @@ msgstr ""
 "B<dh_auto_>I<*>-Programme übergibt."
 
 #. type: =item
-#: debhelper.pod:396
+#: debhelper.pod:400
 msgid "B<-S>I<buildsystem>, B<--buildsystem=>I<buildsystem>"
 msgstr "B<-S>I<Bausystem>, B<--buildsystem=>I<Bausystem>"
 
 #. type: textblock
-#: debhelper.pod:398
+#: debhelper.pod:402
 msgid ""
 "Force use of the specified I<buildsystem>, instead of trying to auto-select "
 "one which might be applicable for the package."
@@ -998,14 +1012,14 @@ msgstr ""
 "automatisch eins auszuwählen, das für das Paket geeignet sein könnte."
 
 #. type: textblock
-#: debhelper.pod:401
+#: debhelper.pod:405
 msgid "Pass B<none> as I<buildsystem> to disable auto-selection."
 msgstr ""
 "übergibt B<none> als I<Bausystem>, um automatisches Auswählen zu "
 "deaktivieren."
 
 #. type: =item
-#: debhelper.pod:403
+#: debhelper.pod:407
 msgid ""
 "B<-D>I<directory>, B<--sourcedir=>I<directory>, B<--"
 "sourcedirectory=>I<directory>"
@@ -1014,7 +1028,7 @@ msgstr ""
 "sourcedirectory=>I<Verzeichnis>"
 
 #. type: textblock
-#: debhelper.pod:405
+#: debhelper.pod:409
 msgid ""
 "Assume that the original package source tree is at the specified "
 "I<directory> rather than the top level directory of the Debian source "
@@ -1025,7 +1039,7 @@ msgstr ""
 "Debian-Quellpaketverzeichnisbaums liegt."
 
 #. type: textblock
-#: debhelper.pod:409
+#: debhelper.pod:413
 msgid ""
 "B<Warning>: The B<--sourcedir> variant matches a similar named option in "
 "B<dh_install> and B<dh_missing> (etc.) for historical reasons.  While they "
@@ -1041,7 +1055,7 @@ msgstr ""
 "Werkzeuge weitergibt)."
 
 #. type: =item
-#: debhelper.pod:415
+#: debhelper.pod:419
 msgid ""
 "B<-B>[I<directory>], B<--builddir>[I<=directory>], B<--"
 "builddirectory>[I<=directory>]"
@@ -1050,7 +1064,7 @@ msgstr ""
 "builddirectory=>[I<Verzeichnis>]"
 
 #. type: textblock
-#: debhelper.pod:417
+#: debhelper.pod:421
 msgid ""
 "Enable out of source building and use the specified I<directory> as the "
 "build directory. If I<directory> parameter is omitted, a default build "
@@ -1061,7 +1075,7 @@ msgstr ""
 "weggelassen wurde, wird ein Vorgabebauverzeichnis ausgewählt."
 
 #. type: textblock
-#: debhelper.pod:421
+#: debhelper.pod:425
 msgid ""
 "If this option is not specified, building will be done in source by default "
 "unless the build system requires or prefers out of source tree building.  In "
@@ -1075,7 +1089,7 @@ msgstr ""
 "angegeben wurde."
 
 #. type: textblock
-#: debhelper.pod:426
+#: debhelper.pod:430
 msgid ""
 "If the build system prefers out of source tree building but still allows in "
 "source building, the latter can be re-enabled by passing a build directory "
@@ -1087,12 +1101,12 @@ msgstr ""
 "dem Quellverzeichnispfad entspricht."
 
 #. type: =item
-#: debhelper.pod:430
+#: debhelper.pod:434
 msgid "B<--parallel>, B<--no-parallel>"
 msgstr "B<--parallel>, B<--no-parallel>"
 
 #. type: textblock
-#: debhelper.pod:432
+#: debhelper.pod:436
 msgid ""
 "Control whether parallel builds should be used if underlying build system "
 "supports them.  The number of parallel jobs is controlled by the "
@@ -1106,7 +1120,7 @@ msgstr ""
 "bausystemspezifischen Begrenzung sein."
 
 #. type: textblock
-#: debhelper.pod:438
+#: debhelper.pod:442
 msgid ""
 "If neither option is specified, debhelper currently defaults to B<--"
 "parallel> in compat 10 (or later) and B<--no-parallel> otherwise."
@@ -1116,7 +1130,7 @@ msgstr ""
 "und andernfalls B<--no-parallel>."
 
 #. type: textblock
-#: debhelper.pod:441
+#: debhelper.pod:445
 msgid ""
 "As an optimization, B<dh> will try to avoid passing these options to "
 "subprocesses, if they are unnecessary and the only options passed.  Notably "
@@ -1130,12 +1144,12 @@ msgstr ""
 "ist)."
 
 #. type: =item
-#: debhelper.pod:446
+#: debhelper.pod:450
 msgid "B<--max-parallel=>I<maximum>"
 msgstr "B<--max-parallel=>I<Maximum>"
 
 #. type: textblock
-#: debhelper.pod:448
+#: debhelper.pod:452
 msgid ""
 "This option implies B<--parallel> and allows further limiting the number of "
 "jobs that can be used in a parallel build. If the package build is known to "
@@ -1150,7 +1164,7 @@ msgstr ""
 "wünschen, dass sie unterstützt wird."
 
 #. type: textblock
-#: debhelper.pod:453
+#: debhelper.pod:457
 msgid ""
 "Notably, setting the maximum to 1 is effectively the same as using B<--no-"
 "parallel>."
@@ -1159,12 +1173,12 @@ msgstr ""
 "von B<--no-parallel>."
 
 #. type: =item
-#: debhelper.pod:456
+#: debhelper.pod:460
 msgid "B<--reload-all-buildenv-variables>"
 msgstr "B<--reload-all-buildenv-variables>"
 
 #. type: textblock
-#: debhelper.pod:458
+#: debhelper.pod:462
 msgid ""
 "By default, L<dh(1)> will compute several environment variables (e.g. by "
 "using L<dpkg-buildflags(1)>) and cache them to avoid having all B<dh_auto_*> "
@@ -1175,7 +1189,7 @@ msgstr ""
 "dass alle B<dh_auto_*>-Werkzeuge sie erneut berechnen."
 
 #. type: textblock
-#: debhelper.pod:462
+#: debhelper.pod:466
 msgid ""
 "When passing this option, the concrete B<dh_auto_*> tool will ignore the "
 "cache from L<dh(1)> and retrigger a rebuild of these variables.  This is "
@@ -1191,7 +1205,7 @@ msgstr ""
 "B<CFLAGS> beim zweiten Bauen abzuändern:"
 
 #. type: verbatim
-#: debhelper.pod:469
+#: debhelper.pod:473
 #, no-wrap
 msgid ""
 "    export DEB_CFLAGS_MAINT_APPEND=-O3\n"
@@ -1201,7 +1215,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: debhelper.pod:471
+#: debhelper.pod:475
 #, no-wrap
 msgid ""
 "    %:\n"
@@ -1213,7 +1227,7 @@ msgstr ""
 "\n"
 
 #. type: verbatim
-#: debhelper.pod:474
+#: debhelper.pod:478
 #, no-wrap
 msgid ""
 "    override_dh_auto_configure:\n"
@@ -1229,7 +1243,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: debhelper.pod:479
+#: debhelper.pod:483
 msgid ""
 "Without B<--reload-all-buildenv-variables> in the second call to "
 "L<dh_auto_configure(1)>, the change in B<DEB_CFLAGS_MAINT_APPEND> would be "
@@ -1242,7 +1256,7 @@ msgstr ""
 "zwischengespeicherten B<CFLAGS>-Wert benutzen würde."
 
 #. type: textblock
-#: debhelper.pod:484
+#: debhelper.pod:488
 msgid ""
 "This option is only available with B<< debhelper (>= 12.7~) >> when the "
 "package uses compatibility level 9 or later."
@@ -1251,12 +1265,12 @@ msgstr ""
 "Paket Kompatibilitätsstufe 9 oder neuer verwendet."
 
 #. type: =item
-#: debhelper.pod:487 dh:326
+#: debhelper.pod:491 dh:326
 msgid "B<--list>, B<-l>"
 msgstr "B<--list>, B<-l>"
 
 #. type: textblock
-#: debhelper.pod:489
+#: debhelper.pod:493
 msgid ""
 "List all build systems supported by debhelper on this system. The list "
 "includes both default and third party build systems (marked as such). Also "
@@ -1270,12 +1284,12 @@ msgstr ""
 "buildsystem> manuell angegeben wird."
 
 #. type: =head1
-#: debhelper.pod:496
+#: debhelper.pod:500
 msgid "COMPATIBILITY LEVELS"
 msgstr "KOMPATIBILITÄTSSTUFEN"
 
 #. type: textblock
-#: debhelper.pod:498
+#: debhelper.pod:502
 msgid ""
 "From time to time, major non-backwards-compatible changes need to be made to "
 "debhelper, to keep it clean and well-designed as needs change and its author "
@@ -1294,7 +1308,7 @@ msgstr ""
 "verschiedene Arten."
 
 #. type: textblock
-#: debhelper.pod:505
+#: debhelper.pod:509
 msgid ""
 "In current debhelper, you can specify the compatibility level in F<debian/"
 "control> by adding a Build-Depends on the debhelper-compat package.  For "
@@ -1306,7 +1320,7 @@ msgstr ""
 "stellen Sie sicher, dass F<debian/control> Folgendes enthält:"
 
 #. type: verbatim
-#: debhelper.pod:509
+#: debhelper.pod:513
 #, no-wrap
 msgid ""
 "  Build-Depends: debhelper-compat (= #RECOMMENDED_COMPAT#)\n"
@@ -1316,7 +1330,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: debhelper.pod:511
+#: debhelper.pod:515
 msgid ""
 "This also serves as an appropriate versioned build dependency on a "
 "sufficient version of the debhelper package, so you do not need to specify a "
@@ -1332,7 +1346,7 @@ msgstr ""
 "Fehlerbehebung innerhalb einer Kompatibilitätsstufe)."
 
 #. type: textblock
-#: debhelper.pod:517
+#: debhelper.pod:521
 msgid ""
 "Note that debhelper does not provide debhelper-compat for experimental or "
 "beta compatibility levels; packages experimenting with those compatibility "
@@ -1349,7 +1363,7 @@ msgstr ""
 
 # Provided by Markus Hiereth and Helge Kreutzmann, thanks!
 #. type: textblock
-#: debhelper.pod:523
+#: debhelper.pod:527
 msgid ""
 "Historically, debhelper required specifying the compatibility level in the "
 "file F<debian/compat>, and debhelper up to version 14 supports this for "
@@ -1375,7 +1389,7 @@ msgstr ""
 "enthält:"
 
 #. type: verbatim
-#: debhelper.pod:533
+#: debhelper.pod:537
 #, no-wrap
 msgid ""
 "  Build-Depends: debhelper (>= #RECOMMENDED_COMPAT#~)\n"
@@ -1385,7 +1399,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: debhelper.pod:535
+#: debhelper.pod:539
 msgid ""
 "Note that you must use exactly one method for specifying the default "
 "debhelper compat level of the package. Whenever possible, the debhelper-"
@@ -1396,7 +1410,7 @@ msgstr ""
 "möglich, empfiehlt sich die Bauabhängigkeit auf Debhelper-Compat."
 
 #. type: textblock
-#: debhelper.pod:539
+#: debhelper.pod:543
 msgid ""
 "If needed be, the B<DH_COMPAT> environment variable can be used to override "
 "the compat level for a given command.  The feature is mostly useful for "
@@ -1416,7 +1430,7 @@ msgstr ""
 "Prüfer sorgen können (oder auch langfristig bei Ihnen selbst)."
 
 #. type: textblock
-#: debhelper.pod:547
+#: debhelper.pod:551
 msgid ""
 "Unless otherwise indicated, all debhelper documentation assumes that you are "
 "using the most recent compatibility level, and in most cases does not "
@@ -1433,12 +1447,12 @@ msgstr ""
 "lesen."
 
 #. type: =head2
-#: debhelper.pod:554
+#: debhelper.pod:558
 msgid "Supported compatibility levels"
 msgstr "Unterstützte Kompatibilitätsstufen"
 
 #. type: textblock
-#: debhelper.pod:556
+#: debhelper.pod:560
 msgid ""
 "The list of supported compatibility levels and the related upgrade check "
 "list has moved to L<debhelper-compat-upgrade-checklist(7)>."
@@ -1448,7 +1462,7 @@ msgstr ""
 "worden."
 
 #. type: =head1
-#: debhelper.pod:559 dh_auto_test:48 dh_dwz:69 dh_installcatalogs:67
+#: debhelper.pod:563 dh_auto_test:48 dh_dwz:69 dh_installcatalogs:67
 #: dh_installdocs:207 dh_installemacsen:75 dh_installexamples:100
 #: dh_installinit:204 dh_installinitramfs:60 dh_installman:131
 #: dh_installmodules:58 dh_installudev:50 dh_installwm:66 dh_installxfonts:40
@@ -1458,12 +1472,12 @@ msgid "NOTES"
 msgstr "ANMERKUNGEN"
 
 #. type: =head2
-#: debhelper.pod:561
+#: debhelper.pod:565
 msgid "Multiple binary package support"
 msgstr "Unterstützung mehrerer Binärpakete"
 
 #. type: textblock
-#: debhelper.pod:563
+#: debhelper.pod:567
 msgid ""
 "If your source package generates more than one binary package, debhelper "
 "programs will default to acting on all binary packages when run. If your "
@@ -1482,7 +1496,7 @@ msgstr ""
 "Ziel »binary-indep«."
 
 #. type: textblock
-#: debhelper.pod:571
+#: debhelper.pod:575
 msgid ""
 "To facilitate this, as well as give you more control over which packages are "
 "acted on by debhelper programs, all debhelper programs accept the B<-a>, B<-"
@@ -1498,7 +1512,7 @@ msgstr ""
 "sind, mit nachfolgenden Ausnahmen."
 
 #. type: textblock
-#: debhelper.pod:577
+#: debhelper.pod:581
 msgid ""
 "First, any package whose B<Architecture> field in B<debian/control> does not "
 "match the B<DEB_HOST_ARCH> architecture will be excluded (L<Debian Policy, "
@@ -1509,7 +1523,7 @@ msgstr ""
 "(L<Debian Policy, Abschnitt 5.6.8>)."
 
 #. type: textblock
-#: debhelper.pod:581
+#: debhelper.pod:585
 msgid ""
 "Also, some additional packages may be excluded based on the contents of the "
 "B<DEB_BUILD_PROFILES> environment variable and B<Build-Profiles> fields in "
@@ -1523,12 +1537,12 @@ msgstr ""
 "wiki.debian.org/BuildProfileSpec>."
 
 #. type: =head3
-#: debhelper.pod:586
+#: debhelper.pod:590
 msgid "Interaction between package selections and Build-Profiles"
 msgstr "Zusammenspiel zwischen Paketauswahl und Bauprofilen"
 
 #. type: textblock
-#: debhelper.pod:588
+#: debhelper.pod:592
 msgid ""
 "Build-Profiles affect which packages are included in the package selections "
 "mechanisms in debhelper.  Generally, the package selections are described "
@@ -1543,13 +1557,13 @@ msgstr ""
 "Bauprofils (oder das Fehlen des aktiven Bauprofils) deaktiviert wird."
 
 #. type: =item
-#: debhelper.pod:596
+#: debhelper.pod:600
 msgid "-a/--arch, -i/--indep OR no selection options (a raw \"dh_X\" call)"
 msgstr ""
 "-a/--arch, -i/--indep ODER keine Auswahloptionen (ein roher »dh_X«-Aufruf)"
 
 #. type: textblock
-#: debhelper.pod:598
+#: debhelper.pod:602
 msgid ""
 "The package disabled by Build-Profiles is silently excluded from the "
 "selection."
@@ -1558,7 +1572,7 @@ msgstr ""
 "ausgeschlossen."
 
 #. type: textblock
-#: debhelper.pod:601
+#: debhelper.pod:605
 msgid ""
 "Note you will receive a warning if I<all> packages related to these "
 "selections are disabled.  In that case, it generally does not make sense to "
@@ -1569,28 +1583,28 @@ msgstr ""
 "Allgemeinen überhaupt sinnlos."
 
 #. type: =item
-#: debhelper.pod:605
+#: debhelper.pod:609
 msgid "-N I<package> / --no-package I<package>"
 msgstr "-N I<Paket> / --no-package I<Paket>"
 
 #. type: textblock
-#: debhelper.pod:607
+#: debhelper.pod:611
 msgid "The option is accepted and effectively does nothing."
 msgstr "Die Option wird akzeptiert und hat keine Wirkung."
 
 #. type: =item
-#: debhelper.pod:609
+#: debhelper.pod:613
 msgid "-p I<package> / --package I<package>"
 msgstr "-p I<Paket> / --package I<Paket>"
 
 #. type: textblock
-#: debhelper.pod:611
+#: debhelper.pod:615
 msgid "The option is accepted, but debhelper will not act on the package."
 msgstr ""
 "Die Option wird akzeptiert, aber Debhelper wird nichts an dem Paket ändern."
 
 #. type: textblock
-#: debhelper.pod:615
+#: debhelper.pod:619
 msgid ""
 "Note that it does not matter whether a package is enabled or disabled by "
 "default."
@@ -1599,12 +1613,12 @@ msgstr ""
 "aktiviert oder deaktiviert ist."
 
 #. type: =head2
-#: debhelper.pod:618
+#: debhelper.pod:622
 msgid "Automatic generation of Debian install scripts"
 msgstr "Automatisches Erzeugen von Debian-Installationsskripten"
 
 #. type: textblock
-#: debhelper.pod:620
+#: debhelper.pod:624
 msgid ""
 "Some debhelper commands will automatically generate parts of Debian "
 "maintainer scripts. If you want these automatically generated things "
@@ -1621,7 +1635,7 @@ msgstr ""
 "erzeugten Kode ersetzt, wenn Sie B<dh_installdeb> ausführen."
 
 #. type: textblock
-#: debhelper.pod:627
+#: debhelper.pod:631
 msgid ""
 "If a script does not exist at all and debhelper needs to add something to "
 "it, then debhelper will create the complete script."
@@ -1630,7 +1644,21 @@ msgstr ""
 "hinzufügen muss, dann wird Debhelper das komplette Skript erstellen."
 
 #. type: textblock
-#: debhelper.pod:630
+#: debhelper.pod:634
+msgid ""
+"When inserting the B<#DEBHELPER#> token into a script, consider whether any "
+"of the hand written code has a compelling reason to appear I<before> the "
+"B<#DEBHELPER#> token. The B<#DEBHELPER#> token will generally contain the "
+"code that start (F<postinst>) or stop (F<prerm>/F<preinst>) any services the "
+"package is providing. Often (but not always), it is better to let the code "
+"from B<#DEBHELPER#> run first. Common exceptions include things like B<set "
+"-e>, initializing B<debconf> (when needed) and special-cases like generation "
+"or hand-written management of configuration files. These things should "
+"generally occur before the B<#DEBHELPER#> token."
+msgstr ""
+
+#. type: textblock
+#: debhelper.pod:645
 msgid ""
 "All debhelper commands that automatically generate code in this way let it "
 "be disabled by the -n parameter (see above)."
@@ -1639,7 +1667,7 @@ msgstr ""
 "ihn durch den Parameter -n deaktiviert (siehe oben)."
 
 #. type: textblock
-#: debhelper.pod:633
+#: debhelper.pod:648
 msgid ""
 "Note that the inserted code will be shell code, so you cannot directly use "
 "it in a Perl script. If you would like to embed it into a Perl script, here "
@@ -1653,7 +1681,7 @@ msgstr ""
 "etc. gesetzt sind):"
 
 #. type: verbatim
-#: debhelper.pod:638
+#: debhelper.pod:653
 #, no-wrap
 msgid ""
 "  my $temp=\"set -e\\nset -- @ARGV\\n\" . << 'EOF';\n"
@@ -1685,12 +1713,12 @@ msgstr ""
 "\n"
 
 #. type: =head2
-#: debhelper.pod:651
+#: debhelper.pod:666
 msgid "Automatic generation of miscellaneous dependencies."
 msgstr "Automatisches Erzeugen verschiedener Abhängigkeiten."
 
 #. type: textblock
-#: debhelper.pod:653
+#: debhelper.pod:668
 msgid ""
 "Some debhelper commands may make the generated package need to depend on "
 "some other packages. For example, if you use L<dh_installdebconf(1)>, your "
@@ -1710,7 +1738,7 @@ msgstr ""
 "bietet, sie zu automatisieren."
 
 #. type: textblock
-#: debhelper.pod:661
+#: debhelper.pod:676
 msgid ""
 "As of compat 14, debhelper will automatically inject the relevant "
 "dependencies for you, since the dependency is done via a \"relationship "
@@ -1720,7 +1748,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper.pod:666
+#: debhelper.pod:681
 msgid ""
 "In earlier compat levels, you have to manually specify the relevant "
 "substvars in the relevant fields. Typically, B<${misc:Depends}> for the "
@@ -1728,7 +1756,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: debhelper.pod:670
+#: debhelper.pod:685
 #, fuzzy
 #| msgid ""
 #| "This is entirely independent of the standard B<${shlibs:Depends}> "
@@ -1748,12 +1776,12 @@ msgstr ""
 "entspricht."
 
 #. type: =head2
-#: debhelper.pod:675
+#: debhelper.pod:690
 msgid "Package build directories"
 msgstr "Paketbauverzeichnisse"
 
 #. type: textblock
-#: debhelper.pod:677
+#: debhelper.pod:692
 msgid ""
 "By default, all debhelper programs assume that the temporary directory used "
 "for assembling the tree of files in a package is debian/I<package>."
@@ -1763,7 +1791,7 @@ msgstr ""
 "debian/I<Paket> ist."
 
 #. type: textblock
-#: debhelper.pod:680
+#: debhelper.pod:695
 msgid ""
 "Sometimes, you might want to use some other temporary directory. This is "
 "supported by the B<-P> flag. For example, \"B<dh_installdocs -Pdebian/"
@@ -1783,12 +1811,12 @@ msgstr ""
 "Debhelper-Programm auswirkt."
 
 #. type: =head2
-#: debhelper.pod:688
+#: debhelper.pod:703
 msgid "udebs"
 msgstr "Udebs"
 
 #. type: textblock
-#: debhelper.pod:690
+#: debhelper.pod:705
 msgid ""
 "Debhelper includes support for udebs. To create a udeb with debhelper, add "
 "\"B<Package-Type: udeb>\" to the package's stanza in F<debian/control>.  "
@@ -1806,12 +1834,12 @@ msgstr ""
 "übersprungen werden."
 
 #. type: =head1
-#: debhelper.pod:697
+#: debhelper.pod:712
 msgid "ENVIRONMENT"
 msgstr "UMGEBUNGSVARIABLEN"
 
 #. type: textblock
-#: debhelper.pod:699
+#: debhelper.pod:714
 msgid ""
 "This section describes some of the environment variables that influences the "
 "behaviour of debhelper or which debhelper interacts with."
@@ -1820,7 +1848,7 @@ msgstr ""
 "von Debhelper beeinflussen oder mit denen Debhelper interagiert."
 
 #. type: textblock
-#: debhelper.pod:702
+#: debhelper.pod:717
 msgid ""
 "It is important to note that these must be actual environment variables in "
 "order to affect the behaviour of debhelper (not simply F<Makefile> "
@@ -1834,12 +1862,12 @@ msgstr ""
 "DH_VERBOSE>«."
 
 #. type: =item
-#: debhelper.pod:709
+#: debhelper.pod:724
 msgid "B<DH_VERBOSE>"
 msgstr "B<DH_VERBOSE>"
 
 #. type: textblock
-#: debhelper.pod:711
+#: debhelper.pod:726
 msgid ""
 "Set to a non-empty value to enable verbose mode.  Please see the B<-v> / B<--"
 "verbose> option for details."
@@ -1848,12 +1876,12 @@ msgstr ""
 "detailreichen Modus. Details finden Sie bei der Option B<-v> / B<--verbose>."
 
 #. type: =item
-#: debhelper.pod:714
+#: debhelper.pod:729
 msgid "B<DH_QUIET>"
 msgstr "B<DH_QUIET>"
 
 #. type: textblock
-#: debhelper.pod:716
+#: debhelper.pod:731
 msgid ""
 "Set to a non-empty value to enable quiet mode. Debhelper will not output "
 "commands calling the upstream build system nor will dh print which "
@@ -1869,19 +1897,19 @@ msgstr ""
 "wird jedoch als Build-Protokoll ziemlich nutzlos."
 
 #. type: textblock
-#: debhelper.pod:722
+#: debhelper.pod:737
 msgid "Ignored if DH_VERBOSE is also set or B<-v> / B<--verbose> is passed."
 msgstr ""
 "Wird ignoriert, wenn DH_VERBOSE ebenfalls gesetzt oder B<-v> / B<--verbose> "
 "übergeben wird."
 
 #. type: =item
-#: debhelper.pod:724
+#: debhelper.pod:739
 msgid "B<DH_COMPAT>"
 msgstr "B<DH_COMPAT>"
 
 #. type: textblock
-#: debhelper.pod:726
+#: debhelper.pod:741
 msgid ""
 "Temporarily specifies what compatibility level debhelper should run at, "
 "overriding the default compat level of the source package."
@@ -1891,22 +1919,22 @@ msgstr ""
 "Quellpaket außer Kraft."
 
 #. type: =item
-#: debhelper.pod:729
+#: debhelper.pod:744
 msgid "B<DH_NO_ACT>"
 msgstr "B<DH_NO_ACT>"
 
 #. type: textblock
-#: debhelper.pod:731
+#: debhelper.pod:746
 msgid "Set to B<1> to enable no-act mode."
 msgstr "auf B<1> gesetzt, um Modus ohne Aktion zu aktivieren."
 
 #. type: =item
-#: debhelper.pod:733
+#: debhelper.pod:748
 msgid "B<DH_OPTIONS>"
 msgstr "B<DH_OPTIONS>"
 
 #. type: textblock
-#: debhelper.pod:735
+#: debhelper.pod:750
 msgid ""
 "All debhelper tools will parse command line arguments listed in this "
 "variable before any command option (as if they had been prepended to the "
@@ -1920,7 +1948,7 @@ msgstr ""
 "nicht und werden diese Befehlszeilenargumente ignorieren."
 
 #. type: textblock
-#: debhelper.pod:740
+#: debhelper.pod:755
 msgid ""
 "When using L<dh(1)>, it can be passed options that will be passed on to each "
 "debhelper command, which is generally better than using DH_OPTIONS."
@@ -1930,12 +1958,12 @@ msgstr ""
 "DH_OPTIONS zu verwenden."
 
 #. type: =item
-#: debhelper.pod:743
+#: debhelper.pod:758
 msgid "B<DH_ALWAYS_EXCLUDE>"
 msgstr "B<DH_ALWAYS_EXCLUDE>"
 
 #. type: textblock
-#: debhelper.pod:745
+#: debhelper.pod:760
 msgid ""
 "If set, this adds the value the variable is set to to the B<-X> options of "
 "all commands that support the B<-X> option. Moreover, B<dh_builddeb> will "
@@ -1947,7 +1975,7 @@ msgstr ""
 "B<rm -rf> ausführen."
 
 #. type: textblock
-#: debhelper.pod:749
+#: debhelper.pod:764
 msgid ""
 "This can be useful if you are doing a build from a CVS source tree, in which "
 "case setting B<DH_ALWAYS_EXCLUDE=CVS> will prevent any CVS directories from "
@@ -1965,7 +1993,7 @@ msgstr ""
 "Paket gebaut wird."
 
 #. type: textblock
-#: debhelper.pod:756
+#: debhelper.pod:771
 msgid ""
 "Multiple things to exclude can be separated with colons, as in "
 "B<DH_ALWAYS_EXCLUDE=CVS:.svn>"
@@ -1974,12 +2002,12 @@ msgstr ""
 "getrennt werden, wie in B<DH_ALWAYS_EXCLUDE=CVS:.svn>."
 
 #. type: =item
-#: debhelper.pod:759
+#: debhelper.pod:774
 msgid "B<DH_EXTRA_ADDONS>"
 msgstr "B<DH_EXTRA_ADDONS>"
 
 #. type: textblock
-#: debhelper.pod:761
+#: debhelper.pod:776
 msgid ""
 "If set, this adds the specified dh addons to be run in the appropriate "
 "places in the sequence of commands. This is equivalent to specifying the "
@@ -1993,7 +2021,7 @@ msgstr ""
 "Umgebungsvariable eine Erweiterung festlegen, werden nicht ausgeführt."
 
 #. type: textblock
-#: debhelper.pod:766
+#: debhelper.pod:781
 msgid ""
 "This is intended to be used by downstreams or specific local configurations "
 "that require a debhelper addon to be run during multiple builds without "
@@ -2007,12 +2035,12 @@ msgstr ""
 "zugunsten eines --with-Schalters in der Datei »rules« vermieden werden."
 
 #. type: =item
-#: debhelper.pod:771
+#: debhelper.pod:786
 msgid "B<DH_COLORS>, B<DPKG_COLORS>"
 msgstr "B<DH_COLORS>, B<DPKG_COLORS>"
 
 #. type: textblock
-#: debhelper.pod:773
+#: debhelper.pod:788
 msgid ""
 "These variables can be used to control whether debhelper commands should use "
 "colors in their textual output.  Can be set to \"always\", \"auto\" (the "
@@ -2023,7 +2051,7 @@ msgstr ""
 "(die Voreinstellung) oder »never« gesetzt werden."
 
 #. type: textblock
-#: debhelper.pod:777
+#: debhelper.pod:792
 msgid ""
 "Note that B<DPKG_COLOR> also affects a number of dpkg related tools and "
 "debhelper uses it on the assumption that you want the same color setting for "
@@ -2039,12 +2067,12 @@ msgstr ""
 "verwenden."
 
 #. type: =item
-#: debhelper.pod:783
+#: debhelper.pod:798
 msgid "B<NO_COLOR>"
 msgstr "B<NO_COLOR>"
 
 #. type: textblock
-#: debhelper.pod:785
+#: debhelper.pod:800
 msgid ""
 "If no explicit request for color has been given (e.g. B<DH_COLORS> and "
 "B<DPKG_COLORS> are both unset), the presence of this environment variable "
@@ -2056,7 +2084,7 @@ msgstr ""
 "gesetzt wird."
 
 #. type: textblock
-#: debhelper.pod:789
+#: debhelper.pod:804
 msgid ""
 "The variable is defined according to L<https://no-color.org/>.  In this "
 "project, the environment variables (such as B<DH_COLORS>) are considered an "
@@ -2067,7 +2095,7 @@ msgstr ""
 "betrachtet."
 
 #. type: =item
-#: debhelper.pod:793
+#: debhelper.pod:808
 msgid ""
 "B<CFLAGS>, B<CPPFLAGS>, B<CXXFLAGS>, B<OBJCFLAGS>, B<OBJCXXFLAGS>, "
 "B<GCJFLAGS>, B<FFLAGS>, B<FCFLAGS>, B<LDFLAGS>"
@@ -2076,7 +2104,7 @@ msgstr ""
 "B<GCJFLAGS>, B<FFLAGS>, B<FCFLAGS>, B<LDFLAGS>"
 
 #. type: textblock
-#: debhelper.pod:795
+#: debhelper.pod:810
 msgid ""
 "By default (in any non-deprecated compat level), debhelper will "
 "automatically set these flags by using L<dpkg-buildflags(1)>, when they are "
@@ -2093,12 +2121,12 @@ msgstr ""
 "DCUSTOM_MACRO=true>) statt die konkrete Variable direkt zu setzen."
 
 #. type: =item
-#: debhelper.pod:802
+#: debhelper.pod:817
 msgid "B<HOME>, B<XDG_*>"
 msgstr "B<HOME>, B<XDG_*>"
 
 #. type: textblock
-#: debhelper.pod:804
+#: debhelper.pod:819
 msgid ""
 "In compat 13 and later, these environment variables are reset before "
 "invoking the upstream build system via the B<dh_auto_*> helpers.  The "
@@ -2115,7 +2143,7 @@ msgstr ""
 "B<XDG_RUNTIME_DIR> (außer während des B<dh_auto_test>) werden geleert."
 
 #. type: textblock
-#: debhelper.pod:810
+#: debhelper.pod:825
 msgid ""
 "The B<HOME> directory will be created as an empty directory but it will be "
 "reused between calls to B<dh_auto_*>.  Any content will persist until "
@@ -2126,12 +2154,12 @@ msgstr ""
 "gelöscht oder B<dh_clean> aufgerufen wird."
 
 #. type: =item
-#: debhelper.pod:814
+#: debhelper.pod:829
 msgid "B<DEB_BUILD_OPTIONS>"
 msgstr "B<DEB_BUILD_OPTIONS>"
 
 #. type: textblock
-#: debhelper.pod:816
+#: debhelper.pod:831
 msgid ""
 "Please see L</Supported flags in DEB_BUILD_OPTIONS> for this environment "
 "variable."
@@ -2140,7 +2168,7 @@ msgstr ""
 "Unterstützte Optionen in DEB_BUILD_OPTIONS>."
 
 #. type: textblock
-#: debhelper.pod:819
+#: debhelper.pod:834
 msgid ""
 "Please note that this variable should I<not> be altered by package "
 "maintainers inside F<debian/rules> to change the behaviour of debhelper.  "
@@ -2154,12 +2182,12 @@ msgstr ""
 "abgeschaltet werden (etwa durch Außerkraftsetzen der betreffenden Werkzeuge)."
 
 #. type: =item
-#: debhelper.pod:824
+#: debhelper.pod:839
 msgid "B<DEB_BUILD_MAINT_OPTIONS>"
 msgstr "B<DEB_BUILD_MAINT_OPTIONS>"
 
 #. type: textblock
-#: debhelper.pod:826
+#: debhelper.pod:841
 msgid ""
 "This is a dpkg specific environment variable (see e.g. L<dpkg-"
 "buildflags(1)>).  The debhelper tool suite silently ignores it."
@@ -2168,7 +2196,7 @@ msgstr ""
 "buildflags(1)>). Die Debhelper-Suite ignoriert sie kommentarlos."
 
 #. type: textblock
-#: debhelper.pod:829
+#: debhelper.pod:844
 msgid ""
 "It is documented here because it has a similar name to B<DEB_BUILD_OPTIONS>, "
 "which make some people mistakenly assume that debhelper will also react to "
@@ -2179,12 +2207,12 @@ msgstr ""
 "die Variable reagiert."
 
 #. type: =head2
-#: debhelper.pod:835
+#: debhelper.pod:850
 msgid "Supported flags in DEB_BUILD_OPTIONS"
 msgstr "Unterstützte Optionen in DEB_BUILD_OPTIONS"
 
 #. type: textblock
-#: debhelper.pod:837
+#: debhelper.pod:852
 msgid ""
 "The debhelper tool suite reacts to the following flags in "
 "B<DEB_BUILD_OPTIONS>."
@@ -2193,17 +2221,17 @@ msgstr ""
 "B<DEB_BUILD_OPTIONS>:"
 
 #. type: =item
-#: debhelper.pod:841
+#: debhelper.pod:856
 msgid "B<dherroron=obsolete-compat-levels>"
 msgstr "B<dherroron=obsolete-compat-levels>"
 
 #. type: textblock
-#: debhelper.pod:843
+#: debhelper.pod:858
 msgid "I<This is a debhelper specific value.>"
 msgstr "I<Dieser Wert ist Debhelper-spezfisch.>"
 
 #. type: textblock
-#: debhelper.pod:845
+#: debhelper.pod:860
 msgid ""
 "When B<dherroron> is present and set to B<obsolete-compat-levels>, then "
 "debhelper tools will promote deprecation warnings for usage of old soon to "
@@ -2214,7 +2242,7 @@ msgstr ""
 "Zukunft zu entfernenden Kompatiblitätsstufen zu Fehlern erheben."
 
 #. type: textblock
-#: debhelper.pod:849
+#: debhelper.pod:864
 msgid ""
 "This is useful for automated checking for code relying on deprecated compat "
 "levels that is scheduled for removal."
@@ -2223,18 +2251,18 @@ msgstr ""
 "Kompatibilitätsstufen basiert, die bald entfernt werden sollen."
 
 #. type: textblock
-#: debhelper.pod:852
+#: debhelper.pod:867
 msgid "This option is intended for testing purposes; not production builds."
 msgstr ""
 "Die Option ist für Testzwecke gedacht, aber nicht für Produktiveinsatz."
 
 #. type: =item
-#: debhelper.pod:854
+#: debhelper.pod:869
 msgid "B<nostrip>"
 msgstr "B<nostrip>"
 
 #. type: textblock
-#: debhelper.pod:856 debhelper.pod:879 debhelper.pod:893
+#: debhelper.pod:871 debhelper.pod:894 debhelper.pod:908
 msgid ""
 "I<This value will change the content of the debs being built.  The .deb "
 "packages built when this is set is therefore not bit-for-bit reproducible "
@@ -2246,7 +2274,7 @@ msgstr ""
 "ist.>"
 
 #. type: textblock
-#: debhelper.pod:860
+#: debhelper.pod:875
 msgid ""
 "This value will cause the official debhelper tools will skip actions and "
 "helpers that either remove, detach or deduplicate debugging symbols in ELF "
@@ -2257,17 +2285,17 @@ msgstr ""
 "Fehlersuchsymbolen in ELF-Binärdateien zu überspringen."
 
 #. type: textblock
-#: debhelper.pod:864
+#: debhelper.pod:879
 msgid "This value affects L<dh_dwz(1)> and L<dh_strip(1)>."
 msgstr "Dieser Wert betrifft L<dh_dwz(1)> und L<dh_strip(1)>."
 
 #. type: =item
-#: debhelper.pod:866
+#: debhelper.pod:881
 msgid "B<nocheck>"
 msgstr "B<nocheck>"
 
 #. type: textblock
-#: debhelper.pod:868
+#: debhelper.pod:883
 msgid ""
 "This value will cause the official debhelper build systems to skip runs of "
 "upstream test suites."
@@ -2276,7 +2304,7 @@ msgstr ""
 "Ausführung von Test-Suiten der Originalautoren überspringen."
 
 #. type: textblock
-#: debhelper.pod:871
+#: debhelper.pod:886
 msgid ""
 "Package maintainers looking to avoid running the upstream tests should "
 "B<not> rely on this.  Instead, they can add an empty override target to skip "
@@ -2287,17 +2315,17 @@ msgstr ""
 "um B<dh_auto_test> zu überspringen."
 
 #. type: textblock
-#: debhelper.pod:875
+#: debhelper.pod:890
 msgid "This value affects L<dh_auto_test(1)>."
 msgstr "Dieser Wert betrifft L<dh_auto_test(1)>."
 
 #. type: =item
-#: debhelper.pod:877
+#: debhelper.pod:892
 msgid "B<nodoc>"
 msgstr "B<nodoc>"
 
 #. type: textblock
-#: debhelper.pod:883
+#: debhelper.pod:898
 msgid ""
 "This value will cause several debhelper tools to skip installation of "
 "documentation such as manpages or upstream provided documentation.  "
@@ -2311,7 +2339,7 @@ msgstr ""
 "dass sie nicht gebaut wurde."
 
 #. type: textblock
-#: debhelper.pod:888
+#: debhelper.pod:903
 msgid ""
 "This value effects tools I<like> L<dh_installdocs(1)>, which I<knows> it is "
 "working with documentation."
@@ -2320,12 +2348,12 @@ msgstr ""
 "dass es mit Dokumentation arbeitet."
 
 #. type: =item
-#: debhelper.pod:891
+#: debhelper.pod:906
 msgid "B<notrimdch>"
 msgstr "B<notrimdch>"
 
 #. type: textblock
-#: debhelper.pod:897
+#: debhelper.pod:912
 msgid ""
 "This value will cause L<dh_installchangelogs(1)> to act as if it had been "
 "passed the B<--no-trim> option, forcing it to forgo removing older entries "
@@ -2336,12 +2364,12 @@ msgstr ""
 "Einträge aus Changelogs zu entfernen."
 
 #. type: =item
-#: debhelper.pod:901
+#: debhelper.pod:916
 msgid "B<noautodbgsym>, B<noddebs>"
 msgstr "B<noautodbgsym>, B<noddebs>"
 
 #. type: textblock
-#: debhelper.pod:903
+#: debhelper.pod:918
 msgid ""
 "I<The official name is noautodbgsym.  The noddebs variant is accepted for "
 "historical reasons.>"
@@ -2350,7 +2378,7 @@ msgstr ""
 "historischen Gründen akzeptiert.>"
 
 #. type: textblock
-#: debhelper.pod:906
+#: debhelper.pod:921
 msgid ""
 "This value causes debhelper to skip the generation of automatically "
 "generated debug symbol packages."
@@ -2359,17 +2387,17 @@ msgstr ""
 "Fehlersuchsymbol-Pakete zu unterlassen."
 
 #. type: textblock
-#: debhelper.pod:909
+#: debhelper.pod:924
 msgid "This value affects L<dh_strip(1)>."
 msgstr "Dieser Wert beeinflusst L<dh_strip(1)>."
 
 #. type: =item
-#: debhelper.pod:911
+#: debhelper.pod:926
 msgid "B<parallel=N>"
 msgstr "B<parallel=N>"
 
 #. type: textblock
-#: debhelper.pod:913
+#: debhelper.pod:928
 msgid ""
 "This value enables debhelper to use up to B<N> threads or processes (subject "
 "to parameters like B<--no-parallel> and B<--max-parallel=M>).  Not all "
@@ -2381,7 +2409,7 @@ msgstr ""
 "die Anfrage daher kommentarlos ignorieren."
 
 #. type: textblock
-#: debhelper.pod:918
+#: debhelper.pod:933
 msgid ""
 "This value affects many debhelper tools.  Most notably B<dh_auto_*>, which "
 "will attempt to run the underlying upstream build system with that number of "
@@ -2392,12 +2420,12 @@ msgstr ""
 "Anzahl an Threads auszuführen."
 
 #. type: =item
-#: debhelper.pod:922
+#: debhelper.pod:937
 msgid "B<terse>"
 msgstr "B<terse>"
 
 #. type: textblock
-#: debhelper.pod:924
+#: debhelper.pod:939
 msgid ""
 "This value will cause the official debhelper build systems to configure "
 "upstream builds to be terse (i.e. reduce verbosity in their output).  This "
@@ -2410,7 +2438,7 @@ msgstr ""
 "solche Funktionsmerkmale unterstützen."
 
 #. type: textblock
-#: debhelper.pod:929
+#: debhelper.pod:944
 msgid ""
 "This value affects most B<dh_auto_*> tools directly. For commands provided "
 "by the debhelper package, it also causes the tools to act like the "
@@ -2421,12 +2449,12 @@ msgstr ""
 "arbeiten, als ob die Umgebungsvariable B<DH_QUIET> nicht leer wäre."
 
 #. type: textblock
-#: debhelper.pod:935
+#: debhelper.pod:950
 msgid "Unknown flags are silently ignored."
 msgstr "Unbekannte Schalter werden stillschweigend ignoriert."
 
 #. type: textblock
-#: debhelper.pod:937
+#: debhelper.pod:952
 msgid ""
 "Note third-party debhelper-like tools or third-party provided build systems "
 "may or may not react to the above flags.  This tends to depend on "
@@ -2437,12 +2465,12 @@ msgstr ""
 "Das hängt davon ab, wie die Werkzeuge im Detail implementiert sind."
 
 #. type: =head1
-#: debhelper.pod:941 debhelper-compat-upgrade-checklist.pod:1101
+#: debhelper.pod:956 debhelper-compat-upgrade-checklist.pod:1101
 #: debhelper-obsolete-compat.pod:178 dh:899 dh_auto_build:54 dh_auto_clean:56
 #: dh_auto_configure:59 dh_auto_install:104 dh_auto_test:65 dh_bugfiles:140
 #: dh_builddeb:178 dh_clean:191 dh_compress:252 dh_dwz:177 dh_fixperms:167
-#: dh_gencontrol:232 dh_icons:77 dh_install:392 dh_installcatalogs:135
-#: dh_installchangelogs:417 dh_installcron:87 dh_installdeb:447
+#: dh_gencontrol:234 dh_icons:77 dh_install:392 dh_installcatalogs:135
+#: dh_installchangelogs:417 dh_installcron:87 dh_installdeb:448
 #: dh_installdebconf:247 dh_installdirs:138 dh_installdocs:482
 #: dh_installemacsen:166 dh_installexamples:193 dh_installifupdown:79
 #: dh_installinfo:130 dh_installinit:413 dh_installinitramfs:98
@@ -2457,12 +2485,12 @@ msgid "SEE ALSO"
 msgstr "SIEHE AUCH"
 
 #. type: =item
-#: debhelper.pod:945
+#: debhelper.pod:960
 msgid "L<debhelper-compat-upgrade-checklist(7)>"
 msgstr "L<debhelper-compat-upgrade-checklist(7)>"
 
 #. type: textblock
-#: debhelper.pod:947
+#: debhelper.pod:962
 msgid ""
 "List of supported compat levels and an upgrade checklist for each of them."
 msgstr ""
@@ -2470,33 +2498,33 @@ msgstr ""
 "jede davon."
 
 #. type: =item
-#: debhelper.pod:949
+#: debhelper.pod:964
 msgid "F</usr/share/doc/debhelper/examples/>"
 msgstr "F</usr/share/doc/debhelper/examples/>"
 
 #. type: textblock
-#: debhelper.pod:951
+#: debhelper.pod:966
 msgid "A set of example F<debian/rules> files that use debhelper."
 msgstr ""
 "eine Zusammenstellung von F<debian/rules>-Beispieldateien, die Debhelper "
 "benutzen."
 
 #. type: =item
-#: debhelper.pod:953
+#: debhelper.pod:968
 msgid "L<http://joeyh.name/code/debhelper/>"
 msgstr "L<http://joeyh.name/code/debhelper/>"
 
 #. type: textblock
-#: debhelper.pod:955
+#: debhelper.pod:970
 msgid "Debhelper web site."
 msgstr "Debhelper-Website."
 
 #. type: =head1
-#: debhelper.pod:959 dh:905 dh_auto_build:60 dh_auto_clean:62
+#: debhelper.pod:974 dh:905 dh_auto_build:60 dh_auto_clean:62
 #: dh_auto_configure:65 dh_auto_install:110 dh_auto_test:71 dh_bugfiles:148
 #: dh_builddeb:184 dh_clean:197 dh_compress:258 dh_dwz:183 dh_fixperms:173
-#: dh_gencontrol:238 dh_icons:83 dh_install:398 dh_installcatalogs:141
-#: dh_installchangelogs:423 dh_installcron:93 dh_installdeb:453
+#: dh_gencontrol:240 dh_icons:83 dh_install:398 dh_installcatalogs:141
+#: dh_installchangelogs:423 dh_installcron:93 dh_installdeb:454
 #: dh_installdebconf:253 dh_installdirs:144 dh_installdocs:488
 #: dh_installemacsen:173 dh_installexamples:199 dh_installifupdown:85
 #: dh_installinfo:136 dh_installinitramfs:106 dh_installlogcheck:94
@@ -2510,10 +2538,10 @@ msgid "AUTHOR"
 msgstr "AUTOR"
 
 #. type: textblock
-#: debhelper.pod:961 dh:907 dh_auto_build:62 dh_auto_clean:64
+#: debhelper.pod:976 dh:907 dh_auto_build:62 dh_auto_clean:64
 #: dh_auto_configure:67 dh_auto_install:112 dh_auto_test:73 dh_builddeb:186
-#: dh_clean:199 dh_compress:260 dh_fixperms:175 dh_gencontrol:240
-#: dh_install:400 dh_installchangelogs:425 dh_installcron:95 dh_installdeb:455
+#: dh_clean:199 dh_compress:260 dh_fixperms:175 dh_gencontrol:242
+#: dh_install:400 dh_installchangelogs:425 dh_installcron:95 dh_installdeb:456
 #: dh_installdebconf:255 dh_installdirs:146 dh_installdocs:490
 #: dh_installemacsen:175 dh_installexamples:201 dh_installifupdown:87
 #: dh_installinfo:138 dh_installinit:421 dh_installlogrotate:68
@@ -4889,9 +4917,9 @@ msgstr ""
 #: debhelper-compat-upgrade-checklist.pod:1110
 #: debhelper-obsolete-compat.pod:180 dh:901 dh_auto_build:56 dh_auto_clean:58
 #: dh_auto_configure:61 dh_auto_install:106 dh_auto_test:67 dh_builddeb:180
-#: dh_clean:193 dh_compress:254 dh_dwz:179 dh_fixperms:169 dh_gencontrol:234
+#: dh_clean:193 dh_compress:254 dh_dwz:179 dh_fixperms:169 dh_gencontrol:236
 #: dh_install:394 dh_installcatalogs:137 dh_installchangelogs:419
-#: dh_installcron:89 dh_installdeb:449 dh_installdebconf:249 dh_installdirs:140
+#: dh_installcron:89 dh_installdeb:450 dh_installdebconf:249 dh_installdirs:140
 #: dh_installdocs:484 dh_installexamples:195 dh_installifupdown:81
 #: dh_installinfo:132 dh_installlogcheck:90 dh_installlogrotate:62
 #: dh_installman:429 dh_installmanpages:202 dh_installmime:80
@@ -5885,7 +5913,7 @@ msgstr ""
 #: dh_auto_install:52 dh_auto_test:34 dh_bugfiles:53 dh_builddeb:34 dh_clean:49
 #: dh_compress:52 dh_dwz:26 dh_fixperms:40 dh_gencontrol:37 dh_icons:33
 #: dh_install:69 dh_installcatalogs:56 dh_installchangelogs:77
-#: dh_installcron:45 dh_installdeb:107 dh_installdebconf:64 dh_installdirs:45
+#: dh_installcron:45 dh_installdeb:108 dh_installdebconf:64 dh_installdirs:45
 #: dh_installdocs:100 dh_installemacsen:56 dh_installexamples:48
 #: dh_installifupdown:42 dh_installinfo:41 dh_installinit:77
 #: dh_installinitramfs:43 dh_installlogcheck:45 dh_installlogrotate:25
@@ -6744,9 +6772,9 @@ msgstr ""
 #. type: textblock
 #: dh:903 dh_auto_build:58 dh_auto_clean:60 dh_auto_configure:63
 #: dh_auto_install:108 dh_auto_test:69 dh_bugfiles:146 dh_builddeb:182
-#: dh_clean:195 dh_compress:256 dh_dwz:181 dh_fixperms:171 dh_gencontrol:236
+#: dh_clean:195 dh_compress:256 dh_dwz:181 dh_fixperms:171 dh_gencontrol:238
 #: dh_icons:81 dh_install:396 dh_installchangelogs:421 dh_installcron:91
-#: dh_installdeb:451 dh_installdebconf:251 dh_installdirs:142
+#: dh_installdeb:452 dh_installdebconf:251 dh_installdirs:142
 #: dh_installdocs:486 dh_installemacsen:171 dh_installexamples:197
 #: dh_installifupdown:83 dh_installinfo:134 dh_installinit:417
 #: dh_installinitramfs:104 dh_installlogrotate:64 dh_installman:431
@@ -7413,7 +7441,7 @@ msgstr ""
 "ebenfalls entfernt."
 
 #. type: textblock
-#: dh_clean:44 dh_install:59 dh_installcatalogs:51 dh_installdeb:102
+#: dh_clean:44 dh_install:59 dh_installcatalogs:51 dh_installdeb:103
 #: dh_installdirs:40 dh_installdocs:48 dh_installexamples:43 dh_installinfo:36
 #: dh_installman:81 dh_installwm:36 dh_link:64
 msgid ""
@@ -8044,9 +8072,9 @@ msgstr ""
 "wird. Sie können Platzhalter in den Namen der zu installierenden Dateien "
 "benutzen."
 
+# FIXME --autodest → B<--autodest>
 #. type: textblock
 #: dh_install:54
-# FIXME --autodest → B<--autodest>
 msgid ""
 "Note that if you list exactly one filename or wildcard-pattern on a line by "
 "itself, with no explicit destination, then B<dh_install> will automatically "
@@ -8054,8 +8082,8 @@ msgid ""
 msgstr ""
 "Beachten Sie, falls Sie genau einen Dateinamen oder ein Platzhaltermuster "
 "allein auf einer Zeile ohne ein ausdrückliches Ziel aufführen, wird "
-"B<dh_install> automatisch das Ziel abschätzen, genau so, als wenn die "
-"Option B<--autodest> genutzt würde."
+"B<dh_install> automatisch das Ziel abschätzen, genau so, als wenn die Option "
+"B<--autodest> genutzt würde."
 
 #. type: =item
 #: dh_install:62
@@ -8767,30 +8795,35 @@ msgstr ""
 
 #. type: textblock
 #: dh_installdeb:45
+#, fuzzy
+#| msgid ""
+#| "The B<#DEBHELPER#> token should be placed on its own line as it is often "
+#| "replaced by a multi-line shell script."
 msgid ""
 "The B<#DEBHELPER#> token should be placed on its own line as it is often "
-"replaced by a multi-line shell script."
+"replaced by a multi-line shell script. Please see L<debhelper(7)> for advice "
+"on the placement of this token."
 msgstr ""
 "Die Markierung B<#DEBHELPER#> sollte in eine eigene Zeile platziert werden, "
 "da sie oft durch ein mehrzeiliges Shellskript ersetzt wird."
 
 #. type: =item
-#: dh_installdeb:48
+#: dh_installdeb:49
 msgid "I<package>.triggers"
 msgstr "I<Paket>.triggers"
 
 #. type: =item
-#: dh_installdeb:50
+#: dh_installdeb:51
 msgid "I<package>.shlibs"
 msgstr "I<Paket>.shlibs"
 
 #. type: textblock
-#: dh_installdeb:52
+#: dh_installdeb:53
 msgid "These control files are installed into the F<DEBIAN> directory."
 msgstr "Diese Steuerdateien sind im Verzeichnis F<DEBIAN> installiert."
 
 #. type: textblock
-#: dh_installdeb:54
+#: dh_installdeb:55
 msgid ""
 "Note that I<package>.shlibs is only installed in compat level 9 and "
 "earlier.  In compat 10, please use L<dh_makeshlibs(1)>."
@@ -8800,12 +8833,12 @@ msgstr ""
 "L<dh_makeshlibs(1)>."
 
 #. type: =item
-#: dh_installdeb:57
+#: dh_installdeb:58
 msgid "I<package>.conffiles"
 msgstr "I<Paket>.conffiles"
 
 #. type: textblock
-#: dh_installdeb:59
+#: dh_installdeb:60
 msgid ""
 "This file will be installed into the F<DEBIAN> directory. The provided file "
 "will be enriched by debhelper to include all the B<conffiles> auto-detected "
@@ -8819,7 +8852,7 @@ msgstr ""
 "Aufgabe ist)."
 
 #. type: textblock
-#: dh_installdeb:64
+#: dh_installdeb:65
 msgid ""
 "This file is primarily useful for using \"special\" entries such as the B<< "
 "remove-on-upgrade >> feature from dpkg."
@@ -8828,12 +8861,12 @@ msgstr ""
 "Funktionalitäten wie Dpkgs B<< remove-on-upgrade >>."
 
 #. type: =item
-#: dh_installdeb:67
+#: dh_installdeb:68
 msgid "I<package>.maintscript"
 msgstr "I<Paket>.maintscript"
 
 #. type: textblock
-#: dh_installdeb:69
+#: dh_installdeb:70
 msgid ""
 "Lines in this file correspond to L<dpkg-maintscript-helper(1)> commands and "
 "parameters.  However, the \"maint-script-parameters\" should I<not> be "
@@ -8844,12 +8877,12 @@ msgstr ""
 "eingefügt werden, da Debhelper sie automatisch hinzufügen wird."
 
 #. type: textblock
-#: dh_installdeb:73
+#: dh_installdeb:74
 msgid "Example:"
 msgstr "Beispiel:"
 
 #. type: verbatim
-#: dh_installdeb:75
+#: dh_installdeb:76
 #, no-wrap
 msgid ""
 "    # Correct\n"
@@ -8865,7 +8898,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: dh_installdeb:80
+#: dh_installdeb:81
 msgid ""
 "In compat 10 or later, any shell metacharacters will be escaped, so "
 "arbitrary shell code cannot be inserted here.  For example, a line such as "
@@ -8879,7 +8912,7 @@ msgstr ""
 "eignen, um diese Konfigdatei zu verschieben."
 
 #. type: textblock
-#: dh_installdeb:86
+#: dh_installdeb:87
 msgid ""
 "It was also the intention to escape shell metacharacters in previous compat "
 "levels.  However, it did not work properly and as such it was possible to "
@@ -8891,7 +8924,7 @@ msgstr ""
 "vorhergehenden Kompatibilitätsstufen einzubetten."
 
 #. type: textblock
-#: dh_installdeb:90
+#: dh_installdeb:91
 msgid ""
 "The B<dh_installdeb> tool will do some basic validation of some of the "
 "commands listed in this file to catch common mistakes.  The validation is "
@@ -8903,7 +8936,7 @@ msgstr ""
 "aktiviert und in Kompatibilitätsstufe 12 als harter Fehler."
 
 #. type: textblock
-#: dh_installdeb:95
+#: dh_installdeb:96
 msgid ""
 "Where possible, B<dh_installdeb> may choose to rewrite some or all of the "
 "entries into equivalent features supported in dpkg without relying on "
@@ -8919,12 +8952,12 @@ msgstr ""
 "Debhelper in Kompatibilitätsstufe 10 oder höher läuft."
 
 #. type: =item
-#: dh_installdeb:111 dh_installdebconf:76
+#: dh_installdeb:112 dh_installdebconf:76
 msgid "B<-D>I<TOKEN=VALUE>, B<--define> I<TOKEN=VALUE>"
 msgstr "B<-D>I<MARKIERUNG=WERT>, B<--define> I<MARKIERUNG=WERT>"
 
 #. type: textblock
-#: dh_installdeb:113 dh_installdebconf:78
+#: dh_installdeb:114 dh_installdebconf:78
 msgid ""
 "Define tokens to be replaced inside the maintainer scripts when it is "
 "generated.  Please note that the limitations described in L</Limitations in "
@@ -8938,7 +8971,7 @@ msgstr ""
 "Markierungsnamen werden einen Fehler auslösen."
 
 #. type: textblock
-#: dh_installdeb:118 dh_installdebconf:83
+#: dh_installdeb:119 dh_installdebconf:83
 msgid ""
 "In the simple case, this parameter will cause B<< #I<TOKEN># >> to be "
 "replaced by I<VALUE>.  If I<VALUE> starts with a literal I<@>-sign, then "
@@ -8951,7 +8984,7 @@ msgstr ""
 "die den tatsächlich einzufügenden Wert enthält."
 
 #. type: textblock
-#: dh_installdeb:123 dh_installdebconf:88
+#: dh_installdeb:124 dh_installdebconf:88
 msgid ""
 "An explicit declared token with this parameter will replace built-in tokens."
 msgstr ""
@@ -8959,12 +8992,12 @@ msgstr ""
 "eingebauten Markierungen ersetzen."
 
 #. type: textblock
-#: dh_installdeb:126 dh_installdebconf:91
+#: dh_installdeb:127 dh_installdebconf:91
 msgid "Test examples to aid with the understanding:"
 msgstr "Testbeispiele zum besseren Verständnis:"
 
 #. type: verbatim
-#: dh_installdeb:128
+#: dh_installdeb:129
 #, no-wrap
 msgid ""
 "\tcat >> debian/postinst <<EOF\n"
@@ -8984,7 +9017,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: dh_installdeb:135 dh_installdebconf:100
+#: dh_installdeb:136 dh_installdebconf:100
 msgid ""
 "In this example, B<#SIMPLE#> will expand to B<direct> and B<#FILEBASED#> "
 "will expand to B<Complex value>."
@@ -8993,7 +9026,7 @@ msgstr ""
 "B<Komplexer Wert> expandiert."
 
 #. type: textblock
-#: dh_installdeb:138
+#: dh_installdeb:139
 msgid ""
 "It is also possible to set package-specific values for a given token.  This "
 "is useful when B<dh_installdeb> is acting on multiple packages that need "
@@ -9006,12 +9039,12 @@ msgstr ""
 "wird B<< pkg.I<Paketname>. >> vor die Markierung gestellt."
 
 #. type: textblock
-#: dh_installdeb:143 dh_installdebconf:108
+#: dh_installdeb:144 dh_installdebconf:108
 msgid "This can be used as in the following example:"
 msgstr "Es kann wie im folgenden Beispiel benutzt werden:"
 
 #. type: verbatim
-#: dh_installdeb:145
+#: dh_installdeb:146
 #, no-wrap
 msgid ""
 "\tcat >> debian/foo.postinst <<EOF\n"
@@ -9047,7 +9080,7 @@ msgstr ""
 "\n"
 
 #. type: textblock
-#: dh_installdeb:160
+#: dh_installdeb:161
 msgid ""
 "In this example, B<#TOKEN#> will expand to B<default> in F<debian/"
 "foo.postinst>, to B<unique-bar-value> in F<debian/bar.postinst> and to "
@@ -9058,7 +9091,7 @@ msgstr ""
 "F<debian/baz.postinst> zu B<eindeutiger-baz-wert> expandiert."
 
 #. type: textblock
-#: dh_installdeb:164
+#: dh_installdeb:165
 msgid ""
 "Note that the B<#pkg.*#> tokens will be visible in all scripts acted on.  "
 "E.g.  you can refer to B<#pkg.bar.TOKEN#> inside F<debian/foo.postinst> and "
@@ -9070,12 +9103,12 @@ msgstr ""
 "wird durch B<eindeutiger-bar-wert> ersetzt."
 
 #. type: =head1
-#: dh_installdeb:170 dh_installdebconf:135
+#: dh_installdeb:171 dh_installdebconf:135
 msgid "SUBSTITUTION IN MAINTAINER SCRIPTS"
 msgstr "ERSETZUNG IN BETREUERSKRIPTEN"
 
 #. type: textblock
-#: dh_installdeb:172
+#: dh_installdeb:173
 msgid ""
 "The B<dh_installdeb> will automatically replace the following tokens inside "
 "a provided maintainer script (if not replaced via B<-D>/B<--define>):"
@@ -9085,12 +9118,12 @@ msgstr ""
 "define> ersetzt werden):"
 
 #. type: =item
-#: dh_installdeb:177
+#: dh_installdeb:178
 msgid "#DEBHELPER#"
 msgstr "#DEBHELPER#"
 
 #. type: textblock
-#: dh_installdeb:179
+#: dh_installdeb:180
 msgid ""
 "This token is by default replaced with generated shell snippets debhelper "
 "commands.  This includes the snippets generated by B<dh_installdeb> from "
@@ -9101,12 +9134,12 @@ msgstr ""
 "Datei I<Paket>.maintscript erzeugten Schnipsel (falls vorhanden)."
 
 #. type: =item
-#: dh_installdeb:183 dh_installdebconf:142
+#: dh_installdeb:184 dh_installdebconf:142
 msgid "#DEB_HOST_I<NAME>#, #DEB_BUILD_I<NAME>#, #DEB_TARGET_I<NAME>#"
 msgstr "#DEB_HOST_I<NAME>#, #DEB_BUILD_I<NAME>#, #DEB_TARGET_I<NAME>#"
 
 #. type: textblock
-#: dh_installdeb:185 dh_installdebconf:144
+#: dh_installdeb:186 dh_installdebconf:144
 msgid ""
 "These tokens are replaced with the respective variable from L<dpkg-"
 "architecture(1)>.  In almost all cases, you will want use the B<< "
@@ -9119,7 +9152,7 @@ msgstr ""
 "dass Sie beim Cross-Bauen den richtigen Wert haben."
 
 #. type: textblock
-#: dh_installdeb:190 dh_installdebconf:149
+#: dh_installdeb:191 dh_installdebconf:149
 msgid ""
 "On a best effort, tokens of this pattern that do not match a variable in "
 "L<dpkg-architecture(1)> will be left as-is."
@@ -9129,12 +9162,12 @@ msgstr ""
 "wie sie sind."
 
 #. type: =item
-#: dh_installdeb:193 dh_installdebconf:152
+#: dh_installdeb:194 dh_installdebconf:152
 msgid "#ENV.I<NAME>#"
 msgstr "#ENV.I<NAME>#"
 
 #. type: textblock
-#: dh_installdeb:195 dh_installdebconf:154
+#: dh_installdeb:196 dh_installdebconf:154
 msgid ""
 "These tokens of this form will be replaced with value of the corresponding "
 "environment variable.  If the environment variable is unset, the token is "
@@ -9145,7 +9178,7 @@ msgstr ""
 "wird die Markierung durch die leere Zeichenkette ersetzt."
 
 #. type: textblock
-#: dh_installdeb:200 dh_installdebconf:159
+#: dh_installdeb:201 dh_installdebconf:159
 msgid ""
 "Note that there are limits on which names can be used (see L</Limitations in "
 "token names>)."
@@ -9154,12 +9187,12 @@ msgstr ""
 "können (siehe L</Einschränkungen in Markierungsnamen>)."
 
 #. type: =item
-#: dh_installdeb:203 dh_installdebconf:162
+#: dh_installdeb:204 dh_installdebconf:162
 msgid "#PACKAGE#"
 msgstr "#PACKAGE#"
 
 #. type: textblock
-#: dh_installdeb:205 dh_installdebconf:164
+#: dh_installdeb:206 dh_installdebconf:164
 msgid ""
 "This token is by default replaced by the package name, which will contain "
 "the concrete script."
@@ -9168,12 +9201,12 @@ msgstr ""
 "welches das wirkliche Skript enthält."
 
 #. type: =head2
-#: dh_installdeb:210 dh_installdebconf:169
+#: dh_installdeb:211 dh_installdebconf:169
 msgid "Limitations in token names"
 msgstr "Einschränkungen in Markierungsnamen"
 
 #. type: textblock
-#: dh_installdeb:212 dh_installdebconf:171
+#: dh_installdeb:213 dh_installdebconf:171
 msgid ""
 "All tokens intended to be substituted must match the regex: #[A-Za-z0-9_.+]+#"
 msgstr ""
@@ -9181,7 +9214,7 @@ msgstr ""
 "Ausdruck #[A-Za-z0-9_.+]+# passen."
 
 #. type: textblock
-#: dh_installdeb:214
+#: dh_installdeb:215
 msgid ""
 "Tokens that do not match that regex will be silently ignored if found in the "
 "script template.  Invalid token names passed to B<-D> or B<--define> will "
