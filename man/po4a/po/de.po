@@ -7980,7 +7980,7 @@ msgid ""
 msgstr ""
 "B<dh_install> ist ein Debhelper-Programm, das die Installation von Paketen "
 "in Bauverzeichnisse handhabt. Es gibt viele B<dh_install>I<*>-Befehle für "
-"die die Installation spezieller Dateitypen, wie Dokumentation, Beispiele, "
+"die Installation spezieller Dateitypen, wie Dokumentation, Beispiele, "
 "Handbuchseiten und so weiter und sie sollten nach Möglichkeit benutzt "
 "werden, da sie oft zusätzliche Programmlogik für diese besonderen Aufgaben "
 "mitbringen. Ergänzend eignet sich B<dh_install>, um alles andere zu "
@@ -8046,6 +8046,7 @@ msgstr ""
 
 #. type: textblock
 #: dh_install:54
+# FIXME --autodest → B<--autodest>
 msgid ""
 "Note that if you list exactly one filename or wildcard-pattern on a line by "
 "itself, with no explicit destination, then B<dh_install> will automatically "
@@ -8053,8 +8054,8 @@ msgid ""
 msgstr ""
 "Beachten Sie, falls Sie genau einen Dateinamen oder ein Platzhaltermuster "
 "allein auf einer Zeile ohne ein ausdrückliches Ziel aufführen, wird "
-"B<dh_install> automatisch das Ziel abschätzen, sogar wenn dieser Schalter "
-"nicht gesetzt ist."
+"B<dh_install> automatisch das Ziel abschätzen, genau so, als wenn die "
+"Option B<--autodest> genutzt würde."
 
 #. type: =item
 #: dh_install:62
