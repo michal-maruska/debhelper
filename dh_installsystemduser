@@ -238,6 +238,10 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 		# cannot read the unit file when disabling as it has already
 		# been deleted.
 		push @args, $_ for grep { !$seen{$_}++ } extract_key($path, 'Also');
+		# Ensure excluded units do not sneak back in via Also=.
+		foreach my $x (@{$dh{EXCLUDE}}) {
+			@args = grep !/(^|\/)$x$/, @args;
+		}
 
 		push @enable_units, $name if contains_install_section($path);
 		push @start_units, $name;

@@ -389,6 +389,10 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 		# only to suport a very specific use case in network-manager.
 		unless ($dh{NO_ALSO}) {
 			push @args, $_ for grep { !$seen{$_}++ } extract_key($path, 'Also');
+			# Ensure excluded units do not sneak back in via Also=.
+			foreach my $x (@{$dh{EXCLUDE}}) {
+				@args = grep !/(^|\/)$x$/, @args;
+			}
 		}
 
 		# Extract unit aliases.
