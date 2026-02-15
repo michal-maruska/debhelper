@@ -235,7 +235,8 @@ our $PKGVERSION_REGEX = qr/
                  (?: - [0-9A-Za-z.+:~]+ )*   # Optional debian revision (+ upstreams versions with hyphens)
                           /xoa;
 our $MAINTSCRIPT_TOKEN_REGEX = qr/[A-Za-z0-9_.+]+/o;
-our $TOOL_NAME = basename($0);
+our $ME = basename($0);
+our $TOOL_NAME = $ME;
 
 # From Policy 5.1:
 #
@@ -266,7 +267,7 @@ our %SYSTEM_DEFAULT_PATH_DIRS = map { $_ => 1 } qw(
 # - This option is a global toggle to disable logs for special commands (e.g. dh or dh_clean)
 # It is initialized during "init".  This implies that commands that never calls init are
 # not dh_* commands or do not need the log
-my $write_log = undef;
+our $WRITE_LOG = undef;
 
 sub init {
 	my %params=@_;
@@ -294,7 +295,10 @@ sub init {
 			if (! $dh{BLOCK_NOOP_WARNINGS}) {
 				warning("You asked that all arch in(dep) packages be built, but there are none of that type.");
 			}
-			exit(0);
+			exit(0) if not $params{'allow_empty_package_selection'};
+			$dh{'_EMPTY_SELECTION'} = 1;
+			# Ensure `DOPACKAGES` is at least defined
+			$dh{DOPACKAGES} = [];
 		}
 		# Clear @ARGV so we do not hit the expensive case below
 		@ARGV = ();
@@ -353,7 +357,9 @@ sub init {
 
 	# Check if packages to build have been specified, if not, fall back to
 	# the default, building all relevant packages.
-	if (! defined $dh{DOPACKAGES} || ! @{$dh{DOPACKAGES}}) {
+	$dh{DOPACKAGES} //= [];
+	my $empty_selection = delete($dh{'_EMPTY_SELECTION'});
+	if (!$empty_selection && ! @{$dh{DOPACKAGES}}) {
 		push @{$dh{DOPACKAGES}}, getpackages('both');
 	}
 
@@ -377,18 +383,18 @@ sub init {
 	$dh{U_PARAMS} //= [];
 
 	if ($params{'inhibit_log'}) {
-		$write_log = 0;
+		$WRITE_LOG = 0;
 	} else {
 		# Only initialize if unset (i.e. avoid overriding an early call
 		# to inhibit_log()
-		$write_log //= 1;
+		$WRITE_LOG //= 1;
 	}
 }
 
 # Ensure the log is written if requested but only if the command was
 # successful.
 sub END {
-	return if $? != 0 or not $write_log;
+	return if $? != 0 or not $WRITE_LOG;
 	# If there is no 'debian/control', then we are not being run from
 	# a package directory and then the write_log will not do what we
 	# expect.
@@ -448,7 +454,7 @@ sub commit_override_log {
 }
 
 sub inhibit_log {
-	$write_log=0;
+	$WRITE_LOG = 0;
 }
 
 # Pass it an array containing the arguments of a shell command like would
@@ -892,12 +898,17 @@ sub _color {
 	return $msg;
 }
 
+sub _tool_name_for_msg {
+	return $TOOL_NAME if $ME eq $TOOL_NAME;
+	return "${ME} (for ${TOOL_NAME})"
+}
+
 # Output an error message and die (can be caught).
 sub error {
 	my ($message) = @_;
 	# ensure the error code is well defined.
 	$! = 255;
-	die(_color($TOOL_NAME, 'bold') . ': ' . _color('error', 'bold red') . ": $message\n");
+	die(_color(_tool_name_for_msg(), 'bold') . ': ' . _color('error', 'bold red') . ": $message\n");
 }
 
 # Output a warning.
@@ -905,7 +916,7 @@ sub warning {
 	my ($message) = @_;
 	$message //= '';
 
-	print STDERR _color($TOOL_NAME, 'bold') . ': ' . _color('warning', 'bold yellow') . ": $message\n";
+	print STDERR _color(_tool_name_for_msg(), 'bold') . ': ' . _color('warning', 'bold yellow') . ": $message\n";
 }
 
 # Returns the basename of the argument passed to it.

@@ -166,6 +166,305 @@ is a build system if the build system does not use/set/define that variable.
 
 =back
 
+=head2 parse-dh-cli-args (AJSON, BLD)
+
+B<Synopsis>:  B<dh_assistant> B<parse-dh-cli-args> I<dh_assistant-options> -- I<command-line-options>
+
+Parses I<command-line-options> like a B<dh_*> command would and output a JSON document with the result.
+
+This subcommand is aimed at supporting third-party commands in implementing the B<debhelper> command-line
+parsing logic. The rules look deceptively simple but turns out to be very complex, which means that
+tools not written using the B<Debian::Debhelper::Dh_Lib> module will be at a massive disadvantage.
+As a consequence, consumers get a mixed result since some times behave differently to the same
+options than others.
+
+This command reacts to option parsing like any built debhelper command and therefore accounts for
+B<DH_OPTIONS> and other such environment variables. However, since B<dh_assistant> has to parse
+the options without knowing all arguments, it might get command specific options wrong if the
+value looks like option. As an example, if B<dh_assistant> sees B<--foo -a>, it assumes B<-a>
+is the debhelper B<-a> and leaves B<--foo> as unparsed. If B<--foo> always takes a parameter
+in the caller, then this is the wrong behavior. This ambiguity can be avoided if B<--foo=-a>
+is passed instead. This problem can also occur due to "bundling" such as B<-fa> (which
+debhelper reads as the two independent options B<-f -a>. This is for the caller to avoid.
+
+If the command returns successfully, the output will be JSON describing the options (see
+description below for the details). Otherwise, there will be a human readable error on
+stderr for what went wrong. Note that stderr can also be used to emit warnings on a successful
+run.
+
+The I<command-line-options> should be the command line options the caller wish to have parsed
+on their behalf.
+
+=head3 Options specific for B<dh_assistant>
+
+The command accepts the following arguments in the place of I<dh_assistant-options>:
+
+=over 4
+
+=item B<--on-behalf-of-cmd=>I<COMMAND> (B<mandatory>)
+
+The name of the command calling.
+
+=item B<--masquerade>, B<--no-masquerade> (I<optional>)
+
+Whether B<dh_assistant> should pretend to be the caller if it outputs any warnings or errors.
+
+By default, it will use its own name but mention the calling command. When B<--masquerade> is
+passed, only the calling commands name will be listed in the log file. The difference being
+whether the user sees:
+
+  dh_assistant (for dh_command): ...
+
+vs.
+
+  dh_command: ...
+
+Though, this option is only relevant if the stderr of the B<dh_assistant> process is not
+redirected away.
+
+=item B<--inhibit-log>, B<--no-inhibit-log> (I<optional>)
+
+Whether B<dh_assistant> should write to the debhelper log that the command has acted
+on the packages (when that is relevant). Any package name listed in B<active-packages>
+of the output will be marked as acted on in the log when the log is used and B<--inhibit-log>
+is used (which is the default).
+
+This is necessary for B<--remaining-packages> to work correctly in hook targets.
+
+If B<--no-inhibit-log> is passed, the caller must update the log themselves on successful
+completion of the command.
+
+=item B<--noop-warnings>, B<--no-noop-warnings> (I<optional>)
+
+It is possible for a command to end up in a situation where the command line options plus the
+current build implies there are no packages to be acted on. This results in the
+B<active-packages> key of the output being an empty list.
+
+Generally, the correct answer here is to output a warning and exit successfully despite having
+done nothing. By default (B<--noop-warnings>), B<dh_assistant> emits these warnings on behalf
+of the caller. The B<--no-noop-warnings> can be used if the warning is undesirable for some
+reason.
+
+=back
+
+=head3 JSON output format
+
+The output of this command is a JSON document of
+
+  {
+    "active-packages": ["debhelper"],
+    "debhelper-settings": {
+      "exclude": [],
+      "no-act": false,
+      "no-scripts": false,
+      "quiet": false,
+      "requested-staging-dir": null,
+      "verbose": false
+    },
+    "options": {
+      "--all": false,
+      "--name": null,
+      "-d": null,
+      "-v": null,
+      "args": [],
+      "try-args": []
+    },
+    "packages": {
+      "debhelper": {
+         "binary-arch": "all",
+         "declared-arch": "all",
+         "package-type": "deb"
+      }
+    }
+  }
+
+The keys have the following definition:
+
+=over 4
+
+=item B<active-packages>
+
+List of packages to act on.
+
+This list I<can> be empty if the user requested packages that cannot be built. This can
+occur with B<-a> when all packages are B<Architecture: all> as an example.
+
+The value is always included and never null.
+
+=item B<debhelper-settings>
+
+This is an object of common and well defined debhelper options that might be
+of interest. Not all of these have a 1:1 with a command line option (B<quiet>
+is a consequence of no B<-v> combined with B<DEB_BUILD_OPTIONS=terse>), but they
+are still provided here for simplicity.
+
+The object is always included and never null.
+
+The following key-value pairs are defined in this object:
+
+=over 4
+
+=item B<verbose>, B<quiet>
+
+The B<verbose> and B<quiet> values  define how verbose the command should be. They are
+never both true at the same time as debhelper prefers B<-v> (verbose) over B<terse> (quiet).
+However, they can both be B<false> at the same time and this is the default state.
+
+The B<verbose> option is triggered by options like B<-v>, B<--verbose> or the B<DH_VERBOSE>
+environment variable. The B<quiet> option is triggered things like B<DEB_BUILD_OPTIONS>
+containing B<terse>.
+
+The values are always set, boolean and never null.
+
+=item B<no-act>
+
+When true, the user passed the B<--no-act> option. The command is expected to write
+what it would do but not actually do it. The accuracy is on a best-effort basis,
+since actions can have side-effects that affect later actions and those can be
+difficult to emulate.
+
+The value is always set, boolean and never null.
+
+=item B<no-scripts>
+
+These options correspond to the B<--no-scripts> option.
+
+They typically control whether the command should generate maintscripts. When true,
+the command should skip generation of such script snippets.
+
+Some command also use this to control whether triggers are generated for historical
+reasons.
+
+The value is always set, boolean and never null.
+
+=item B<exclude>
+
+This is a list of all the requested exclusions. Typically from B<--exclude> options.
+However, it also includes values from other sources such as ENV variables.
+
+It is up to the command to define how exclusions affect them if at all or even how
+they match. Common examples include substring matching or regexes on filenames.
+
+The value is always set, a list and never null, but the list can be empty.
+
+=item B<requested-staging-dir>
+
+This is a nullable string matching the B<-P> option. If null (the default), then
+the default per package staging directory should be used (F<< debian/I<PACKAGE> >>).
+
+It only makes sense when there is at most one active package. Note it can appear
+with no active packages if the command is called unconditionally with B<-p PKG>
+and the provided package should not be built for some reason.
+
+Note: The directory (when provided) can be either relative or absolute based on
+how the value for the option was defined. Additionally, the directory is not
+required to exist as tools are expected to create directories as necessary.
+
+=back
+
+=item B<options>
+
+This is an object containing information about command options used.
+
+The object is always present and never null.
+
+The following key-value pairs are defined in this object:
+
+=over 4
+
+=item B<--all>
+
+Whether the B<--all> option was passed. It is a boolean option (never null).
+
+This is a niche option and many commands ignore it.
+
+=item B<--name>
+
+If not null, the B<--name> parameter was passed. For commands that support named
+configuration files, it defines the I<named> segment of the files and typically
+also part of the basename the file is installed under (if installed).
+
+Many commands ignore this option.
+
+=item B<-d>, B<-V>
+
+These options are defined as common arguments but with no well-defined meaning.
+Commands are free to choose their own definition.
+
+The B<-d> is a boolean option (never null). The value is true if B<-d> was passed and false
+otherwise. The B<-V> is an parameter that optionally takes a string. It will be null, if
+B<-V> is not passed otherwise it will be a string. The empty string means no value was
+passed to B<-V>.
+
+=item B<args>
+
+List of arguments that B<dh_assistant> did not understand and assume are arguments
+for the caller. Their relative order is preserved but debhelper specific options are
+removed. As an example, if B<dh_assistant> is passed B<--foo -a -v bar>, then B<args>
+will be the list B<["--foo", "bar"]>.
+
+The value is always present, a list and never null. It can be and often is empty.
+
+=item B<try-args>
+
+List of arguments that were prefixed with B<-O> and that B<dh_assistant> did not understand.
+
+The caller should try to parse each of them individually and accept the ones it understands.
+Unknown arguments should be ignored silently.
+
+When parameters that accept values are passed via B<-O> they must always be passed with their
+value as a single argument (such as B<-O--foo=bar>). This is a deeply root assumption in
+debhelper and caller is expected to follow that assumption rather than conditionally parsing
+an extra argument.
+
+The value is always present, a list and never null. It can be and often is empty.
+
+=back
+
+=item B<packages>
+
+This is an object containing information about packages.
+
+The object is always present and never null.
+
+Each key is the name of a package defined in F<debian/control>. The values are
+an object. There is always a key for every package defined in F<debian/control>
+even if they are not listed in B<active-packages>.
+
+The following key-value pairs are defined in the per package object object:
+
+=over 4
+
+=item B<declared-arch>
+
+This is the value of the B<Architecture> field and therefore a string. That string
+can be interpreted as a space separated list of architectures or architecture wild
+cards.
+
+If the value is equal to B<all>, then the package is an "arch:all" package.
+
+=item B<binary-arch>
+
+This is the architecture of this binary package if it is built. Unlike B<declared-arch>
+this is always a single architecture.
+
+If the value is equal to B<all>, then the package is an "arch:all" package.
+
+One can be forgiving for assuming this value is always either B<all> or the value of
+B<DEB_HOST_ARCH>. While that holds in 99.9% of the cases, debhelper supports some
+very special cases where that is not true. Consumers are recommended to use this
+value rather than doing their own computation here.
+
+=item B<package-type>
+
+This is the type of package being built (the B<Package-Type> field).
+
+Most commonly the value will be B<deb>. However, B<udeb> is another known value.
+
+=back
+
+=back
+
 =head2 detect-hook-targets (EXEC, AJSON)
 
 B<Synopsis>: B<dh_assistant> B<detect-hook-targets>
@@ -903,7 +1202,7 @@ considered safe, because B<PERL5LIB> is assumed to be curated to only include tr
 
 The command always provides JSON output. See L</JSON OUTPUT> for details.
 
-=item OJSON
+=item RJSON
 
 The command *can* provide JSON output via B<--output-format=json>, but does not
 do so by default. See L</JSON OUTPUT> for details when using B<--output-format=json>.
@@ -964,7 +1263,7 @@ my $JSON_ENCODER = JSON::PP->new->utf8;
 # Prettify if we think the user is reading this.
 $JSON_ENCODER = $JSON_ENCODER->pretty->space_before(0)->canonical if -t STDOUT;
 
-# We never use the log file for this tool
+# We never use the log file for this tool (by default, commands can opt-in too it)
 inhibit_log();
 $Debian::Debhelper::Dh_Lib::PARSE_DH_SEQUENCE_INFO = 1;
 # Force commands to opt-in
@@ -977,6 +1276,7 @@ my %COMMANDS = (
 	'--help'                       => \&_do_help,
 	'active-compat-level'          => \&active_compat_level,
 	'supported-compat-levels'      => \&supported_compat_levels,
+	'parse-dh-cli-args'            => \&parse_dh_cli_args,
 	'which-build-system'           => \&which_build_system,
 	'detect-hook-targets'          => \&detect_hook_targets,
 	'detect-unknown-hook-targets'  => \&detect_unknown_hook_targets,
@@ -1016,6 +1316,7 @@ The following commands are available:
   list-commands              List all commands across all sequences (RJSON)
   list-guessed-dh-config-files
                              List guessed "config files" for debhelper commands (AJSON)
+  parse-dh-cli-args          Parses debhelper command options for dh-like tools (AJSON, BLD)
   log-installed-files        Mark one or more paths as "installed" so dh_missing is aware (BLD)
   restore-file-on-clean      Mark one or more files as to be restored by dh_clean (BLD)
   supports                   Script aid: Test whether dh_assistant knows a particular command (CRFA)
@@ -1097,6 +1398,82 @@ sub supported_compat_levels {
     _output(\%compat_levels);
     return;
 }
+
+
+sub parse_dh_cli_args {
+	require Getopt::Long;
+    Getopt::Long::config('no_ignore_case');
+
+	my (@dh_assistant_options, $saw_separator, $on_behalf_of, $inhibit_log, $masquerade);
+	my $noop_warnings = 1;
+	while (@ARGV) {
+		my $arg = shift(@ARGV);
+		if ($arg eq '--') {
+			$saw_separator = 1;
+			last;
+		}
+		push(@dh_assistant_options, $arg);
+	}
+	if (not $saw_separator) {
+		error("There must be a `--` to separate `dh_assistant` arguments from the arguments to parse. Even if there are no arguments to parse.");
+	}
+	my %options=(
+		"on-behalf-of-cmd=s" => \$on_behalf_of,
+		"masquerade!"        => \$masquerade,
+		"inhibit-log!"       => \$inhibit_log,
+		"noop-warnings!"     => \$noop_warnings,
+	);
+    Getopt::Long::GetOptionsFromArray(\@dh_assistant_options, %options)
+        or error("Could not parse the arguments for dh_assistant.");
+
+	error("--on-behalf-of-cmd is mandatory") if not $on_behalf_of;
+	error("--on-behalf-of-cmd must not contain '/'") if index($on_behalf_of, '/') >= 0;
+	{
+		no warnings qw(once);
+		$Debian::Debhelper::Dh_Lib::TOOL_NAME = $on_behalf_of;
+		$Debian::Debhelper::Dh_Lib::ME = $on_behalf_of if $masquerade;
+		$Debian::Debhelper::Dh_Lib::WRITE_LOG = 1 if not $inhibit_log;
+	}
+
+	$dh{BLOCK_NOOP_WARNINGS} = ! $noop_warnings;
+	init(
+		'allow_empty_package_selection' => 1,
+		'ignore_unknown_options'        => 1,
+		'inhibit_log'                   => $inhibit_log // 0,
+		'on_behalf_of'                  => $on_behalf_of,
+	);
+	my %package_details = map {
+		$_ => {
+			'declared-arch' => package_declared_arch($_),
+			'binary-arch'   => package_binary_arch($_),
+			'package-type'  => package_type($_),
+		}
+	} getpackages();
+	my %result = (
+		'active-packages'    => $dh{'DOPACKAGES'},
+		'packages'           => \%package_details,
+		'debhelper-settings' => {
+			'verbose'               => $dh{'VERBOSE'} ? JSON::PP::true : JSON::PP::false,
+			'quiet'                 => $dh{'QUIET'} ? JSON::PP::true : JSON::PP::false,
+			'no-act'                => $dh{'NO_ACT'} ? JSON::PP::true : JSON::PP::false,
+			'exclude'               => $dh{'EXCLUDE'} // [],
+			'no-scripts'            => $dh{'NOSCRIPTS'} ? JSON::PP::true : JSON::PP::false,
+			'requested-staging-dir' => $dh{'TMPDIR'},
+		},
+		'options'            => {
+			# Deliberately omitted: --error-handler
+			'--all'           => $dh{'PARAMS_ALL'} ? JSON::PP::true : JSON::PP::false,
+			'--name'          => $dh{'NAME'},
+			'-v'              => $dh{'V_FLAG'},
+			'-d'              => $dh{'D_FLAG'} ? JSON::PP::true : JSON::PP::false,
+			'args'            => $dh{'ARGV'} // [],
+			'try-args'        => $dh{'UNKNOWN_TEST_ARGV'} // [],
+		}
+	);
+	_output(\%result);
+    return;
+}
+
 
 sub which_build_system {
     my ($opt_buildsys, $destdir);
