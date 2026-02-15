@@ -164,14 +164,10 @@ sub install_debian_changelog {
 	my $changelog_trimmed = generated_file($package, "dh_installchangelogs.dch.trimmed");
 	my $changelog_binnmu = generated_file($package, "dh_installchangelogs.dch.binnmu");
 
-	my ($error_in_changelog, $has_been_trimmed, $oldest_entry_time) =
+	my ($has_been_trimmed, $oldest_entry_time) =
 		prepare_changesfile("CHANGELOG", $changelog, $changelog_trimmed, $changelog_binnmu);
 
-	if ($error_in_changelog) {
-		# If the changelog could not be trimmed, fall back to the full changelog.
-		warning("$changelog could not be trimmed. The full changelog will be installed.");
-		$changelog_trimmed = $changelog;
-	} elsif ($has_been_trimmed) {
+	if ($has_been_trimmed) {
 		# Otherwise add a comment stating that this changelog has been trimmed.
 		my $note = "\n";
 		$note .= "# Older entries have been removed from this changelog.\n";
@@ -200,18 +196,10 @@ sub install_debian_news {
 
 	my $news_trimmed = generated_file($package, "dh_installchangelogs.news.trimmed");
 
-	my ($error_in_news, $has_been_trimmed, $oldest_entry_time) =
-		prepare_changesfile("NEWS", $news, $news_trimmed, undef, $oldest_log_entry_time);
-
-	if ($error_in_news) {
-		# If the NEWS file could not be trimmed, fall back to the full NEWS file.
-		warning("$news could not be trimmed. The full NEWS file will be installed.");
-		$news_trimmed = $news;
-	}
-
+	my ($has_been_trimmed) = prepare_changesfile("NEWS", $news, $news_trimmed, undef, $oldest_log_entry_time);
+	my $source = $has_been_trimmed ? $news_trimmed : $news;
 	# Install NEWS unless there are no recent news.
-	install_file($news_trimmed, "$tmp/usr/share/doc/$package/$news_name")
-		unless (-z $news_trimmed);
+	install_file($source, "$tmp/usr/share/doc/$package/$news_name") unless (-z $source);
 }
 
 sub prepare_changesfile {
@@ -225,10 +213,10 @@ sub prepare_changesfile {
 	open(my $log2, ">", $changesfile_trimmed) or error("Cannot open($changesfile_trimmed): $!");
 
 	my $oldest_entry_time;
-	my $error_in_changesfile = 0;
 	my $is_binnmu = 0;
 	my $entry = "";
 	my $entry_num = 0;
+	my $warned_once = 0;
 	while (my $line=<$log1>) {
 		$entry .= $line;
 
@@ -265,10 +253,13 @@ sub prepare_changesfile {
 			my $entry_time;
 			eval { $entry_time = Time::Piece->strptime($timestamp, '%d %b %Y %T %z') };
 			if (! defined $entry_time) {
-				$error_in_changesfile = 1;
-				warning("Could not parse timestamp '$timestamp'. $changesfile will not be trimmed.");
-				truncate($log2, 0) or error("Cannot truncate($changesfile_trimmed): $!");
-				last;
+				warning("Could not parse timestamp '$timestamp'. May keep too many entries") if $warned_once;
+				$warned_once = 1;
+				# If we do not know, we just keep it and the first one after that. The rationale here is that
+				# the NEWS file has to keep the exact same entries and if we end up on a timestamp we cannot
+				# parse, we might get that wrong.
+				$entry_num = MIN_NUM_ENTRIES - 1 if $entry_num >= MIN_NUM_ENTRIES;
+				next;
 			}
 
 			# Stop processing the changelog if we reached the cut-off date and
@@ -296,7 +287,7 @@ sub prepare_changesfile {
 	close($log1) or error("Cannot close($changesfile): $!");
 	close($log2) or error("Cannot close($changesfile_trimmed): $!");
 
-	return $error_in_changesfile, $has_been_trimmed, $oldest_entry_time
+	return $has_been_trimmed, $oldest_entry_time
 }
 
 # INTROSPECTABLE: CONFIG-FILES pkgfile(changelog) pkgfile(NEWS)
