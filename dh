@@ -507,10 +507,12 @@ successfully. See L</INTERNALS> for more details.
 This addon is active by default but can disabled by using
 B<dh $@ --without build-stamp>
 
-=item dwz (obsolete)
+=item dwz
 
-Adds L<dh_dwz(1)> to the sequence in compat level 11 or below.  Obsolete
-in compat 12 or later.
+Adds L<dh_dwz(1)> to the sequence.
+
+Note this is only relevant in compats below 11 or in compat 14+. It
+was on by default in compat 12 and 13.
 
 =item elf-tools
 
