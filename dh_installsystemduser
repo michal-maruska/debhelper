@@ -251,10 +251,6 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 	@start_units = map { quote($_) } sort(uniq(@start_units));
 
 	if (@enable_units) {
-		# The generated maintainer script code blocks use the --user
-		# option that was added to deb-systemd-helper in version 1.52.
-		addsubstvar($package, 'misc:Depends', 'init-system-helpers', ">= 1.52");
-
 		my $postinst = $dh{NO_ENABLE} ? 'postinst-systemd-user-dont-enable' : 'postinst-systemd-user-enable';
 		foreach my $unit (@enable_units) {
 			autoscript($package, 'postinst', $postinst, { 'UNITFILE' => $unit });
