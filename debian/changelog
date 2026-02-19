@@ -1,3 +1,14 @@
+debhelper (13.30-maruska) unstable; urgency=medium
+
+  [ Niels Thykier ]
+  * dh_assistant: Add new `parse-dh-cli-args` subcommand
+  * dh: Fix description of the `dwz` add-on
+
+  [ Michal Maruska ]
+  * Put GITSHA into control file, as dgit.
+
+ -- Michal Maruska <mmaruska@gmail.com>  Thu, 19 Feb 2026 07:42:38 +0100
+
 debhelper (13.30) unstable; urgency=medium
 
   [ Luca Boccassi ]
