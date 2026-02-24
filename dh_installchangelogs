@@ -186,9 +186,9 @@ sub install_debian_changelog {
 }
 
 sub install_debian_news {
-	my ($news, $package, $oldest_log_entry_time, $tmp) = @_;
+	my ($news, $package, $tmp) = @_;
 
-	if ($dh{NO_TRIM} || get_buildoption("notrimdch") || !defined($oldest_log_entry_time)) {
+	if ($dh{NO_TRIM} || get_buildoption("notrimdch")) {
 		# Install the whole NEWS file.
 		install_file($news, "$tmp/usr/share/doc/$package/$news_name");
 		return;
@@ -196,14 +196,14 @@ sub install_debian_news {
 
 	my $news_trimmed = generated_file($package, "dh_installchangelogs.news.trimmed");
 
-	my ($has_been_trimmed) = prepare_changesfile("NEWS", $news, $news_trimmed, undef, $oldest_log_entry_time);
+	my ($has_been_trimmed) = prepare_changesfile("NEWS", $news, $news_trimmed, undef);
 	my $source = $has_been_trimmed ? $news_trimmed : $news;
 	# Install NEWS unless there are no recent news.
 	install_file($source, "$tmp/usr/share/doc/$package/$news_name") unless (-z $source);
 }
 
 sub prepare_changesfile {
-	my ($mode, $changesfile, $changesfile_trimmed, $changelog_binnmu, $oldest_log_entry_time) = @_;
+	my ($mode, $changesfile, $changesfile_trimmed, $changelog_binnmu) = @_;
 
 	local $ENV{LC_ALL} = "C.UTF-8";
 
@@ -217,6 +217,7 @@ sub prepare_changesfile {
 	my $entry = "";
 	my $entry_num = 0;
 	my $warned_once = 0;
+	my $has_been_trimmed = 0;
 	while (my $line=<$log1>) {
 		$entry .= $line;
 
@@ -265,11 +266,15 @@ sub prepare_changesfile {
 			# Stop processing the changelog if we reached the cut-off date and
 			# at least MIN_NUM_ENTRIES entries have been added.
 			if ($should_be_trimmed && ($mode eq "CHANGELOG") && ($entry_time < CUTOFF_DATE) && ($entry_num >= MIN_NUM_ENTRIES)) {
+				$has_been_trimmed = 1;
 				last;
 			}
 
-			# Stop processing the NEWS file if we reached the oldest date in the changelog.
-			if ($should_be_trimmed && ($mode eq "NEWS") && ($entry_time < $oldest_log_entry_time)) { last; }
+			# Stop processing the NEWS file if we reached the cut-off date.
+			if ($should_be_trimmed && ($mode eq "NEWS") && ($entry_time < CUTOFF_DATE)) {
+				$has_been_trimmed = 1;
+				last;
+			}
 
 			# Record the timestamp of what is currently the oldest entry
 			# in the trimmed changelog.
@@ -281,8 +286,6 @@ sub prepare_changesfile {
 			$entry_num++;
 		}
 	}
-	# If the whole changelog has not been read, then it has been trimmed.
-	my $has_been_trimmed = !eof($log1);
 
 	close($log1) or error("Cannot close($changesfile): $!");
 	close($log2) or error("Cannot close($changesfile_trimmed): $!");
@@ -357,14 +360,13 @@ on_pkgs_in_parallel {
 
 		install_dir("$tmp/usr/share/doc/$package");
 
-		my $oldest_log_entry_time;
 		if (! $dh{NO_ACT}) {
 			my $arch = package_binary_arch($package);
-			$oldest_log_entry_time = install_debian_changelog($changelog, $package, $arch, $tmp);
+			install_debian_changelog($changelog, $package, $arch, $tmp);
 		}
 
 		if (-e $news && ! $dh{NO_ACT}) {
-			install_debian_news($news, $package, $oldest_log_entry_time, $tmp);
+			install_debian_news($news, $package, $tmp);
 		}
 
 		if (defined($upstream_changelog)) {
