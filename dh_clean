@@ -157,7 +157,7 @@ if (! $dh{D_FLAG}) {
 	}
 }
 
-my @dir_in_clean_files = grep { -d } @requested_clean_files;
+my @dir_in_clean_files = grep { ! -l && -d } @requested_clean_files;
 
 if (@dir_in_clean_files) {
 	warning("Removal of the following *files* that turned out to be *directories*:");
