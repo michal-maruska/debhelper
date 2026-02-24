@@ -249,18 +249,12 @@ sub prepare_changesfile {
 			}
 
 			my $timestamp = $+{timestamp};
-			$timestamp =~ s/^[A-Za-z]+, +//;
+			my $date_part = $timestamp =~ s/^[A-Za-z]+, +//r;
 
 			my $entry_time;
-			eval { $entry_time = Time::Piece->strptime($timestamp, '%d %b %Y %T %z') };
+			eval { $entry_time = Time::Piece->strptime($date_part, '%d %b %Y %T %z') };
 			if (! defined $entry_time) {
-				warning("Could not parse timestamp '$timestamp'. May keep too many entries") if $warned_once;
-				$warned_once = 1;
-				# If we do not know, we just keep it and the first one after that. The rationale here is that
-				# the NEWS file has to keep the exact same entries and if we end up on a timestamp we cannot
-				# parse, we might get that wrong.
-				$entry_num = MIN_NUM_ENTRIES - 1 if $entry_num >= MIN_NUM_ENTRIES;
-				next;
+				error("Could not parse timestamp '$timestamp' on line $. of ${changesfile}. Please ensure it follows the policy requirements for a signoff date");
 			}
 
 			# Stop processing the changelog if we reached the cut-off date and
