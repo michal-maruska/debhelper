@@ -1,4 +1,4 @@
-#!/usr/bin/perl
+ #!/usr/bin/perl
 #
 # Library functions for debhelper programs, perl version.
 #
@@ -1754,8 +1754,8 @@ sub filedoublearray {
 	my $expand_patterns = compat(12) ? 0 : 1;
 	my $source;
 	if ($x) {
-		require Cwd;
-		my $cmd=Cwd::abs_path($file);
+		require File::Spec;
+		my $cmd=File::Spec->rel2abs($file);
 		$ENV{"DH_CONFIG_ACT_ON_PACKAGES"} = join(",", @{$dh{"DOPACKAGES"}});
 		open(DH_FARRAY_IN, '-|', $cmd) || error("cannot run $file: $!");
 		delete $ENV{"DH_CONFIG_ACT_ON_PACKAGES"};
