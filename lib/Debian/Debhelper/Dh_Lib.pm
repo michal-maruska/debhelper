@@ -1,4 +1,4 @@
- #!/usr/bin/perl
+#!/usr/bin/perl
 #
 # Library functions for debhelper programs, perl version.
 #
