@@ -142,7 +142,7 @@ if (! $dh{D_FLAG}) {
 	}
 
 	if (! $dh{K_FLAG}) {
-		if (!compat(6) && -e "debian/clean") {
+		if (-e "debian/clean") {
 			my @clean=grep {
 				! excludefile($_)
 			# Silently ignore missing files - for all we know, dh_clean is run before
