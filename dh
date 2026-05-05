@@ -179,7 +179,7 @@ a command name.  But otherwise, the principle remains the same.
 =head2 Caveats with hook targets and makefile conditionals
 
 If you choose to wrap a hook target in makefile conditionals, please
-be aware that B<dh> computes all the hook targets a head of time and
+be aware that B<dh> computes all the hook targets ahead of time and
 caches the result for that run.  Furthermore, the conditionals will be
 invoked again when B<dh> calls the hook target later and will assume
 the answer did not change.
