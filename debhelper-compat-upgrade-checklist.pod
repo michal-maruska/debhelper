@@ -456,6 +456,15 @@ L<lintian(1)> architecture specific overrides.
 
 =back
 
+=item -
+
+The B<dh_qmldeps> tool no longer demote detected dependencies. In v13 you get
+warnings about demotions. You can use the B<-d depdenency filed> in the
+B<debian/PKG.qmlfiles> to get the dependencies end up in the correct
+B<depenency field>.
+
+=back
+
 =item v13
 
 This is the recommended mode of operation.

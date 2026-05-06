@@ -2471,6 +2471,12 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix" => "If affected, merge the `lintian-overrides` files into a single `lintian-overrides` file that uses `lintian`'s architecture specific overrides",
 			"validate" => "A successful rebuild is sufficient to confirm whether this item is a problem.",
 		},
+		{
+			"title"    => 'The `dh_qmldeps` no longer demotes packages.',
+			"is_relevant" => # uses dh_qmldeps,
+			"howtofix" => "Remove the demoted qml-modules from the dependecy field and use -d <dependency filed> in <pkg.qmldeps> to make sure the dependecies of qml files end up in the correct depenency field.",
+			"validate" => "Check that the dependencies end up the expected dependency fileds.",
+		},
 	],
 	14 => [
 		{
