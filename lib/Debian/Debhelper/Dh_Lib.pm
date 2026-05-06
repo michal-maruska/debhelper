@@ -100,6 +100,7 @@ qw(
 
 	complex_doit
 	escape_shell
+	get_build_tool
 ),
 	# Logging/messaging/error handling
 qw(
@@ -494,6 +495,77 @@ sub escape_shell {
 		}
 	}
 	return join(' ', @ret);
+}
+
+sub which_command {
+	my ($cmd) = @_;
+	return $cmd if $cmd =~ m{^/};
+	foreach my $dir (split /:/, $ENV{PATH}) {
+		my $full_path = "$dir/$cmd";
+		return $full_path if -x $full_path;
+	}
+	return undef;
+}
+
+our %TOOL_NAMES = (
+	CC         => 'gcc',
+	CXX        => 'g++',
+	PKG_CONFIG => 'pkg-config',
+	QMAKE      => 'qmake',
+);
+
+# Look up a build tool. It can be specified as tool key in which case it is
+# looked up from the environment falling back to a standard mapping. It can
+# also be specified via the command key as a command name. If both are
+# specified, the tool name (being looked up in the environment and its
+# fallback) takes precedence over the command name.
+#
+# If native is passed as true, _FOR_BUILD is appended to the environment
+# variable and the build architecture tuple is prepended instead of the host
+# one.
+#
+# If resolve is passed as true, the command is always returned as an absolute
+# path.
+#
+# If required is passed as true, the function errors out when no command can
+# be found. Otherwise, it may return undef.
+sub get_build_tool {
+	my (%args) = @_;
+	my $tool = $args{tool};
+	my $cmd = undef;  # unprefixed command name
+	my $resolved;  # absolute path of optionally prefixed $cmd
+	if ($tool) {
+		my $toolvar = $args{native} ? "${tool}_FOR_BUILD" : $tool;
+		$cmd = $ENV{$toolvar};
+		if ($cmd) {
+			verbose_print("Detected build tool $cmd from environment $toolvar.");
+			return $cmd unless $args{resolve} or $args{required};
+			$resolved = which_command($cmd);
+			return $args{resolve} ? $resolved : $cmd if $resolved;
+			return $cmd unless $args{required};
+			error("Command $cmd not found as resolved from environment variable $toolvar");
+		}
+		$cmd = $TOOL_NAMES{$tool};
+	}
+	$cmd //= $args{command};
+	unless ($cmd) {
+		return undef unless $args{required};
+		error("No command known for tool $tool") if $tool;
+		error("No command specified.");
+	}
+	return undef unless $cmd;
+	my $arch = $args{native} ? "BUILD" : "HOST";
+	my $tuple = dpkg_architecture_value("DEB_${arch}_GNU_TYPE");
+	$resolved = which_command("$tuple-$cmd");
+	return $args{resolve} ? $resolved : "$tuple-$cmd" if $resolved;
+	if (is_cross_compiling() and not $args{native}) {
+		return undef unless $args{required};
+		error("Command $tuple-$cmd not found.");
+	}
+	$resolved = which_command($cmd);
+	return $args{resolve} ? $resolved : $cmd if $resolved;
+	return undef unless $args{required};
+	error("Commands $tuple-$cmd and $cmd not found");
 }
 
 # Run a command, and display the command to stdout if verbose mode is on.
