@@ -52,7 +52,7 @@ on_pkgs_in_parallel {
 				$commands{$child} = 1;
 			}
 		}
-		return if not %commands;
+		next if not %commands;
 
 		for my $command (sort(keys(%commands))) {
 			addsubstvar($package, "misc:Commands", $command);
