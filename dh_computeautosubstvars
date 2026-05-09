@@ -41,6 +41,7 @@ init();
 
 on_pkgs_in_parallel {
 	foreach my $package (@_) {
+		next if is_udeb($package);
 		my $tmp = tmpdir($package);
 		my %commands;
 		for my $dirname (sort(keys(%SYSTEM_DEFAULT_PATH_DIRS))) {
