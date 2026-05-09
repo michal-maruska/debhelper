@@ -2,7 +2,7 @@
 
 =head1 NAME
 
-dh_gencontrol - generate and install control file
+dh_computeautosubstvars - compute substvars relevant to most packages
 
 =cut
 
