@@ -542,7 +542,10 @@ sub get_build_tool {
 			return $cmd unless $args{resolve} or $args{required};
 			$resolved = which_command($cmd);
 			return $args{resolve} ? $resolved : $cmd if $resolved;
-			return $cmd unless $args{required};
+			unless ($args{required}) {
+				warning("Environment variable $toolvar points to non-existent tool $cmd. Ignoring.");
+				return undef;
+			}
 			error("Command $cmd not found as resolved from environment variable $toolvar");
 		}
 		$cmd = $TOOL_NAMES{$tool};
