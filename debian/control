@@ -9,6 +9,7 @@ Build-Depends:
  man-db <pkg.debhelper.ci>,
  perl:any,
  po4a <!pkg.debhelper.nonls>,
+ shellcheck <!nocheck>,
 X-DH-Compat: 15
 X-Style: black
 Rules-Requires-Root: no
