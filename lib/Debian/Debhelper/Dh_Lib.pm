@@ -1019,7 +1019,7 @@ my ($compat_from_bd, $compat_from_dctrl);
 	my $check_pending_removals = get_buildoption('dherroron', '') eq 'obsolete-compat-levels' ? 1 : 0;
 	my $warned_compat = $ENV{DH_INTERNAL_TESTSUITE_SILENT_WARNINGS} ? 1 : 0;
 	my $declared_compat;
-	my $delared_compat_source;
+	my $declared_compat_source;
 	my $c;
 
 	# Used mainly for testing
@@ -1027,6 +1027,8 @@ my ($compat_from_bd, $compat_from_dctrl);
 		undef $c;
 		undef $compat_from_bd;
 		undef $compat_from_dctrl;
+		undef $declared_compat;
+		undef $declared_compat_source;
 	}
 
 	sub _load_compat_info {
@@ -1075,13 +1077,13 @@ my ($compat_from_bd, $compat_from_dctrl);
 			if ($c >= 13 and not $nowarn) {
 				warning("Use of debian/compat is deprecated and will be removed in debhelper (>= 14~).")
 			}
-			$delared_compat_source = 'debian/compat';
+			$declared_compat_source = 'debian/compat';
 		} elsif ($compat_from_bd != -1) {
 			$c = $compat_from_bd;
-			$delared_compat_source = "Build-Depends: debhelper-compat (= $c)";
+			$declared_compat_source = "Build-Depends: debhelper-compat (= $c)";
 		} elsif ($compat_from_dctrl != -1) {
 			$c = $compat_from_dctrl;
-			$delared_compat_source = "X-DH-Compat: $c";
+			$declared_compat_source = "X-DH-Compat: $c";
 		} elsif (not $nowarn) {
 			# d/compat deliberately omitted since we do not want to recommend users to it.
 			error("Please specify the compatibility level in debian/control. Such as, via Build-Depends: debhelper-compat (= X)");
@@ -1101,7 +1103,7 @@ my ($compat_from_bd, $compat_from_dctrl);
 		if (not $c) {
 			_load_compat_info(1);
 		}
-		return ($c, $declared_compat, $delared_compat_source);
+		return ($c, $declared_compat, $declared_compat_source);
 	}
 
 	sub compat {
