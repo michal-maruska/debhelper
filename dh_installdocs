@@ -76,22 +76,17 @@ and F<TODO> files will be installed as F<TODO.Debian> in non-native packages.
 
 Installed as doc-base control files. Note that the doc-id will be
 determined from the B<Document:> entry in the doc-base control file in
-question. In the event that multiple doc-base files in a single source
-package share the same doc-id, they will be installed to
-usr/share/doc-base/package instead of usr/share/doc-base/doc-id.
+question.
 
 =item debian/I<package>.doc-base.*
 
 If your package needs to register more than one document, you need
-multiple doc-base files, and can name them like this. In the event
-that multiple doc-base files of this style in a single source package
-share the same doc-id, they will be installed to
-usr/share/doc-base/package-* instead of usr/share/doc-base/doc-id.
+multiple doc-base files, and can name them like this.
 
-Please be aware that this deduplication is currently done in memory
-only, so for now it requires B<dh_installdocs> to be called no more
-than once during the package build. Calling B<dh_installdocs
--p>I<package> in combination with using
+Please be aware that the files are deduplicated in memory based on
+their doc-id. To work correctly, it requires B<dh_installdocs> to be
+called no more than once during the package build. Calling
+B<dh_installdocs -p>I<package> in combination with using
 F<debian/>I<package>F<.doc-base.*> files can lead to uninstallable
 packages. See L<https://bugs.debian.org/980903> for details.
 
