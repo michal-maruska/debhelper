@@ -1,6 +1,4 @@
-debhelper (13.32~1.gbp14a5fb) UNRELEASED; urgency=medium
-
-  ** SNAPSHOT build @14a5fb772a78854f4e57fceae2637f9dd3a58b1c **
+debhelper (13.32) unstable; urgency=medium
 
   [ Johannes Schauer Marin Rodrigues ]
   * autoscripts: enable update-rc.d and deb-systemd-helper with $DPKG_ROOT
@@ -20,6 +18,8 @@ debhelper (13.32~1.gbp14a5fb) UNRELEASED; urgency=medium
   * dh_installdocs: Remove mention of where doc-base files are installed.
     Thanks to Jay Burstin <jayburstinau@gmail.com> (Closes: #1138620)
   * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state resetting
+  * upgrade-checklist: Avoid implying `X-DH-Compat` is the new default.
+    (Closes: #1072698)
 
   [ Dorle Osterode ]
   * Fix doubling of word in man page
@@ -35,9 +35,8 @@ debhelper (13.32~1.gbp14a5fb) UNRELEASED; urgency=medium
   * Do not compress R data files.
 
   [ Helmut Grohne ]
-  * Add function get_build_tools to Dh_Lib and use it
   * autoconf: export standard build tools
-  * get_build_tool: do not return missing tools
+  * Add function get_build_tools to Dh_Lib.
 
   [ Américo Monteiro ]
   * Update on Portuguese translation of the man pages (Closes: #1132737)
@@ -49,7 +48,7 @@ debhelper (13.32~1.gbp14a5fb) UNRELEASED; urgency=medium
   [ Sandro Knauß ]
   * Document dh_qmldeps changes with v14.  (Closes: #1133692)
 
- -- Niels Thykier <niels@thykier.net>  Sun, 07 Jun 2026 10:54:17 +0000
+ -- Niels Thykier <niels@thykier.net>  Sun, 07 Jun 2026 11:44:59 +0000
 
 debhelper (13.31) unstable; urgency=medium
 
