@@ -1,3 +1,56 @@
+debhelper (13.32~1.gbp14a5fb) UNRELEASED; urgency=medium
+
+  ** SNAPSHOT build @14a5fb772a78854f4e57fceae2637f9dd3a58b1c **
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * autoscripts: enable update-rc.d and deb-systemd-helper with $DPKG_ROOT
+  * autoscripts/postrm-systemd{,-user}: stop testing for deb-systemd-helper
+  * autoscripts/postinst-systemd-restart: do not do a daemon-reload when DPKG_ROOT
+    is non-empty.
+    Thanks to Helmut Grohne <helmut@subdivi.de>
+  * dh_installtmpfiles: reproducible tmpfiles order for postrm scripts
+
+  [ Miao Wang ]
+  * filedoublearray: do not resolve symlink when converting to absolute paths
+
+  [ Niels Thykier ]
+  * dh_clean: remove obsolete `compat` check
+  * dh_installtmpfiles: Remove note that `tmpfiles.d` is for `systemd`-only
+    (Closes: 1134898)
+  * dh_installdocs: Remove mention of where doc-base files are installed.
+    Thanks to Jay Burstin <jayburstinau@gmail.com> (Closes: #1138620)
+  * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state resetting
+
+  [ Dorle Osterode ]
+  * Fix doubling of word in man page
+  * Fix meaning of "ahead of time"
+
+  [ Nilesh Patra ]
+  * Fix header for `dh_computeautosubstvars`
+  * dh_computeautosubstvars: process next package instead of returning in parallel
+    build
+  * Do not compute `Commands` for `udeb` (Closes: #1136120)
+
+  [ Charles Plessy ]
+  * Do not compress R data files.
+
+  [ Helmut Grohne ]
+  * Add function get_build_tools to Dh_Lib and use it
+  * autoconf: export standard build tools
+  * get_build_tool: do not return missing tools
+
+  [ Américo Monteiro ]
+  * Update on Portuguese translation of the man pages (Closes: #1132737)
+
+  [ Luca Boccassi ]
+  * dh_installsystemd: Remove note that `tmpfiles.d` is for `systemd`-only
+  * dh_installtmpfiles: add dependency on tmpfiles implementation
+
+  [ Sandro Knauß ]
+  * Document dh_qmldeps changes with v14.  (Closes: #1133692)
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 07 Jun 2026 10:54:17 +0000
+
 debhelper (13.31) unstable; urgency=medium
 
   [ Niels Thykier ]
