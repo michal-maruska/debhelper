@@ -151,13 +151,13 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 
 	if (@remove) {
 		autoscript($package, 'postrm', 'postrm-init-tmpfiles-remove', {
-			'TMPFILES_REMOVE' => join("\n", @remove),
+			'TMPFILES_REMOVE' => join("\n", sort(@remove)),
 		});
 	}
 
 	if (@purge) {
 		autoscript($package, 'postrm', 'postrm-init-tmpfiles-purge', {
-			'TMPFILES_PURGE' => join("\n", @purge),
+			'TMPFILES_PURGE' => join("\n", sort(@purge)),
 		});
 	}
 }
