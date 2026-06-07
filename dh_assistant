@@ -2455,7 +2455,7 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"howtofix"    => 'Check the override target for `dh_auto_install` for parameters passed to `ninja install` and replace them with `meson install` compatible options',
 		},
 		{
-			"title"       => 'The `debian/compat` file has been replaced by `X-DH-Compat`.',
+			"title"       => 'The `debian/compat` file has been replaced by `debhelper-compat (= 14)` or `X-DH-Compat`.',
 			"is_relevant" => sub {return _has_file('debian/compat')},
 			"howtofix"    => 'Replace `debian/compat` with `debhelper-compat (= 14)` in `Build-Depends` for stable compat levels. For experimental ones, use the new `X-DH-Compat` field instead',
 			"validate"    => "A successful rebuild is sufficient to confirm whether this item is a problem.",

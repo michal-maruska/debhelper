@@ -435,8 +435,8 @@ passes extra parameters to the upstream build system should be reviewed.
 =item -
 
 The F<debian/compat> file is no longer accepted as a source for specifying the
-debhelper compat level. Put the compat level in the B<X-DH-Compat> field of
-the B<Source> stanza of F<debian/control>.
+debhelper compat level. Please review L<debhelper(7)/COMPATIBILITY LEVELS>
+for alternatives.
 
 Note to avoid breaking packages that already migrated to compat 14 immediately,
 while it was experimental this change is first enforced when compat 14 becomes
