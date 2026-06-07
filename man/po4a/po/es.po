@@ -31,7 +31,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: debhelper 9.20120609\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-02-24 20:15+0100\n"
+"POT-Creation-Date: 2026-06-07 12:16+0200\n"
 "PO-Revision-Date: 2012-08-20 11:17+0200\n"
 "Last-Translator: Omar Campagne <ocampagne@gmail.com>\n"
 "Language-Team: Debian l10n Spanish <debian-l10n-spanish@lists.debian.org>\n"
@@ -922,7 +922,7 @@ msgstr "No modifica los scripts F<postinst>, F<postrm>, etc."
 # type: =item
 #. type: =item
 #: debhelper.pod:376 dh_compress:56 dh_dwz:56 dh_installchangelogs:89
-#: dh_installdocs:109 dh_installexamples:88 dh_link:78 dh_makeshlibs:154
+#: dh_installdocs:104 dh_installexamples:88 dh_link:78 dh_makeshlibs:154
 #: dh_md5sums:35 dh_shlibdeps:34 dh_strip:42
 msgid "B<-X>I<item>, B<--exclude=>I<item>"
 msgstr "B<-X>I<elemento>, B<--exclude=>I<elemento>"
@@ -945,7 +945,7 @@ msgstr ""
 # type: =item
 #. type: =item
 #: debhelper.pod:382 dh_bugfiles:57 dh_compress:63 dh_installdirs:49
-#: dh_installdocs:104 dh_installexamples:52 dh_installinfo:45 dh_installman:90
+#: dh_installdocs:99 dh_installexamples:52 dh_installinfo:45 dh_installman:90
 #: dh_installwm:55 dh_link:73
 msgid "B<-A>, B<--all>"
 msgstr "B<-A>, B<--all>"
@@ -1414,7 +1414,7 @@ msgstr ""
 # type: =head1
 #. type: =head1
 #: debhelper.pod:563 dh_auto_test:48 dh_dwz:69 dh_installcatalogs:67
-#: dh_installdocs:207 dh_installemacsen:75 dh_installexamples:100
+#: dh_installdocs:202 dh_installemacsen:75 dh_installexamples:100
 #: dh_installinit:204 dh_installinitramfs:60 dh_installman:131
 #: dh_installmodules:58 dh_installudev:50 dh_installwm:66 dh_installxfonts:40
 #: dh_movefiles:67 dh_strip:119 dh_usrlocal:60 dh_systemd_enable:103
@@ -2314,7 +2314,7 @@ msgstr ""
 #: dh_builddeb:178 dh_clean:202 dh_compress:252 dh_dwz:177 dh_fixperms:167
 #: dh_gencontrol:234 dh_icons:77 dh_install:392 dh_installcatalogs:135
 #: dh_installchangelogs:404 dh_installcron:87 dh_installdeb:448
-#: dh_installdebconf:247 dh_installdirs:138 dh_installdocs:482
+#: dh_installdebconf:247 dh_installdirs:138 dh_installdocs:477
 #: dh_installemacsen:166 dh_installexamples:193 dh_installifupdown:79
 #: dh_installinfo:130 dh_installinit:405 dh_installinitramfs:98
 #: dh_installlogcheck:88 dh_installlogrotate:60 dh_installman:427
@@ -2371,7 +2371,7 @@ msgstr "Sitio web de Debhelper."
 #: dh_builddeb:184 dh_clean:208 dh_compress:258 dh_dwz:183 dh_fixperms:173
 #: dh_gencontrol:240 dh_icons:83 dh_install:398 dh_installcatalogs:141
 #: dh_installchangelogs:410 dh_installcron:93 dh_installdeb:454
-#: dh_installdebconf:253 dh_installdirs:144 dh_installdocs:488
+#: dh_installdebconf:253 dh_installdirs:144 dh_installdocs:483
 #: dh_installemacsen:173 dh_installexamples:199 dh_installifupdown:85
 #: dh_installinfo:136 dh_installinitramfs:106 dh_installlogcheck:94
 #: dh_installlogrotate:66 dh_installman:433 dh_installmanpages:206
@@ -2389,7 +2389,7 @@ msgstr "AUTOR"
 #: dh_auto_configure:67 dh_auto_install:112 dh_auto_test:73 dh_builddeb:186
 #: dh_clean:210 dh_compress:260 dh_fixperms:175 dh_gencontrol:242
 #: dh_install:400 dh_installchangelogs:412 dh_installcron:95 dh_installdeb:456
-#: dh_installdebconf:255 dh_installdirs:146 dh_installdocs:490
+#: dh_installdebconf:255 dh_installdirs:146 dh_installdocs:485
 #: dh_installemacsen:175 dh_installexamples:201 dh_installifupdown:87
 #: dh_installinfo:138 dh_installinit:413 dh_installlogrotate:68
 #: dh_installman:435 dh_installmanpages:208 dh_installmenu:112
@@ -4258,7 +4258,7 @@ msgstr ""
 #: dh_clean:204 dh_compress:254 dh_dwz:179 dh_fixperms:169 dh_gencontrol:236
 #: dh_install:394 dh_installcatalogs:137 dh_installchangelogs:406
 #: dh_installcron:89 dh_installdeb:450 dh_installdebconf:249 dh_installdirs:140
-#: dh_installdocs:484 dh_installexamples:195 dh_installifupdown:81
+#: dh_installdocs:479 dh_installexamples:195 dh_installifupdown:81
 #: dh_installinfo:132 dh_installlogcheck:90 dh_installlogrotate:62
 #: dh_installman:429 dh_installmanpages:202 dh_installmime:80
 #: dh_installmodules:121 dh_installpam:73 dh_installppp:70 dh_installudev:104
@@ -5118,7 +5118,7 @@ msgstr ""
 #: dh_compress:52 dh_dwz:26 dh_fixperms:40 dh_gencontrol:37 dh_icons:33
 #: dh_install:69 dh_installcatalogs:56 dh_installchangelogs:77
 #: dh_installcron:45 dh_installdeb:108 dh_installdebconf:64 dh_installdirs:45
-#: dh_installdocs:100 dh_installemacsen:56 dh_installexamples:48
+#: dh_installdocs:95 dh_installemacsen:56 dh_installexamples:48
 #: dh_installifupdown:42 dh_installinfo:41 dh_installinit:77
 #: dh_installinitramfs:43 dh_installlogcheck:45 dh_installlogrotate:25
 #: dh_installman:86 dh_installmanpages:43 dh_installmenu:44
@@ -5240,7 +5240,7 @@ msgstr ""
 
 # type: =head1
 #. type: =head1
-#: dh:347 dh_install:341 dh_installdocs:196 dh_installman:117 dh_link:91
+#: dh:347 dh_install:341 dh_installdocs:191 dh_installman:117 dh_link:91
 #: dh_makeshlibs:185 dh_shlibdeps:78
 msgid "EXAMPLES"
 msgstr "EJEMPLOS"
@@ -5945,7 +5945,7 @@ msgstr ""
 #: dh_clean:206 dh_compress:256 dh_dwz:181 dh_fixperms:171 dh_gencontrol:238
 #: dh_icons:81 dh_install:396 dh_installchangelogs:408 dh_installcron:91
 #: dh_installdeb:452 dh_installdebconf:251 dh_installdirs:142
-#: dh_installdocs:486 dh_installemacsen:171 dh_installexamples:197
+#: dh_installdocs:481 dh_installemacsen:171 dh_installexamples:197
 #: dh_installifupdown:83 dh_installinfo:134 dh_installinit:409
 #: dh_installinitramfs:104 dh_installlogrotate:64 dh_installman:431
 #: dh_installmanpages:204 dh_installmenu:108 dh_installmime:82
@@ -6835,7 +6835,7 @@ msgstr ""
 
 # type: =item
 #. type: =item
-#: dh_compress:68 dh_installdocs:189 dh_installexamples:93 dh_installinfo:60
+#: dh_compress:68 dh_installdocs:184 dh_installexamples:93 dh_installinfo:60
 #: dh_installmanpages:47 dh_movefiles:58 dh_testdir:30
 msgid "I<file> ..."
 msgstr "I<fichero> ..."
@@ -7394,7 +7394,7 @@ msgstr ""
 
 # type: =item
 #. type: =item
-#: dh_install:91 dh_installdirs:62 dh_installdocs:114 dh_installexamples:57
+#: dh_install:91 dh_installdirs:62 dh_installdocs:109 dh_installexamples:57
 #: dh_installinfo:50 dh_installman:100 dh_movefiles:45
 msgid "B<--sourcedir=>I<dir>"
 msgstr "B<--sourcedir=>I<directorio>"
@@ -8895,43 +8895,40 @@ msgstr "debian/I<paquete>.doc-base"
 #| "question."
 msgid ""
 "Installed as doc-base control files. Note that the doc-id will be determined "
-"from the B<Document:> entry in the doc-base control file in question. In the "
-"event that multiple doc-base files in a single source package share the same "
-"doc-id, they will be installed to usr/share/doc-base/package instead of usr/"
-"share/doc-base/doc-id."
+"from the B<Document:> entry in the doc-base control file in question."
 msgstr ""
 "Se instala como un fichero de control de doc-base. Tenga en cuenta que el "
 "identificador del documento, doc-id, se determinará de la entrada "
 "B<Document:> en el fichero de control de doc-base en cuestión."
 
 #. type: =item
-#: dh_installdocs:83
+#: dh_installdocs:81
 msgid "debian/I<package>.doc-base.*"
 msgstr "debian/I<paquete>.doc-base.*"
 
+# type: textblock
 #. type: textblock
-#: dh_installdocs:85
+#: dh_installdocs:83
 msgid ""
 "If your package needs to register more than one document, you need multiple "
-"doc-base files, and can name them like this. In the event that multiple doc-"
-"base files of this style in a single source package share the same doc-id, "
-"they will be installed to usr/share/doc-base/package-* instead of usr/share/"
-"doc-base/doc-id."
+"doc-base files, and can name them like this."
 msgstr ""
+"Si su paquete necesita registrar más de un documento, necesita múltiples "
+"ficheros de doc-base, y puede nombrarlos de la siguiente manera."
 
 #. type: textblock
-#: dh_installdocs:91
+#: dh_installdocs:86
 msgid ""
-"Please be aware that this deduplication is currently done in memory only, so "
-"for now it requires B<dh_installdocs> to be called no more than once during "
-"the package build. Calling B<dh_installdocs -p>I<package> in combination "
-"with using F<debian/>I<package>F<.doc-base.*> files can lead to "
-"uninstallable packages. See L<https://bugs.debian.org/980903> for details."
+"Please be aware that the files are deduplicated in memory based on their doc-"
+"id. To work correctly, it requires B<dh_installdocs> to be called no more "
+"than once during the package build. Calling B<dh_installdocs -p>I<package> "
+"in combination with using F<debian/>I<package>F<.doc-base.*> files can lead "
+"to uninstallable packages. See L<https://bugs.debian.org/980903> for details."
 msgstr ""
 
 # type: textblock
 #. type: textblock
-#: dh_installdocs:106 dh_installinfo:47 dh_installman:92
+#: dh_installdocs:101 dh_installinfo:47 dh_installman:92
 msgid ""
 "Install all files specified by command line parameters in ALL packages acted "
 "on."
@@ -8941,7 +8938,7 @@ msgstr ""
 
 # type: textblock
 #. type: textblock
-#: dh_installdocs:111
+#: dh_installdocs:106
 msgid ""
 "Exclude files that contain I<item> anywhere in their filename from being "
 "installed. Note that this includes doc-base files."
@@ -8950,14 +8947,14 @@ msgstr ""
 "nombre. Tenga en cuenta que esto incluye ficheros de doc-base."
 
 #. type: textblock
-#: dh_installdocs:116 dh_installexamples:59 dh_installinfo:52 dh_installman:102
+#: dh_installdocs:111 dh_installexamples:59 dh_installinfo:52 dh_installman:102
 msgid ""
 "Look in the specified directory for files to be installed.  This option "
 "requires compat 11 or later (it is silently ignored in compat 10 or earlier)."
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:119 dh_installman:105
+#: dh_installdocs:114 dh_installman:105
 #, fuzzy
 #| msgid ""
 #| "Note that this is not the same as the B<--sourcedirectory> option used by "
@@ -8977,14 +8974,14 @@ msgstr ""
 
 # type: =item
 #. type: =item
-#: dh_installdocs:124 dh_installexamples:67
+#: dh_installdocs:119 dh_installexamples:67
 #, fuzzy
 #| msgid "B<--mainpackage=>I<package>"
 msgid "B<--doc-main-package=>I<main-package>"
 msgstr "B<--mainpackage=>I<paquete>"
 
 #. type: textblock
-#: dh_installdocs:126 dh_installexamples:69
+#: dh_installdocs:121 dh_installexamples:69
 msgid ""
 "Set the main package for a documentation package.  This is used to install "
 "the documentation of the documentation package in F<< /usr/share/doc/I<main-"
@@ -8992,7 +8989,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:131 dh_installexamples:74
+#: dh_installdocs:126 dh_installexamples:74
 msgid ""
 "In compat 11 (or later), this option is only useful if debhelper's auto-"
 "detection of the main package is wrong.  The option can also be used to "
@@ -9001,7 +8998,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:136
+#: dh_installdocs:131
 msgid ""
 "This option cannot be used when B<dh_installdocs> is instructed to act on "
 "multiple packages.  If you need this option, you will generally need to "
@@ -9009,14 +9006,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:141 dh_installexamples:84
+#: dh_installdocs:136 dh_installexamples:84
 msgid ""
 "The B<X-Doc-Main-Package> field can be used instead since B<debhelper/"
 "13.28>. It has similar semantics but does not require command line options."
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:145
+#: dh_installdocs:140
 msgid ""
 "Please keep in mind that some documentation (the copyright file, "
 "README.Debian, etc.) will be unaffected by this option and the B<X-Doc-Main-"
@@ -9025,12 +9022,12 @@ msgstr ""
 
 # type: =item
 #. type: =item
-#: dh_installdocs:149
+#: dh_installdocs:144
 msgid "B<--link-doc=>I<package>"
 msgstr "B<--link-doc=>I<paquete>"
 
 #. type: textblock
-#: dh_installdocs:151
+#: dh_installdocs:146
 msgid ""
 "Make the documentation directory of all packages acted on be a symlink to "
 "the documentation directory of I<package>. This has no effect when acting on "
@@ -9046,7 +9043,7 @@ msgstr ""
 "paquete binario que se origina del mismo paquete fuente."
 
 #. type: textblock
-#: dh_installdocs:157
+#: dh_installdocs:152
 msgid ""
 "debhelper will try to avoid installing files into linked documentation "
 "directories that would cause conflicts with the linked package. The B<-A> "
@@ -9061,7 +9058,7 @@ msgstr ""
 "F<README.Debian> y F<TODO>."
 
 #. type: textblock
-#: dh_installdocs:163
+#: dh_installdocs:158
 msgid ""
 "(An older method to accomplish the same thing, which is still supported, is "
 "to make the documentation directory of a package be a dangling symlink, "
@@ -9071,7 +9068,7 @@ msgstr ""
 "enlace simbólico colgante, «dangling», antes de invocar B<dh_installdocs>.)"
 
 #. type: textblock
-#: dh_installdocs:167
+#: dh_installdocs:162
 msgid ""
 "Please note that this option only applies to the documentation directory for "
 "the package itself.  When the package ships documentation for another "
@@ -9080,7 +9077,7 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:173
+#: dh_installdocs:168
 msgid ""
 "B<CAVEAT 1>: If a previous version of the package was built without this "
 "option and is now built with it (or vice-versa), it requires a \"dir to "
@@ -9089,14 +9086,14 @@ msgid ""
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:179
+#: dh_installdocs:174
 msgid ""
 "This can be done by providing a \"debian/I<package>.maintscript\" file and "
 "using L<dh_installdeb(1)> to provide the relevant maintainer script snippets."
 msgstr ""
 
 #. type: textblock
-#: dh_installdocs:183
+#: dh_installdocs:178
 msgid ""
 "B<CAVEAT 2>: The use of B<--link-doc> should only be done when the packages "
 "have same \"architecture\" type.  A link from an architecture independent "
@@ -9106,7 +9103,7 @@ msgstr ""
 
 # type: textblock
 #. type: textblock
-#: dh_installdocs:191
+#: dh_installdocs:186
 msgid ""
 "Install these files as documentation into the first package acted on. (Or in "
 "all packages if B<-A> is specified)."
@@ -9116,14 +9113,14 @@ msgstr ""
 
 # type: textblock
 #. type: textblock
-#: dh_installdocs:198
+#: dh_installdocs:193
 msgid "This is an example of a F<debian/package.docs> file:"
 msgstr ""
 "A continuación se muestra un ejemplo de un fichero F<debian/paquete.docs>:"
 
 # type: verbatim
 #. type: verbatim
-#: dh_installdocs:200
+#: dh_installdocs:195
 #, no-wrap
 msgid ""
 "  README\n"
@@ -9144,7 +9141,7 @@ msgstr ""
 
 # type: textblock
 #. type: textblock
-#: dh_installdocs:209
+#: dh_installdocs:204
 msgid ""
 "Note that B<dh_installdocs> will happily copy entire directory hierarchies "
 "if you ask it to (similar to B<cp -a>). If it is asked to install a "
@@ -14386,14 +14383,6 @@ msgstr ""
 #~ "Estos ficheros se instalaron para su uso mediante modutils, pero ya están "
 #~ "en desuso, y B<dh_installmodules> emitirá un aviso si estos ficheros "
 #~ "están presentes."
-
-# type: textblock
-#~ msgid ""
-#~ "If your package needs to register more than one document, you need "
-#~ "multiple doc-base files, and can name them like this."
-#~ msgstr ""
-#~ "Si su paquete necesita registrar más de un documento, necesita múltiples "
-#~ "ficheros de doc-base, y puede nombrarlos de la siguiente manera."
 
 # type: textblock
 #~ msgid ""
