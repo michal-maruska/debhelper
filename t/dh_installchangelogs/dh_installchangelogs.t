@@ -75,7 +75,7 @@ sub entry_text {
 	my $entry = "";
 	$entry .= "foo ($ver) unstable; urgency=low$binnmu_text\n\n";
 	$entry .= "  * New release.\n\n";
-	$entry .= " -- Test <testing\@nowhere>  $entry_date_str\n\n";
+	$entry .= " -- Test <testing\@nowhere.example.com>  $entry_date_str\n\n";
 
 	return $entry;
 }
