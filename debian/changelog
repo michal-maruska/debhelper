@@ -13,8 +13,6 @@ debhelper (13.32) unstable; urgency=medium
 
   [ Niels Thykier ]
   * dh_clean: remove obsolete `compat` check
-  * dh_installtmpfiles: Remove note that `tmpfiles.d` is for `systemd`-only
-    (Closes: 1134898)
   * dh_installdocs: Remove mention of where doc-base files are installed.
     Thanks to Jay Burstin <jayburstinau@gmail.com> (Closes: #1138620)
   * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state resetting
@@ -44,6 +42,8 @@ debhelper (13.32) unstable; urgency=medium
   [ Luca Boccassi ]
   * dh_installsystemd: Remove note that `tmpfiles.d` is for `systemd`-only
   * dh_installtmpfiles: add dependency on tmpfiles implementation
+  * dh_installtmpfiles: Remove note that `tmpfiles.d` is for `systemd`-only
+    (Closes: 1134898)
 
   [ Sandro Knauß ]
   * Document dh_qmldeps changes with v14.  (Closes: #1133692)
