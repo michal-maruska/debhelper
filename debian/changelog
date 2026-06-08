@@ -17,7 +17,7 @@ debhelper (13.32) unstable; urgency=medium
     Thanks to Jay Burstin <jayburstinau@gmail.com> (Closes: #1138620)
   * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state resetting
   * upgrade-checklist: Avoid implying `X-DH-Compat` is the new default.
-    (Closes: #1072698)
+    (Closes: #1133679)
 
   [ Dorle Osterode ]
   * Fix doubling of word in man page
