@@ -3,8 +3,8 @@ debhelper (13.32) unstable; urgency=medium
   [ Johannes Schauer Marin Rodrigues ]
   * autoscripts: enable update-rc.d and deb-systemd-helper with $DPKG_ROOT
   * autoscripts/postrm-systemd{,-user}: stop testing for deb-systemd-helper
-  * autoscripts/postinst-systemd-restart: do not do a daemon-reload when DPKG_ROOT
-    is non-empty.
+  * autoscripts/postinst-systemd-restart: do not do a daemon-reload when
+    DPKG_ROOT is non-empty.
     Thanks to Helmut Grohne <helmut@subdivi.de>
   * dh_installtmpfiles: reproducible tmpfiles order for postrm scripts
 
@@ -15,7 +15,8 @@ debhelper (13.32) unstable; urgency=medium
   * dh_clean: remove obsolete `compat` check
   * dh_installdocs: Remove mention of where doc-base files are installed.
     Thanks to Jay Burstin <jayburstinau@gmail.com> (Closes: #1138620)
-  * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state resetting
+  * Dh_Lib.pm: Fix a (consistent) typo in a var name and fix some state
+    resetting.
   * upgrade-checklist: Avoid implying `X-DH-Compat` is the new default.
     (Closes: #1133679)
 
@@ -25,8 +26,8 @@ debhelper (13.32) unstable; urgency=medium
 
   [ Nilesh Patra ]
   * Fix header for `dh_computeautosubstvars`
-  * dh_computeautosubstvars: process next package instead of returning in parallel
-    build
+  * dh_computeautosubstvars: process next package instead of returning in
+    parallel build
   * Do not compute `Commands` for `udeb` (Closes: #1136120)
 
   [ Charles Plessy ]
