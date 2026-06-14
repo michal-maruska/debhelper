@@ -1,3 +1,15 @@
+debhelper (14.0) unstable; urgency=medium
+
+  * d/changelog:
+    - Move an attribution to the correct author for 13.32
+    - some lines to avoid too long line warnings
+  * Remove noise from lintian about `alien-tag
+  * Fix a bug where `debian/compat` was rejected in compat 13 and
+    older when compat 14 was stable.
+  * Declare compat 14 as stable
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 14 Jun 2026 09:21:22 +0000
+
 debhelper (13.32) unstable; urgency=medium
 
   [ Johannes Schauer Marin Rodrigues ]
