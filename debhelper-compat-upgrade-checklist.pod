@@ -74,7 +74,7 @@ Then you need to rename F<debian/bar.service> to F<debian/foo.bar.service>.
 
 =item v14
 
-This compatibility level is still open for development; use with caution.
+This is the recommended mode of operation.
 
 Changes from v13 are:
 
@@ -464,8 +464,6 @@ dependencies end up in the correct B<dependency field>.
 =back
 
 =item v13
-
-This is the recommended mode of operation.
 
 Changes from v12 are:
 
