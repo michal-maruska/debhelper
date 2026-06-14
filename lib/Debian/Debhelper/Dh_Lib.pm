@@ -1069,7 +1069,7 @@ my ($compat_from_bd, $compat_from_dctrl);
 				}
 				$c = $new_compat;
 			}
-			if ($c >= 15 or (HIGHEST_STABLE_COMPAT_LEVEL//0) > 13) {
+			if ($c >= 15 or ($c == 14 and (HIGHEST_STABLE_COMPAT_LEVEL//0) > 13)) {
 				error("Sorry, debian/compat is no longer a supported source for the debhelper compat level."
 				 . " Please add a Build-Depends on `debhelper-compat (= C)` or add `X-DH-Compat: C` to the source stanza"
 				 . " of d/control and remove debian/compat.");
