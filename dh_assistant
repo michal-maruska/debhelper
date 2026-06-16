@@ -2324,12 +2324,6 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 			"careful"     => "Orphaned `conffiles`.",
 		},
 		{
-			"title"       => "The `dh_installpam` command moved dest path from /etc to /usr/lib/pam.d.",
-			"howtofix"    => "If the package uses `dh_installpam`, then `rm_conffile` migration is necessary (see `man:dh_installdeb(1)`). Otherwise, it is done.",
-			"is_relevant" => sub {return _has_pkgfile('pam') || _has_hook_target_for_cmd('dh_installpam')},
-			"careful"     => "Orphaned `conffiles`.",
-		},
-		{
 			"title"            => "The order of `dh_strip_nondeterminism`, `dh_compress`, and `dh_fixperm` has changed.",
 			"is_relevant"      => \&_uses_dh,
 			"howtofix"         => "Do a rebuild and validate everything behaves as expected - including checking the generated `.deb` files. Be extra careful of unexpected permissions changes or third-party add-ons no longer working as expected.",

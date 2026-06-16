@@ -82,13 +82,17 @@ Changes from v13 are:
 
 =item -
 
-The B<dh_installmodules> and B<dh_installpam> tools will now install their
+The B<dh_installmodules> tool will now install its
 configuration files under F<< /usr/lib/modprobe.d/I<package> >> and
 F<< /usr/lib/pam.d/I<package> >> instead of their respective directory under
 F<< /etc >>.
 
 Please consider using the "rm_conffile" feature from L<dh_installdeb(1)> to
-ensure the proper removal of previous modprobe and PAM files.
+ensure the proper removal of previous modprobe files.
+
+Note: Retroactively change in B<debhelper/14.1> - The B<dh_installpam>
+command had a similar change, which was reverted at the request of the
+B<pam> maintainer.
 
 =item -
 
