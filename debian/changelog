@@ -1,3 +1,10 @@
+debhelper (14.1-maruska) unstable; urgency=medium
+
+  * Put GITSHA into control file, as dgit.
+  * ci: use my organization/infrastructure to produce the .deb
+
+ -- Michal Maruska <mmaruska@gmail.com>  Wed, 17 Jun 2026 14:50:45 +0200
+
 debhelper (14.1) unstable; urgency=medium
 
   * dh_installpam: Revert compat 14 change at request of the `pam`
