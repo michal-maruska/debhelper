@@ -83,9 +83,8 @@ Changes from v13 are:
 =item -
 
 The B<dh_installmodules> tool will now install its
-configuration files under F<< /usr/lib/modprobe.d/I<package> >> and
-F<< /usr/lib/pam.d/I<package> >> instead of their respective directory under
-F<< /etc >>.
+configuration files under F<< /usr/lib/modprobe.d/I<package> >>
+instead of F<< /etc/modprobe.d >>.
 
 Please consider using the "rm_conffile" feature from L<dh_installdeb(1)> to
 ensure the proper removal of previous modprobe files.
