@@ -1,3 +1,10 @@
+debhelper (14.2-maruska) unstable; urgency=medium
+
+  * Put GITSHA into control file, as dgit.
+  * ci: use my organization/infrastructure to produce the .deb
+
+ -- Michal Maruska <mmaruska@gmail.com>  Thu, 25 Jun 2026 00:39:43 +0200
+
 debhelper (14.2) unstable; urgency=medium
 
   [ Adrian Bunk ]
