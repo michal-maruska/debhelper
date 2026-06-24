@@ -1,3 +1,15 @@
+debhelper (14.2) unstable; urgency=medium
+
+  [ Adrian Bunk ]
+  * upgrade-checklist: Remove remnants of the reverted pam change
+  * upgrade-checklist: Remove comment regarding pre-stable compat 14
+
+  [ Luca Boccassi ]
+  * dh_installsystemd: also add tmpfiles deps in compat 12
+    (Closes: #1140654)
+
+ -- Niels Thykier <niels@thykier.net>  Wed, 24 Jun 2026 15:30:16 +0000
+
 debhelper (14.1) unstable; urgency=medium
 
   * dh_installpam: Revert compat 14 change at request of the `pam`
