@@ -546,7 +546,8 @@ either temporarily upgrading a few commands to a new compat level or
 keeping a few commands on a lower compat level.  The feature is best used
 sparingly as it effectively introduces special-cases into the
 F<debian/rules> file that may be surprising to maintainers or reviewers
-(or, in the long term, to yourself).
+(or, in the long term, to yourself). Setting a global B<DH_COMPAT>
+environment variable is not recommended.
 
 Unless otherwise indicated, all debhelper documentation assumes that you
 are using the most recent compatibility level, and in most cases does not
