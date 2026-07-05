@@ -1,3 +1,18 @@
+debhelper (14.3) unstable; urgency=medium
+
+  [ Niels Thykier ]
+  * dh_shlibdeps: fix off-by-one in compat check and migrate
+    to `dpkg`'s `--package` option. Thanks to Sven Joachim <svenjoac@gmx.de>
+    (Closes: #1141433)
+  * debhelper.pod: Explicitly mention that a global `DH_COMPAT` is not
+    recommended. Thanks to Nilesh Patra <nilesh@debian.org>
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * Test autoscripts templates with shellcheck in `debhelper`'s own
+    test suite
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 05 Jul 2026 09:47:44 +0000
+
 debhelper (14.2) unstable; urgency=medium
 
   [ Adrian Bunk ]
