@@ -297,6 +297,9 @@ packages that are B<Essential: yes>.
 Note due to the B<dh_gencontrol> change above, any package using B<dh_gencontrol>
 will not have to do anything for this migration.
 
+Fixed in B<debhelper/14.3>: There was a bug in the implementation that meant it
+did not trigger for compat 14 before B<debhelper/14.3>.
+
 =item -
 
 When running B<dh_auto_install>, B<debhelper> provided build systems will now ensure
