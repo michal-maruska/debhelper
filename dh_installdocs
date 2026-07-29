@@ -202,7 +202,7 @@ This is an example of a F<debian/package.docs> file:
 =head1 NOTES
 
 Note that B<dh_installdocs> will happily copy entire directory hierarchies if
-you ask it to (similar to B<cp -a>). If it is asked to install a
+you ask it to (similar to B<cp -a>, but excluding empty files). If it is asked to install a
 directory, it will install the complete contents of the directory.
 
 =cut
