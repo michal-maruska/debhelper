@@ -205,7 +205,8 @@ relevant fields. That means that many substvars such as B<${misc:Depends}>
 and B<${shlibs:Depends}> no longer need to be explicitly mentioned in
 F<debian/control>. This applies to any substvar named after a field that
 the installed version of B<dpkg> considers a relation or dependency-like
-field. At the time of writing, the list consists of:
+field (e.g., B<${*:Depends}>, B<${*:Recommends}>). At the time of writing, the
+list consists of:
 
 =over 4
 
