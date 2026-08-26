@@ -184,7 +184,8 @@ about to happen.
 
 The B<dh_installsystemduser> tool will default to enabling systemd user units,
 start them on installation, restart them on upgrades and stop them on uninstalling
-the package.
+the package. Units that should not be started/stopped/restarted automatically should
+be marked with the B<RefuseManualStart=yes> and/or B<RefuseManualStop=yes> unit directives.
 
 =item -
 
