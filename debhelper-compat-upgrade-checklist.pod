@@ -37,18 +37,6 @@ Changes from v14 are:
 
 =item -
 
-The B<single-binary> add-on for B<dh> is no longer implicitly activated by
-source packages that have a single B<Package> stanza in F<debian/control>. If
-the package needs the short-cuts for single-binary packages, it must explicitly
-activate the B<single-binary> add-in.
-
-This can be done via a B<Build-Depends> on B<dh-sequence-single-binary>.
-
-Any B<--without single-binary> passed to B<dh> to avoid the warning in compat 14
-can now be removed to simplify F<debian/rules> without triggering the warning.
-
-=item -
-
 It is now an error to use package-less versions of debhelper configuration files
 when there are 2 or more binary packages listed in F<debian/control> in
 most cases.  Legacy files should be renamed to F<< debian/I<package>.foo >>

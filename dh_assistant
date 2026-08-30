@@ -2474,12 +2474,6 @@ my %UPGRADE_CHECKLIST_WHEN_UPGRADING_FROM = (
 	],
 	14 => [
 		{
-			"title"       => "The `single-binary` add-on is no longer activated implicitly.",
-			"is_relevant" => sub {return _is_single_binary_addon_candidate_pending_opt_in()},
-			"howtofix"    => "Ensure the resulting binary package is not missing content. Any `--without single-binary` passed to `dh` can now be removed without triggering the warning from compat 14.",
-			"careful"     => "Rebuild might cause files to be missing in the resulting binary package.",
-		},
-		{
 			"title"       => 'The `debhelper` configuration files without a package prefix (`debian/install`) will now cause an error for source packages that build 2+ binary packages.',
 			"is_relevant" => sub {return not _is_single_binary_package();},
 			"howtofix"    => "Rename files like `debian/install` to `debian/<PACKAGE>.install` (etc.). Notable exceptions are `debian/changelog`, `debian/NEWS` and `debian/copyright`.",
