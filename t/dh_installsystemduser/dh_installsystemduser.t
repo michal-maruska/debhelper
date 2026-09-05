@@ -14,6 +14,7 @@ our @TEST_DH_EXTRA_TEMPLATE_FILES = (qw(
 	debian/control
 	debian/foo.user.service
 	debian/foo.baz.user.service
+	debian/foo.refused.user.service
 ));
 
 
@@ -108,5 +109,18 @@ each_compat_subtest {
 		isnt_started('foo', 'foo.service');
 		isnt_started('foo', 'baz.service');
 	}
+	ok(run_dh_tool('dh_clean'));
+
+	ok(run_dh_tool('dh_installsystemduser', '--name', 'refused'));
+	ok(! -e 'debian/foo/usr/lib/systemd/user/foo.service');
+	ok(! -e 'debian/foo/usr/lib/systemd/user/baz.service');
+	ok(-e 'debian/foo/usr/lib/systemd/user/refused.service');
+	isnt_enabled('foo', 'foo.service');
+	isnt_enabled('foo', 'baz.service');
+	is_enabled('foo', 'refused.service');
+	isnt_started('foo', 'foo.service');
+	isnt_started('foo', 'baz.service');
+	# It has `RefuseManualStart=yes`
+	isnt_started('foo', 'refused.service');
 	ok(run_dh_tool('dh_clean'));
 };
