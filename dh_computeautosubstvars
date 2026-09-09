@@ -49,9 +49,11 @@ on_pkgs_in_parallel {
 			next if not -d $dir;
 			opendir(my $dirfd, $dir) or error("Cannot opendir(${dir}): $!");
 			while (my $child = readdir($dirfd)) {
-				next if not -l $child and not -f _;
+				my $path = "${dir}/${child}";
+				next if not -l $path and not -f _;
 				$commands{$child} = 1;
 			}
+			closedir($dirfd);
 		}
 		next if not %commands;
 
