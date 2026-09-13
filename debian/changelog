@@ -1,3 +1,35 @@
+debhelper (14.4) unstable; urgency=medium
+
+  [ Jeremy Bícha ]
+  * meson: Use meson install --no-rebuild by default for compat 14+
+    (Closes: #1142577)
+
+  [ Athos Ribeiro ]
+  * Improve automated substvar injection documentation
+
+  [ Charles Plessy ]
+  * Note that `dh_installdocs` does not copy empty files.
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * autoscripts/postinst-init-nostart: missing DPKG_ROOT
+
+  [ Niels Thykier ]
+  * dh_installsystemduser: Avoid warnings when unit is declared unrestartable
+  * dh_computeautosubstvars: Improve auto-detection for Commands field
+    (Closes: #114716)
+  * Revert "Remove mention of `single-binary` from compat 15 - it happens in 14"
+  * Improve warning message for implicit `single-binary` addon.
+    Thanks to Andrey Rakhmatullin <wrar@debian.org> and
+    Jeremy Bicha <jbicha@debian.org> (Closes: #1144222)
+
+  [ Luca Boccassi ]
+  * upgrade-checklist: update note on user units handling (Closes: #1142730)
+
+  [ Américo Monteiro ]
+  * Update on Portuguese translation of the man pages (Closes: #1142220)
+
+ -- Niels Thykier <niels@thykier.net>  Sun, 13 Sep 2026 08:22:22 +0000
+
 debhelper (14.3) unstable; urgency=medium
 
   [ Niels Thykier ]
