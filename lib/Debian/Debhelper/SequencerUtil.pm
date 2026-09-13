@@ -446,8 +446,8 @@ sub compute_selected_addons {
 
 	if (compat(14, 1) && getpackages() == 1 && !exists($explicitly_managed{'single-binary'})) {
 		if (not compat(13, 1)) {
-			warning("Implicitly activating single-binary dh addon for backwards compatibility.  In compat 14+,");
-			warning("this fallback will *not* happen automatically via dh_auto_install will instead use a");
+			warning("Implicitly activating single-binary dh addon for backwards compatibility.  In compat 15+,");
+			warning("this fallback will *not* happen automatically. The dh_auto_install tool will instead use a");
 			warning("different default for --destdir unless the single-binary add-on is active,");
 			warning("which can cause the source to produce an empty binary package");
 			warning();
