@@ -160,10 +160,6 @@ foreach my $package (@{$dh{DOPACKAGES}}) {
 			'TMPFILES_PURGE' => join("\n", sort(@purge)),
 		});
 	}
-
-	if (@tmpfiles || @remove || @purge) {
-		addsubstvar($package, "misc:Depends", "systemd | systemd-standalone-tmpfiles | systemd-tmpfiles");
-	}
 }
 
 =head1 SEE ALSO
